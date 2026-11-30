@@ -50,9 +50,7 @@ export const CustomerNavigationRail: React.FC<CustomerNavigationRailProps> = ({
   const NAV_ITEMS: NavItemDef[] = [
     { key: 'HOME', label: t('nav.home') || 'Home', icon: 'home' },
     { key: 'SHOPS', label: t('nav.shops') || 'My Shops', icon: 'store' },
-    { key: 'PENDING', label: t('nav.pending') || 'Pending', icon: 'wallet', badge: pendingCount > 0 ? pendingCount : undefined },
-    { key: 'HISTORY', label: t('nav.history') || 'History', icon: 'receipt' },
-    { key: 'PROFILE', label: t('nav.profile') || 'Profile', icon: 'users' },
+    { key: 'HISTORY', label: t('nav.history') || 'Payment History', icon: 'receipt' },
     { key: 'SETTINGS', label: t('nav.settings') || 'Settings', icon: 'settings' },
   ];
 

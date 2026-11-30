@@ -124,7 +124,7 @@ const UNICODE_GLYPHS: Record<IconName, string> = {
   edit: '✎',
   trash: '🗑',
   phone: '☎',
-  store: '🏪',
+  store: '⌂',
   share: '⇪',
   download: '⤓',
   info: 'ℹ',

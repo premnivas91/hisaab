@@ -43,9 +43,7 @@ export const CustomerBottomNavigation: React.FC<CustomerBottomNavigationProps> =
   const tabs: TabDef[] = [
     { key: 'HOME', label: t('nav.home') || 'Home', icon: 'home' },
     { key: 'SHOPS', label: t('nav.shops') || 'My Shops', icon: 'store' },
-    { key: 'PENDING', label: t('nav.pending') || 'Pending', icon: 'wallet', badge: pendingCount > 0 ? pendingCount : undefined },
     { key: 'HISTORY', label: t('nav.history') || 'History', icon: 'receipt' },
-    { key: 'PROFILE', label: t('nav.profile') || 'Profile', icon: 'users' },
     { key: 'SETTINGS', label: t('nav.settings') || 'Settings', icon: 'settings' },
   ];
 
@@ -80,18 +78,13 @@ export const CustomerBottomNavigation: React.FC<CustomerBottomNavigationProps> =
                 styles.iconWrapper,
                 isSelected && {
                   backgroundColor: isDark ? 'rgba(200, 16, 46, 0.16)' : '#FFF1F2',
-                  borderRadius: 14,
-                  paddingHorizontal: 8,
-                  paddingVertical: 4,
-                  width: undefined,
-                  height: undefined,
-                  minWidth: 52,
+                  borderRadius: 16,
                 },
               ]}
             >
               <Icon
                 name={tab.icon}
-                size={18}
+                size={20}
                 color={isSelected ? colors.primary : unselectedIconColor}
               />
               <Text
@@ -99,10 +92,7 @@ export const CustomerBottomNavigation: React.FC<CustomerBottomNavigationProps> =
                   styles.navLabel,
                   {
                     color: isSelected ? colors.primary : colors.textSecondary,
-                    fontSize: 10,
                     fontWeight: isSelected ? '800' : '600',
-                    lineHeight: 12,
-                    marginTop: 2,
                   },
                 ]}
               >
@@ -128,31 +118,31 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 12,
     right: 12,
-    minHeight: 72,
+    minHeight: 76,
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'stretch',
     justifyContent: 'space-around',
     borderWidth: 0,
-    paddingHorizontal: 6,
-    paddingVertical: 8,
+    paddingHorizontal: 4,
+    paddingVertical: 6,
     zIndex: 100,
   },
   navTab: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    height: '100%',
-    paddingVertical: 4,
     minWidth: 0,
-    paddingHorizontal: 1,
+    paddingHorizontal: 2,
   },
   iconWrapper: {
     position: 'relative',
     alignItems: 'center',
     justifyContent: 'center',
-    width: 38,
-    height: 26,
-    borderRadius: 13,
+    alignSelf: 'stretch',
+    minHeight: 58,
+    paddingHorizontal: 2,
+    paddingVertical: 6,
+    borderRadius: 16,
   },
   badge: {
     position: 'absolute',
@@ -171,7 +161,10 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   navLabel: {
-    marginTop: 2,
+    marginTop: 4,
     textAlign: 'center',
+    fontSize: 10,
+    lineHeight: 12,
+    width: '100%',
   },
 });
