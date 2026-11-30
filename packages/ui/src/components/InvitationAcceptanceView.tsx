@@ -4,26 +4,16 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  FlatList,
   StyleSheet,
   ActivityIndicator,
-  Modal,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
 } from 'react-native';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { THEME } from '../theme';
-import { queryKeys } from '../query/queryKeys';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTheme } from '../context/ThemeContext';
 import { useResponsive } from '../hooks/useResponsive';
 import { KeyboardAwareScreen } from './layout/KeyboardAwareScreen';
-import {
-  inspectPublicInvitation,
-  acceptShopInvitation,
-} from '../api/client';
-import { useAuth } from '../context/AuthContext';
-import { PublicInvitationDetailsDTO } from '@hisaab/contracts';
+import { Icon } from './primitives/Icon';
+import { linkCustomerShop, searchShopByMobile, ShopSearchResult } from '../api/client';
+import { queryKeys } from '../query/queryKeys';
 
 interface InvitationAcceptanceViewProps {
   initialToken?: string;
@@ -31,382 +21,229 @@ interface InvitationAcceptanceViewProps {
   onCancel?: () => void;
 }
 
+type SearchState =
+  | { kind: 'idle' }
+  | { kind: 'loading' }
+  | { kind: 'found'; shop: ShopSearchResult }
+  | { kind: 'not_found' }
+  | { kind: 'invalid'; message: string }
+  | { kind: 'error'; message: string };
+
+function nationalDigits(value: string): string {
+  return value.replace(/\D/g, '').slice(0, 10);
+}
+
 export function InvitationAcceptanceView({
-  initialToken = '',
   onAccepted,
   onCancel,
 }: InvitationAcceptanceViewProps) {
   const { colors, isDark } = useTheme();
+  const { insets } = useResponsive();
   const queryClient = useQueryClient();
-  const { user } = useAuth();
+  const bottomInset = Math.max(insets.bottom, 16);
 
-  const [tokenInput, setTokenInput] = useState(initialToken);
-  const [activeToken, setActiveToken] = useState(initialToken.trim());
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [mobile, setMobile] = useState('');
+  const [searchState, setSearchState] = useState<SearchState>({ kind: 'idle' });
   const [successInfo, setSuccessInfo] = useState<string | null>(null);
 
-  // 1. Inspect invitation details publicly
-  const {
-    data: inviteDetails,
-    isLoading: isChecking,
-    error: checkError,
-    refetch,
-  } = useQuery({
-    queryKey: queryKeys.publicInvitation(activeToken),
-    queryFn: async () => {
-      if (!activeToken) return null;
-      const res = await inspectPublicInvitation(activeToken);
-      if (!res.success) throw new Error(res.error.message);
-      return res.data;
-    },
-    enabled: !!activeToken,
-  });
-
-  // 2. Accept Invitation Mutation
-  const acceptMutation = useMutation({
-    mutationFn: async () => {
-      setErrorMsg(null);
-      if (!activeToken) throw new Error('No invitation token provided.');
-      const res = await acceptShopInvitation(activeToken);
+  const linkMutation = useMutation({
+    mutationFn: async (shopId: string) => {
+      const res = await linkCustomerShop(shopId);
       if (!res.success) throw new Error(res.error.message);
       return res.data;
     },
     onSuccess: (data) => {
-      setSuccessInfo(`Account linked to ${data.shopName}!`);
-      // Invalidate customer shops list
+      setSuccessInfo(
+        data.alreadyLinked
+          ? `${data.shopName} is already connected to your account.`
+          : `Connected to ${data.shopName}.`
+      );
       queryClient.invalidateQueries({ queryKey: queryKeys.customerShops });
-      if (onAccepted) {
-        setTimeout(() => {
-          onAccepted(data.shopCustomerId);
-        }, 1500);
+      if (!data.alreadyLinked && onAccepted) {
+        setTimeout(() => onAccepted(data.shopCustomerId), 1200);
       }
-    },
-    onError: (err: any) => {
-      setErrorMsg(err.message || 'Failed to accept invitation.');
     },
   });
 
-  const handleLookup = () => {
-    setErrorMsg(null);
+  const handleSearch = async () => {
     setSuccessInfo(null);
-    if (!tokenInput.trim()) {
-      setErrorMsg('Please enter or paste your invitation code/token.');
+    linkMutation.reset();
+    const digits = nationalDigits(mobile);
+    if (!/^[6-9]\d{9}$/.test(digits)) {
+      setSearchState({ kind: 'invalid', message: 'Enter a valid 10-digit mobile number.' });
       return;
     }
-    setActiveToken(tokenInput.trim());
+    setSearchState({ kind: 'loading' });
+    try {
+      const res = await searchShopByMobile(`+91${digits}`);
+      if (!res.success) {
+        const invalid = res.error.code === 'INVALID_MOBILE';
+        setSearchState(
+          invalid
+            ? { kind: 'invalid', message: res.error.message }
+            : { kind: 'error', message: res.error.message }
+        );
+        return;
+      }
+      if (res.data.status !== 'FOUND' || !res.data.shops?.length) {
+        setSearchState({ kind: 'not_found' });
+        return;
+      }
+      setSearchState({ kind: 'found', shop: res.data.shops[0] });
+    } catch {
+      setSearchState({ kind: 'error', message: 'Could not reach Hisaab. Check your connection and try again.' });
+    }
   };
 
-  const { insets } = useResponsive();
-  const bottomInset = Math.max(insets.bottom, 16);
+  const shop = searchState.kind === 'found' ? searchState.shop : null;
+  const searching = searchState.kind === 'loading';
 
   return (
     <KeyboardAwareScreen
       style={styles.container}
-      contentContainerStyle={styles.scrollContent}
-      centerContent={true}
+      contentContainerStyle={[styles.scrollContent, { paddingBottom: bottomInset + 24 }]}
       extraScrollHeight={24}
       showsVerticalScrollIndicator={false}
     >
-        <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-          <Text style={[styles.title, { color: colors.text }]}>Store Invitation</Text>
-          <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-            Link your verified Hisaab account to a local shop to see your credit balance and receipts.
-          </Text>
+      <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <Text style={[styles.title, { color: colors.text }]}>Link Your Store</Text>
+        <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
+          Enter your shop owner's mobile number to find and connect your store.
+        </Text>
 
-        {/* Token Input Form */}
-        <Text style={[styles.inputLabel, { color: colors.textSecondary }]}>Invitation Token or Link Code</Text>
+        <Text style={[styles.inputLabel, { color: colors.textSecondary }]}>Shop owner mobile number</Text>
         <View style={styles.inputRow}>
+          <View style={[styles.codeBox, { borderColor: colors.border, backgroundColor: isDark ? colors.surfaceSecondary : '#FFF7F8' }]}>
+            <Text style={[styles.codeText, { color: colors.text }]}>+91</Text>
+          </View>
           <TextInput
-            style={[styles.input, { backgroundColor: isDark ? colors.surfaceSecondary : colors.surface, borderColor: colors.border, color: colors.text }]}
-            placeholder="Paste 64-character code"
+            style={[styles.input, { backgroundColor: colors.surface, borderColor: colors.border, color: colors.text }]}
+            placeholder="10-digit mobile number"
             placeholderTextColor={colors.placeholder}
-            value={tokenInput}
-            onChangeText={setTokenInput}
-            autoCapitalize="none"
+            value={mobile}
+            onChangeText={(value) => {
+              setMobile(nationalDigits(value));
+              setSearchState({ kind: 'idle' });
+              setSuccessInfo(null);
+            }}
+            keyboardType="number-pad"
+            maxLength={10}
           />
-          <TouchableOpacity style={[styles.lookupBtn, { backgroundColor: colors.primary }]} onPress={handleLookup}>
-            <Text style={styles.lookupBtnText}>Verify</Text>
-          </TouchableOpacity>
-        </View>
-
-        {isChecking && (
-          <View style={[styles.statusBox, { backgroundColor: colors.surfaceHighlight }]}>
-            <ActivityIndicator size="small" color={colors.primary} />
-            <Text style={[styles.statusText, { color: colors.textSecondary }]}>Validating invitation code...</Text>
-          </View>
-        )}
-
-        {checkError && (
-          <View style={[styles.statusBox, styles.errorBox, { backgroundColor: colors.dangerLight, borderColor: colors.border }]}>
-            <Text style={[styles.errorText, { color: colors.danger }]}>
-              {checkError instanceof Error ? checkError.message : 'Invalid invitation code'}
-            </Text>
-          </View>
-        )}
-
-        {errorMsg && (
-          <View style={[styles.statusBox, styles.errorBox, { backgroundColor: colors.dangerLight, borderColor: colors.border }]}>
-            <Text style={[styles.errorText, { color: colors.danger }]}>{errorMsg}</Text>
-          </View>
-        )}
-
-        {successInfo && (
-          <View style={[styles.statusBox, styles.successBox, { backgroundColor: colors.successLight, borderColor: colors.border }]}>
-            <Text style={[styles.successText, { color: colors.success }]}>🎉 {successInfo}</Text>
-          </View>
-        )}
-
-        {/* Valid Invitation Preview */}
-        {inviteDetails && inviteDetails.isValid && (
-          <View style={[styles.invitePreview, { backgroundColor: isDark ? colors.surfaceSecondary : '#f8fafc', borderColor: colors.border }]}>
-            <View style={[styles.shopBadge, { backgroundColor: colors.primary }]}>
-              <Text style={styles.shopBadgeText}>Verified Store</Text>
-            </View>
-
-            <Text style={[styles.shopName, { color: colors.text }]}>{inviteDetails.shopName}</Text>
-            <Text style={[styles.inviteMeta, { color: colors.textSecondary }]}>
-              Recipient Mobile: <Text style={[styles.bold, { color: colors.text }]}>{inviteDetails.recipientMobileMasked}</Text>
-            </Text>
-            <Text style={[styles.inviteMeta, { color: colors.textSecondary }]}>
-              Status:{' '}
-              <Text style={[styles.bold, { color: colors.success }]}>
-                {inviteDetails.status}
-              </Text>
-            </Text>
-            <Text style={[styles.inviteMeta, { color: colors.textSecondary }]}>
-              Expires:{' '}
-              <Text style={[styles.bold, { color: colors.text }]}>
-                {new Date(inviteDetails.expiresAt).toLocaleDateString()}
-              </Text>
-            </Text>
-
-            {user ? (
-              <View style={[styles.authInfoBox, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-                <Text style={[styles.authInfoText, { color: colors.text }]}>
-                  Logged in as: <Text style={[styles.bold, { color: colors.text }]}>{user.mobile.startsWith('+91') ? user.mobile : `+91 ${user.mobile}`}</Text>
-                </Text>
-                <TouchableOpacity
-                  style={[
-                    styles.acceptBtn,
-                    { backgroundColor: colors.primary },
-                    acceptMutation.isPending && styles.acceptBtnDisabled,
-                  ]}
-                  onPress={() => acceptMutation.mutate()}
-                  disabled={acceptMutation.isPending}
-                >
-                  {acceptMutation.isPending ? (
-                    <ActivityIndicator size="small" color="#fff" />
-                  ) : (
-                    <Text style={styles.acceptBtnText}>Accept & Link Account</Text>
-                  )}
-                </TouchableOpacity>
-              </View>
+          <TouchableOpacity
+            style={[styles.searchBtn, { backgroundColor: colors.primary }, searching && styles.disabled]}
+            onPress={handleSearch}
+            disabled={searching}
+          >
+            {searching ? (
+              <ActivityIndicator size="small" color="#FFFFFF" />
             ) : (
-              <View style={styles.authNotice}>
-                <Text style={[styles.authNoticeText, { color: colors.warning }]}>
-                  ⚠️ Please log in with the phone number above to accept this invitation.
-                </Text>
-              </View>
+              <>
+                <Icon name="search" size={16} color="#FFFFFF" />
+                <Text style={styles.searchBtnText}>Search</Text>
+              </>
             )}
+          </TouchableOpacity>
+        </View>
+
+        {searchState.kind === 'invalid' && (
+          <Text style={[styles.message, { color: colors.danger }]}>{searchState.message}</Text>
+        )}
+        {searchState.kind === 'error' && (
+          <View style={styles.messageRow}>
+            <Text style={[styles.message, { color: colors.danger, flex: 1 }]}>{searchState.message}</Text>
+            <TouchableOpacity onPress={handleSearch}>
+              <Text style={[styles.retry, { color: colors.primary }]}>Retry</Text>
+            </TouchableOpacity>
+          </View>
+        )}
+        {searchState.kind === 'not_found' && (
+          <Text style={[styles.message, { color: colors.textSecondary }]}>
+            We couldn't find a registered Hisaab store with this mobile number. Ask the shop owner to register on Hisaab, then search again.
+          </Text>
+        )}
+
+        {shop && (
+          <View style={[styles.resultCard, { backgroundColor: isDark ? colors.surfaceSecondary : '#FFF7F8', borderColor: '#F3D0D6' }]}>
+            <View style={[styles.shopIcon, { backgroundColor: colors.primary }]}>
+              <Icon name="store" size={18} color="#FFFFFF" />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.shopName, { color: colors.text }]}>{shop.shopName}</Text>
+              {shop.sellerName ? (
+                <Text style={[styles.meta, { color: colors.textSecondary }]}>{shop.sellerName}</Text>
+              ) : null}
+              <Text style={[styles.meta, { color: colors.textSecondary }]}>{shop.mobileMasked}</Text>
+              {shop.location ? (
+                <Text style={[styles.meta, { color: colors.textSecondary }]}>{shop.location}</Text>
+              ) : null}
+            </View>
           </View>
         )}
 
-        {inviteDetails && !inviteDetails.isValid && (
-          <View style={[styles.statusBox, styles.errorBox, { backgroundColor: colors.dangerLight, borderColor: colors.border }]}>
-            <Text style={[styles.errorText, { color: colors.danger }]}>
-              This invitation is {inviteDetails.status.toLowerCase()} or no longer valid.
-            </Text>
-          </View>
+        {shop?.linkStatus === 'ALREADY_LINKED' && (
+          <Text style={[styles.message, { color: colors.textSecondary }]}>
+            This store is already connected to your account.
+          </Text>
+        )}
+        {shop?.linkStatus === 'BLOCKED' && (
+          <Text style={[styles.message, { color: colors.danger }]}>
+            This store is not available for linking.
+          </Text>
+        )}
+        {linkMutation.isError && (
+          <Text style={[styles.message, { color: colors.danger }]}>
+            {linkMutation.error instanceof Error ? linkMutation.error.message : 'Could not link this store.'}
+          </Text>
+        )}
+        {successInfo && (
+          <Text style={[styles.message, { color: colors.success }]}>{successInfo}</Text>
         )}
 
-        {onCancel && (
-          <TouchableOpacity style={[styles.cancelBtn, { borderColor: colors.border }]} onPress={onCancel}>
-            <Text style={[styles.cancelBtnText, { color: colors.textSecondary }]}>Back to Dashboard</Text>
+        {shop && shop.linkStatus === 'AVAILABLE' && !successInfo && (
+          <TouchableOpacity
+            style={[styles.linkBtn, { backgroundColor: colors.primary }, linkMutation.isPending && styles.disabled]}
+            onPress={() => linkMutation.mutate(shop.shopId)}
+            disabled={linkMutation.isPending}
+          >
+            {linkMutation.isPending ? (
+              <ActivityIndicator size="small" color="#FFFFFF" />
+            ) : (
+              <Text style={styles.linkBtnText}>Link Store</Text>
+            )}
           </TouchableOpacity>
         )}
-        </View>
+
+        <TouchableOpacity style={styles.backBtn} onPress={onCancel}>
+          <Text style={[styles.backText, { color: colors.primary }]}>Back to Dashboard</Text>
+        </TouchableOpacity>
+      </View>
     </KeyboardAwareScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    width: '100%',
-  },
-  scrollContent: {
-    flexGrow: 1,
-    padding: 16,
-    alignItems: 'center',
-  },
-  card: {
-    backgroundColor: THEME.colors.surface,
-    borderRadius: 14,
-    padding: 20,
-    width: '100%',
-    maxWidth: 500,
-    borderWidth: 1,
-    borderColor: THEME.colors.border,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: '800',
-    color: THEME.colors.text,
-  },
-  subtitle: {
-    fontSize: 13,
-    color: THEME.colors.textSecondary,
-    marginTop: 6,
-    marginBottom: 16,
-    lineHeight: 18,
-  },
-  inputLabel: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: THEME.colors.textSecondary,
-    marginBottom: 6,
-  },
-  inputRow: {
-    flexDirection: 'row',
-    gap: 8,
-    marginBottom: 16,
-  },
-  input: {
-    flex: 1,
-    backgroundColor: THEME.colors.background,
-    borderWidth: 1,
-    borderColor: THEME.colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 13,
-    color: THEME.colors.text,
-  },
-  lookupBtn: {
-    backgroundColor: THEME.colors.primary,
-    paddingHorizontal: 16,
-    justifyContent: 'center',
-    borderRadius: 8,
-  },
-  lookupBtnText: {
-    color: '#fff',
-    fontWeight: '700',
-    fontSize: 13,
-  },
-  statusBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 12,
-    borderRadius: 8,
-    backgroundColor: THEME.colors.background,
-    borderWidth: 1,
-    borderColor: THEME.colors.border,
-    marginBottom: 14,
-    gap: 10,
-  },
-  statusText: {
-    fontSize: 13,
-    color: THEME.colors.textSecondary,
-  },
-  errorBox: {
-    backgroundColor: '#fef2f2',
-    borderColor: '#fecaca',
-  },
-  errorText: {
-    fontSize: 13,
-    color: THEME.colors.error,
-    fontWeight: '600',
-  },
-  successBox: {
-    backgroundColor: '#ecfdf5',
-    borderColor: '#a7f3d0',
-  },
-  successText: {
-    fontSize: 13,
-    color: THEME.colors.secondary,
-    fontWeight: '700',
-  },
-  invitePreview: {
-    backgroundColor: THEME.colors.background,
-    borderRadius: 12,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: THEME.colors.border,
-    marginBottom: 14,
-  },
-  shopBadge: {
-    alignSelf: 'flex-start',
-    backgroundColor: '#dcfce7',
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 4,
-    marginBottom: 8,
-  },
-  shopBadgeText: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: THEME.colors.secondary,
-  },
-  shopName: {
-    fontSize: 18,
-    fontWeight: '800',
-    color: THEME.colors.text,
-    marginBottom: 6,
-  },
-  inviteMeta: {
-    fontSize: 13,
-    color: THEME.colors.textSecondary,
-    marginBottom: 4,
-  },
-  bold: {
-    fontWeight: '700',
-    color: THEME.colors.text,
-  },
-  authInfoBox: {
-    marginTop: 14,
-    paddingTop: 12,
-    borderTopWidth: 1,
-    borderTopColor: THEME.colors.border,
-  },
-  authInfoText: {
-    fontSize: 13,
-    color: THEME.colors.textSecondary,
-    marginBottom: 12,
-  },
-  acceptBtn: {
-    backgroundColor: THEME.colors.secondary,
-    paddingVertical: 12,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  acceptBtnDisabled: {
-    opacity: 0.6,
-  },
-  acceptBtnText: {
-    color: '#fff',
-    fontWeight: '800',
-    fontSize: 14,
-  },
-  authNotice: {
-    marginTop: 12,
-    backgroundColor: '#fffbeb',
-    padding: 10,
-    borderRadius: 6,
-  },
-  authNoticeText: {
-    fontSize: 12,
-    color: '#b45309',
-    fontWeight: '600',
-  },
-  cancelBtn: {
-    alignSelf: 'center',
-    marginTop: 6,
-    padding: 8,
-  },
-  cancelBtnText: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: THEME.colors.textSecondary,
-  },
+  container: { flex: 1 },
+  scrollContent: { padding: 16 },
+  card: { borderWidth: 1, borderRadius: 20, padding: 18 },
+  title: { fontSize: 22, fontWeight: '800' },
+  subtitle: { marginTop: 6, fontSize: 14, lineHeight: 20 },
+  inputLabel: { marginTop: 18, marginBottom: 8, fontSize: 12, fontWeight: '700' },
+  inputRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  codeBox: { height: 48, paddingHorizontal: 12, borderWidth: 1, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  codeText: { fontWeight: '800' },
+  input: { flex: 1, height: 48, borderWidth: 1, borderRadius: 14, paddingHorizontal: 12, fontSize: 16 },
+  searchBtn: { height: 48, borderRadius: 14, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  searchBtnText: { color: '#FFFFFF', fontWeight: '800' },
+  disabled: { opacity: 0.7 },
+  message: { marginTop: 12, fontSize: 13, lineHeight: 18 },
+  messageRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  retry: { marginTop: 12, fontWeight: '800' },
+  resultCard: { marginTop: 16, borderWidth: 1, borderRadius: 16, padding: 14, flexDirection: 'row', gap: 12, alignItems: 'center' },
+  shopIcon: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  shopName: { fontSize: 16, fontWeight: '800' },
+  meta: { marginTop: 2, fontSize: 13 },
+  linkBtn: { marginTop: 16, height: 48, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
+  linkBtnText: { color: '#FFFFFF', fontWeight: '800' },
+  backBtn: { marginTop: 14, alignItems: 'center', paddingVertical: 8 },
+  backText: { fontWeight: '700' },
 });

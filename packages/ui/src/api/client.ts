@@ -617,6 +617,26 @@ export const fetchShopDashboard = (shopId: string) =>
 export const fetchCustomerShops = () =>
   apiRequest<CustomerMultiShopLedgerDTO>('/api/v1/customer/shops');
 
+export interface ShopSearchResult {
+  shopId: string;
+  shopName: string;
+  sellerName?: string;
+  mobileMasked: string;
+  location?: string;
+  linkStatus: 'AVAILABLE' | 'ALREADY_LINKED' | 'BLOCKED';
+}
+
+export const searchShopByMobile = (phone: string) =>
+  apiRequest<{ status: 'FOUND' | 'NOT_FOUND'; shops?: ShopSearchResult[] }>(
+    `/api/v1/customer/shops/search?phone=${encodeURIComponent(phone)}`
+  );
+
+export const linkCustomerShop = (shopId: string) =>
+  apiRequest<{ alreadyLinked: boolean; shopCustomerId: string; shopId: string; shopName: string }>(
+    '/api/v1/customer/shops/link',
+    { method: 'POST', body: JSON.stringify({ shopId }) }
+  );
+
 export const fetchCustomerStatement = (shopCustomerId: string) =>
   apiRequest<{
     shop: { id: string; name: string; phone?: string; category?: string; address?: any };
