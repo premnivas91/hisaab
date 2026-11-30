@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Keep existing files, including /customer.html and static assets.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Expo exports each route as a .html file. /customer has no directory.
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+RewriteRule ^ index.html [L]
