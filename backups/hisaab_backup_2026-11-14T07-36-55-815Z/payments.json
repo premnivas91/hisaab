@@ -1,0 +1,31 @@
+[
+  {
+    "_id": {
+      "$oid": "6ae84540ce82f910d91d73a1"
+    },
+    "shopId": {
+      "$oid": "6ae4964e8bfddfbd5a0b4d00"
+    },
+    "shopCustomerId": {
+      "$oid": "6ae83c27daf430cc09241f79"
+    },
+    "amountMinor": 400000,
+    "currency": "INR",
+    "paymentMethod": "CASH",
+    "paymentDate": {
+      "$date": "2026-11-02T08:09:36.963Z"
+    },
+    "idempotencyKey": "67b0c6ec-f698-419b-8cd0-cd539b1634d3",
+    "status": "FINALIZED",
+    "receivedBy": {
+      "$oid": "6ae4964e8bfddfbd5a0b4cf3"
+    },
+    "createdAt": {
+      "$date": "2026-11-02T08:09:36.964Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-02T08:09:36.964Z"
+    },
+    "__v": 0
+  }
+]

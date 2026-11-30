@@ -1,0 +1,1808 @@
+[
+  {
+    "_id": {
+      "$oid": "6af2e293562353e1c1b8f848"
+    },
+    "userId": {
+      "$oid": "6af2e293562353e1c1b8f841"
+    },
+    "tokenHash": "7e1554ea4a9064d367223d7d3cd3ea8a91e162dff57f8b04c8ea5252f0b22044",
+    "familyId": "458d8cb5-af24-4093-bfa7-f8fbaa86bf88",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T09:23:31.872Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T09:23:31.873Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T09:23:31.873Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2e9bd364ab87884df2f9e"
+    },
+    "userId": {
+      "$oid": "6af2e9bd364ab87884df2f97"
+    },
+    "tokenHash": "bdeca8b8c1559cba5fdf2a0a62553a7a997b69740c3c99aa6cc8125eed6306e8",
+    "familyId": "920c887a-dda1-4234-9418-29f3c8aa21ec",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T09:54:05.803Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T09:54:05.804Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T09:54:05.804Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2e9bd364ab87884df2fa5"
+    },
+    "userId": {
+      "$oid": "6af2e9bd364ab87884df2f97"
+    },
+    "tokenHash": "1ef3e8526b3d4056631e55694286f47b2a621ab24bbb5da2d09922ef95948316",
+    "familyId": "b886e06c-3375-4cbe-9c87-75ae91947667",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T09:54:05.915Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T09:54:05.915Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T09:54:05.915Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2e9bd364ab87884df2faa"
+    },
+    "userId": {
+      "$oid": "6af2e9bd364ab87884df2f97"
+    },
+    "tokenHash": "102c483e881490a67da934dc8d86d249f39717bb7a8b75107fd27e84ec84ec82",
+    "familyId": "9dc947a9-7885-4ab9-bd13-b17d0b902172",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T09:54:05.929Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T09:54:05.929Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T09:54:05.929Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2ec72dbf6cef1386788da"
+    },
+    "userId": {
+      "$oid": "6af2ec72dbf6cef1386788d3"
+    },
+    "tokenHash": "7e3debd0dd44fd856cb30e265d65215fa5811c36fe89408f1309393bb91b3c63",
+    "familyId": "7257f553-af4b-41a0-ab13-1a619d579c19",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T10:05:38.179Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T10:05:38.180Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T10:05:38.180Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2ec72dbf6cef1386788df"
+    },
+    "userId": {
+      "$oid": "6af2ec72dbf6cef1386788d3"
+    },
+    "tokenHash": "30e570a52ad2507a3985e85dd9f01b207c68d979988ded7029d30f00b0bf6749",
+    "familyId": "f0a9043c-482b-4c1c-b85b-bac0dc9d5e28",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T10:05:38.212Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T10:05:38.213Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T10:05:38.213Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2ec77dbf6cef1386788ed"
+    },
+    "userId": {
+      "$oid": "6af2ec72dbf6cef1386788d3"
+    },
+    "tokenHash": "9ecf0d6f61d8e401d03d324e8de338b18011e57fc16bd85e7f5277118787941a",
+    "familyId": "fa22917e-7aea-4123-a0b8-9368ee513f82",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T10:05:43.990Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T10:05:43.990Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T10:05:43.990Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2f21706f4876f3bd84f96"
+    },
+    "userId": {
+      "$oid": "6af2f21706f4876f3bd84f8f"
+    },
+    "tokenHash": "4af1a0313a6ae31bb164aed08a1046f0b2726ec5cfce3656542896694e61160f",
+    "familyId": "c55d15c1-8af5-4d5f-bca7-f53bc21f9955",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T10:29:43.120Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T10:29:43.121Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T10:29:43.121Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2f21706f4876f3bd84f9b"
+    },
+    "userId": {
+      "$oid": "6af2f21706f4876f3bd84f8f"
+    },
+    "tokenHash": "6f85674d684681698cc29427025dd628a8d4b3a011f3f848beb6b23193031bb0",
+    "familyId": "2329f267-6625-4214-8978-1a5dffe12789",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T10:29:43.141Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T10:29:43.142Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T10:29:43.142Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2f22306f4876f3bd84fad"
+    },
+    "userId": {
+      "$oid": "6af2f21706f4876f3bd84f8f"
+    },
+    "tokenHash": "ce5366f48eb100e8d0be74311ba5e3da6113c3ef7eb9050205f1df4e6bc88eec",
+    "familyId": "9d695f45-cd4d-4557-9f5c-22c46265f730",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T10:29:55.093Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T10:29:55.094Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T10:29:55.094Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2f54806567c151e0fdf27"
+    },
+    "userId": {
+      "$oid": "6af2f54806567c151e0fdf20"
+    },
+    "tokenHash": "1a3d6536cb479f5193fd185a0be06e61e196508a70d68a91405cd9a81ad9f758",
+    "familyId": "e7799090-5a72-4779-a2f8-1f5b62745c84",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T10:43:20.629Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T10:43:20.630Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T10:43:20.630Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2f54806567c151e0fdf2e"
+    },
+    "userId": {
+      "$oid": "6af2f54806567c151e0fdf20"
+    },
+    "tokenHash": "6dd1b144d2e4eaa4cf09b9b0abf97bb581d6b9e9b660fa374106110e115e8eaf",
+    "familyId": "840dd790-1c5d-43ec-bd96-62ef84e6e1d2",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T10:43:20.651Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T10:43:20.651Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T10:43:20.651Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2f54806567c151e0fdf35"
+    },
+    "userId": {
+      "$oid": "6af2f54806567c151e0fdf20"
+    },
+    "tokenHash": "195c88bd61c98eae795c482b86a1c337a6f6a332f0735ede39f7b436940f4e65",
+    "familyId": "63d4ac21-f870-4d6d-9d6e-10232a3d1085",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T10:43:20.675Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T10:43:20.676Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T10:43:20.676Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2f54806567c151e0fdf3c"
+    },
+    "userId": {
+      "$oid": "6af2f54806567c151e0fdf20"
+    },
+    "tokenHash": "5fc2f0bb6851a68e7abe3569928f11261b40fa47bf379ca7da988a0374c1946a",
+    "familyId": "741d76c8-91f5-405e-8085-c5c70938e820",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T10:43:20.721Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T10:43:20.722Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T10:43:20.722Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2f54806567c151e0fdf4e"
+    },
+    "userId": {
+      "$oid": "6af2f54806567c151e0fdf47"
+    },
+    "tokenHash": "2a82d74003fc7ce790d74332bacfd1bc09a5e6df3bf7f7f23e4a209e132ea06b",
+    "familyId": "34e8aae2-ba39-435d-aece-50d35b3b2957",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T10:43:20.787Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T10:43:20.787Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T10:43:20.787Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2f54806567c151e0fdf53"
+    },
+    "userId": {
+      "$oid": "6af2f54806567c151e0fdf47"
+    },
+    "tokenHash": "4f1bd2f41fbdb7c92c7123feb905fa8dd4df76fbf6c31ce47da13bf83ebcc991",
+    "familyId": "e19f0b5b-e0b4-481b-9814-7ddd316de469",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T10:43:20.800Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T10:43:20.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T10:43:20.801Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2f7bdda9eab41e018f414"
+    },
+    "userId": {
+      "$oid": "6af2f7bdda9eab41e018f40c"
+    },
+    "tokenHash": "e0ad6f569fb187d3f586064940f9f09bfa417506f3b4d87a493a53638d3de705",
+    "familyId": "99f39504-c1f4-4b1e-b6cd-ef33d6c2ee79",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T10:53:49.151Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T10:53:49.152Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T10:53:49.152Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2f7bdda9eab41e018f419"
+    },
+    "userId": {
+      "$oid": "6af2f7bdda9eab41e018f40c"
+    },
+    "tokenHash": "8ff1e5e857801f890449b317f2bcde78edccd75dd767a25e0740a5c3fe288db1",
+    "familyId": "9b9d7d83-689e-4f65-8d45-5ba1d0026754",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T10:53:49.171Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T10:53:49.171Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T10:53:49.171Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2f7bdda9eab41e018f421"
+    },
+    "userId": {
+      "$oid": "6af2f7bdda9eab41e018f40c"
+    },
+    "tokenHash": "6b9d70556b2c770aa7616cf35268d01cb6307f3fce125a849a15522791c56b86",
+    "familyId": "2fb1df66-217b-45b2-ac3b-45f64cb66a02",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T10:53:49.210Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T10:53:49.211Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T10:53:49.211Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2f7bdda9eab41e018f42a"
+    },
+    "userId": {
+      "$oid": "6af2f7bdda9eab41e018f40c"
+    },
+    "tokenHash": "813c01c02aa62581a1d562955314f57087eed11a056d6ffea2d3089f2c974a1e",
+    "familyId": "e83fc30f-12f3-4ca7-8294-6c8374943a26",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T10:53:49.283Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T10:53:49.283Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T10:53:49.283Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2f7bdda9eab41e018f42f"
+    },
+    "userId": {
+      "$oid": "6af2f7bdda9eab41e018f40c"
+    },
+    "tokenHash": "686fe537615a9304211a7236a504115b601bc0850f5aaa551690f81142803dfb",
+    "familyId": "a28bcb2e-1195-457f-b488-c71518cf71ce",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T10:53:49.315Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T10:53:49.316Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T10:53:49.316Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2faf7da9eab41e018f441"
+    },
+    "userId": {
+      "$oid": "6af2faf7da9eab41e018f43a"
+    },
+    "tokenHash": "a4e711b69177636402cc6015de36e964ed351d4ad5bde6d035c5e84956582876",
+    "familyId": "927cf592-b345-4dda-ab84-939fafc6c5db",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T11:07:35.770Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T11:07:35.771Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T11:07:35.771Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2fb20da9eab41e018f451"
+    },
+    "userId": {
+      "$oid": "6af2fb20da9eab41e018f44a"
+    },
+    "tokenHash": "27c54bbafa31ad823be4543f2cc7ba7c7822a8178bbcf6d6842e181c55d49727",
+    "familyId": "9a6a616c-f686-4695-8216-6f48e8f2d602",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T11:08:16.285Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T11:08:16.285Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T11:08:16.285Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2fb20da9eab41e018f456"
+    },
+    "userId": {
+      "$oid": "6af2fb20da9eab41e018f44a"
+    },
+    "tokenHash": "1bf6c2630c9701752fc93048269bf2e36d39145a8f1cad8a20ea97b717dc2442",
+    "familyId": "83c1e406-6603-4e30-b3be-4df3e3d175e9",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T11:08:16.299Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T11:08:16.300Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T11:08:16.300Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2fb20da9eab41e018f469"
+    },
+    "userId": {
+      "$oid": "6af2fb20da9eab41e018f462"
+    },
+    "tokenHash": "a0408f9bee5945a760e37ce810fc330248ac1db9e2275be99a056cb2f12820fe",
+    "familyId": "2982eb29-8e20-408b-849d-f91aac124117",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T11:08:16.364Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T11:08:16.366Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T11:08:16.366Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2fb20da9eab41e018f470"
+    },
+    "userId": {
+      "$oid": "6af2fb20da9eab41e018f462"
+    },
+    "tokenHash": "666862a247b4fbdcb071cc02c1b271294776b58fd9ad42de5692b2cb6b23fcc7",
+    "familyId": "5876da35-261e-44ed-b5fd-46cacf412432",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-17T11:08:16.382Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T11:08:16.382Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T11:08:16.471Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2fb20da9eab41e018f479"
+    },
+    "userId": {
+      "$oid": "6af2fb20da9eab41e018f462"
+    },
+    "tokenHash": "4ed41fb4883994162002d8cdc039c68e8fcc7d12a47df467f3be6f76f31c26b7",
+    "familyId": "07218e74-d672-4ac6-a00d-f54e8282d43d",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T11:08:16.441Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T11:08:16.441Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T11:08:16.441Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2fb20da9eab41e018f480"
+    },
+    "userId": {
+      "$oid": "6af2fb20da9eab41e018f462"
+    },
+    "tokenHash": "f85d7fc626e2e7ea6864ec465713cd0186f4153be362109c0c3d420b114d8e92",
+    "familyId": "5876da35-261e-44ed-b5fd-46cacf412432",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T11:08:16.472Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T11:08:16.473Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T11:08:16.473Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2fb40da9eab41e018f490"
+    },
+    "userId": {
+      "$oid": "6af2fb40da9eab41e018f489"
+    },
+    "tokenHash": "1cab296e1223b9f79d00c85fd89303519b4f04ec39df24c63283c996059dec59",
+    "familyId": "39125382-9e80-4617-a083-2e2d076c5152",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T11:08:48.320Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T11:08:48.320Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T11:08:48.320Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2fb40da9eab41e018f495"
+    },
+    "userId": {
+      "$oid": "6af2fb40da9eab41e018f489"
+    },
+    "tokenHash": "075effc03c38124af1d11bca6b6229f73f9e0098e891e7fe10aa7363222c19ec",
+    "familyId": "158f18c2-4860-455c-b3c5-8feff06c967b",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T11:08:48.336Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T11:08:48.337Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T11:08:48.337Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2fb40da9eab41e018f4a8"
+    },
+    "userId": {
+      "$oid": "6af2fb40da9eab41e018f4a1"
+    },
+    "tokenHash": "ec97d7136dce7d81cf79233b56ab23e2dc7dbf01bf34137b1a95d09e9e8009d4",
+    "familyId": "c277ec71-dbbb-45ed-91f5-8de81a450883",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T11:08:48.421Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T11:08:48.421Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T11:08:48.421Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2fb40da9eab41e018f4af"
+    },
+    "userId": {
+      "$oid": "6af2fb40da9eab41e018f4a1"
+    },
+    "tokenHash": "cf86392478978af0cec2011faba02c67908d6ae13be775e4b8e85f7aec94e9ff",
+    "familyId": "2969100c-ea23-49a1-add7-b2962804ceee",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-17T11:08:48.458Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T11:08:48.459Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T11:08:48.518Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2fb40da9eab41e018f4b8"
+    },
+    "userId": {
+      "$oid": "6af2fb40da9eab41e018f4a1"
+    },
+    "tokenHash": "e01337ac18a135c42155a78e04ac1cb83b7b29c29b5f0804ff7365e63ce927a2",
+    "familyId": "3a0f45ae-902b-411d-a97a-a1b66d5501d0",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T11:08:48.491Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T11:08:48.491Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T11:08:48.491Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2fb40da9eab41e018f4bf"
+    },
+    "userId": {
+      "$oid": "6af2fb40da9eab41e018f4a1"
+    },
+    "tokenHash": "243081e7e8bcd6700338c0989c5ba2e7d6316b5bf1b063edb0adf237f38b5bdb",
+    "familyId": "2969100c-ea23-49a1-add7-b2962804ceee",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T11:08:48.521Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T11:08:48.521Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T11:08:48.521Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2fe74785e7ddc645afea3"
+    },
+    "userId": {
+      "$oid": "6af2fe74785e7ddc645afe9c"
+    },
+    "tokenHash": "edb8a3d2545ff281282658067e7442996efaecb8a6c3370ef37ae292ec214d29",
+    "familyId": "ec24fd75-0d3d-477a-a481-d32de0ae72ac",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T11:22:28.337Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T11:22:28.338Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T11:22:28.338Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af2fe7d785e7ddc645afeb1"
+    },
+    "userId": {
+      "$oid": "6af2fe74785e7ddc645afe9c"
+    },
+    "tokenHash": "c382dfad9c5b810b4f8629684a1febc55b67458225cc57c3fb64d6d84e4aa89f",
+    "familyId": "b4287a8b-3bdb-4ce1-aa44-e963e8152b75",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-17T11:22:37.887Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T11:22:37.888Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T11:23:01.337Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af304c73250986d43dada88"
+    },
+    "userId": {
+      "$oid": "6af2fe74785e7ddc645afe9c"
+    },
+    "tokenHash": "6bcbf938770ed06cc49f1944bb19d810584cc07dfb6ac2a7f3b33bdf4c42cb8a",
+    "familyId": "daa4ae41-4aea-4dbe-b085-b915006e8eeb",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-17T11:49:27.431Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T11:49:27.432Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T12:30:25.109Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af30e613250986d43dada9f"
+    },
+    "userId": {
+      "$oid": "6af2fe74785e7ddc645afe9c"
+    },
+    "tokenHash": "3920e8cdeaac3181a11ff0ccecc497a1608ec115c8aa96e66cfb02e41b290561",
+    "familyId": "daa4ae41-4aea-4dbe-b085-b915006e8eeb",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-17T12:30:25.115Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T12:30:25.116Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T12:30:25.116Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af30e613250986d43dadaa1"
+    },
+    "userId": {
+      "$oid": "6af2fe74785e7ddc645afe9c"
+    },
+    "tokenHash": "16806f08ba20c74530ad5077877eb231fb334e0a41f59d97153a50dbfa49d89b",
+    "familyId": "daa4ae41-4aea-4dbe-b085-b915006e8eeb",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-17T12:30:25.118Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-10T12:30:25.119Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T12:30:27.706Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af407be25ee4634f12fbcd9"
+    },
+    "userId": {
+      "$oid": "6af2fe74785e7ddc645afe9c"
+    },
+    "tokenHash": "f7279563afa0c8f1b9df99a915afbb60ff64ac19e36efcbcaf193e6fbb1116a3",
+    "familyId": "83b0caf2-10d8-447b-b1cb-a9f1a9bfc88f",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-18T06:14:22.695Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-11T06:14:22.697Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T06:14:22.697Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af41abd06d6a0f63b2490cb"
+    },
+    "userId": {
+      "$oid": "6af2fe74785e7ddc645afe9c"
+    },
+    "tokenHash": "7beb20a1e98e62d13e9452f1d3091a1be0d18bcf79afff696376591a4aadfdee",
+    "familyId": "c16b6945-0a2b-463a-a988-6802ab4eaa4a",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-18T07:35:25.493Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-11T07:35:25.495Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T07:35:28.866Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af41ac406d6a0f63b2490de"
+    },
+    "userId": {
+      "$oid": "6af2fe74785e7ddc645afe9c"
+    },
+    "tokenHash": "15c11ec0c3ee8e2113ff0ff3ce03e8c490089dced55c3c5cc89c9cf2d5fa95af",
+    "familyId": "6b0f07ad-4653-4636-9c0a-e46c1d3c95d6",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-18T07:35:32.138Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-11T07:35:32.139Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T07:48:20.024Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af42bf906d6a0f63b24911e"
+    },
+    "userId": {
+      "$oid": "6af42bf906d6a0f63b249117"
+    },
+    "tokenHash": "472c54a034ccb06a3040c5856985410e53a3b26641ec5fca6fd131212d36512e",
+    "familyId": "621698e4-06a2-481f-a988-d24e2513d2b4",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-18T08:48:57.103Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-11T08:48:57.104Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T08:48:57.104Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4474f04ece786660a28fc"
+    },
+    "userId": {
+      "$oid": "6af2fe74785e7ddc645afe9c"
+    },
+    "tokenHash": "cbe0e4cc00c8e02935a52a3b5c19265c4d7822d321306a45065189c19841b4c4",
+    "familyId": "aa9120fe-914b-4d19-bb86-7a1bb02e1588",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-18T10:45:35.396Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-11T10:45:35.404Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T10:45:35.404Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c2a468ccd9c519317d3b"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "d2c49af518e83f76cf0c0aa69d878daa3c794498906076afe5d24fe0cd6557b8",
+    "familyId": "993720c8-99fe-4cde-be76-eb21f393fc5a",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T07:56:20.852Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T07:56:20.854Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T07:56:20.854Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c2c068ccd9c519317d46"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "3969b04ce0321f1d7aca8c465be4983e2f06375a07bab664dd13a57a686998f7",
+    "familyId": "c2b7fcfb-9318-42ac-80ab-63a06ee3b59c",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T07:56:48.391Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T07:56:48.392Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T07:56:48.392Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c2c568ccd9c519317d4d"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "744623c88280183d6b16a1a5d19c6e096fc76be2a180898a786b7b0d7c829d6c",
+    "familyId": "d356deeb-759d-4c38-94bd-0f7ebbf1e0e8",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T07:56:53.226Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T07:56:53.227Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T07:56:53.227Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c2c968ccd9c519317d52"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "86275356c67f0d174fab6ae19583aa4a89c6e9cf2f4125bf6b928317ba62a804",
+    "familyId": "cd65370e-fd4c-4fb7-bc6d-06bb6337d82e",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T07:56:57.413Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T07:56:57.415Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T07:56:57.415Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c2d568ccd9c519317d6e"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "24434cc3667ecfb7c085cc60284560c9fc784e09e30c3f5ed2b1e6ab8342ad1c",
+    "familyId": "4a7b3357-0251-4372-874d-9b82f860933c",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T07:57:09.343Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T07:57:09.345Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T07:57:09.345Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c2d668ccd9c519317d73"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "b9ff47679d51f7c90cae2288185c7cf7073863f487beda29879315f2f97943b4",
+    "familyId": "0d6a8a40-fbbe-4b54-b5fc-b9c4f4eb74cd",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T07:57:10.825Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T07:57:10.827Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T07:57:30.532Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c2f568ccd9c519317d79"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "a4a2ed038d87421209ad93aee219d998e98ebfc5463110279db349bf42a4467e",
+    "familyId": "c4ffe515-a5b6-439f-8ce2-42c7d48f4414",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T07:57:41.922Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T07:57:41.922Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T07:57:41.922Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c32368ccd9c519317da7"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "556b258ad6d895600add1a825a174e1e29e3aae4377be511408055778254de32",
+    "familyId": "1bf2b46e-f332-4edf-b96e-b96ccb35f91c",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T07:58:27.747Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T07:58:27.748Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T07:58:27.748Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c33868ccd9c519317dad"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "f8b283355d86055ca7d0cc9c6ec87fb5acbff3a9e820e928fb397c04066fd9c1",
+    "familyId": "e896b95e-64e0-449a-9a27-c99551307016",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T07:58:48.206Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T07:58:48.208Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T07:58:48.208Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c33c68ccd9c519317dbe"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "5b44b713a1c2d7c9c9a737a3d862e5fb1c96b1ebaa8f84cae993e474bd439383",
+    "familyId": "beddcf5c-04ca-42bf-81e4-a287d025b10b",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T07:58:52.098Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T07:58:52.100Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T07:58:52.100Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c33d68ccd9c519317dc3"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "45f686791be9d8e3fc7a5b8d17a52c63418f0ff9ef78a221cfd1626a55625282",
+    "familyId": "a63eb8fa-5891-41ef-a61f-abfe9c4ffa93",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T07:58:53.949Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T07:58:53.951Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T07:58:53.951Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c34a68ccd9c519317dca"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "d9b049f8da3da4525418fac215684c17f4eb929511265cd89df3b24839456312",
+    "familyId": "49fe3f2b-53bf-4b06-af29-4cb5f88cf2ff",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T07:59:06.576Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T07:59:06.577Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T07:59:06.577Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c35968ccd9c519317dcf"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "72c717cdf3c01171e8fe514916e2bd59bfe12ee03787e6324e96329fdf8f2482",
+    "familyId": "a3bad976-3ee9-431e-bf28-07df23dd9d42",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T07:59:21.648Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T07:59:21.649Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T07:59:21.649Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c41d68ccd9c519317de7"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "9c0ce6a99031b8a177f865b3c6e3e24b05b1e3ce689a87d5a550e02d3306e874",
+    "familyId": "889fb15d-b50d-44c1-8a70-d77c55d1fbc4",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T08:02:37.036Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T08:02:37.037Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T08:02:37.037Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c43568ccd9c519317df0"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "ba129e406b25685c5e703fc14d16c44226aca1524a8968956e740e1e351e0801",
+    "familyId": "5f9fa4a4-a552-4943-a509-94f4fe131255",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T08:03:01.435Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T08:03:01.436Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T08:03:01.436Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c48068ccd9c519317df8"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "d6ee2bf4e035643e0b494dcfc4ebb2f4e44a8a9dde018682adb91048964c5cfd",
+    "familyId": "97ff3910-2b0e-4fbe-b408-fa1db40750fe",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T08:04:16.012Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T08:04:16.013Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T09:38:37.917Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6cc10a3ed4be5e284ff43"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "685dd2c43eb044c0182bd4180ba47e51b109e0cadc2fef72e12ed7191714e2b2",
+    "familyId": "68852b21-09b1-4b70-8823-6c1407b86e9a",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T08:36:32.814Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T08:36:32.817Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T08:36:32.817Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6cc17a3ed4be5e284ff55"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "02e2b09d8a59d0b3c51b96900d00bc5d55fdb26d895f1786944c09bf73fc4279",
+    "familyId": "7cd228f5-d221-4104-af21-8c2bebdc54d8",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T08:36:39.420Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T08:36:39.421Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T08:36:39.421Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6cc3ea3ed4be5e284ff80"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "da683f685d0720f3958e313ad99fbfce7e904ff34571920e59acca3d51f472eb",
+    "familyId": "23e614f5-cf2b-4c6e-aef8-fe5b5be0bbb9",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T08:37:18.509Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T08:37:18.510Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T08:37:18.510Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6cc40a3ed4be5e284ff85"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "67f02c4eb667b9f58e5cfb26a9cdbd5e36c4ce7069886b5d08ad27d33cde8036",
+    "familyId": "a3666133-4fcc-4bd5-9dfd-401d52a2754a",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T08:37:20.040Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T08:37:20.041Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T08:37:20.041Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6cce1a3ed4be5e284ff8d"
+    },
+    "userId": {
+      "$oid": "6af6cce1a3ed4be5e284ff8a"
+    },
+    "tokenHash": "de2430d872e6734b46a667500b8f3066ab1ece29e9ae8b4ac04180a002b1fb05",
+    "familyId": "85216263-a8e6-4d69-9819-f6ac80e20422",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T08:40:01.532Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T08:40:01.532Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T09:08:19.481Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6d383a3ed4be5e2850014"
+    },
+    "userId": {
+      "$oid": "6af6cce1a3ed4be5e284ff8a"
+    },
+    "tokenHash": "f914de229d12fc21181ec9c586bc10486abd557d1ed40b160cc503545c9b0148",
+    "familyId": "85216263-a8e6-4d69-9819-f6ac80e20422",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T09:08:19.496Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T09:08:19.498Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T09:08:25.731Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6d991a3ed4be5e285003f"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "f84dc38bd54894155b298efdf8a3241e0ae364d36f5cfba7415b4b56a3600dd2",
+    "familyId": "2984a2d1-d46f-4971-9490-9030564f3fd0",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T09:34:09.205Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T09:34:09.205Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T10:19:13.117Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6da9da3ed4be5e2850081"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "66e917303455d6ed4299fcd08dd99084c74a943ef80ebc51748ae0bb2c16a9ec",
+    "familyId": "97ff3910-2b0e-4fbe-b408-fa1db40750fe",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T09:38:37.929Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T09:38:37.931Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T09:38:37.931Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6db2ea3ed4be5e285009a"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "a40d91de46f1d568fdaa9611c9d99a622eb60e6595fdfbfc81ac00ed040ffcce",
+    "familyId": "cf502459-5e15-4e13-a0e4-1839a768989e",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T09:41:02.553Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T09:41:02.554Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T09:41:02.554Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6db34a3ed4be5e28500a4"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "d91fda841ea0f32e134df7f8bbbc6fa81ef8d2376369fe788cdfa9540fe213e3",
+    "familyId": "2a5e9fa8-4ca4-41b3-a270-1d9277fdd043",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T09:41:08.528Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T09:41:08.532Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T10:19:20.074Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6e421a3ed4be5e28500ff"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "5125a99ae3adb22c65f33749cee6b180ce2327475fded811882c99fe4aafc926",
+    "familyId": "2984a2d1-d46f-4971-9490-9030564f3fd0",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T10:19:13.132Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T10:19:13.133Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T11:03:47.035Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6e428a3ed4be5e2850111"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "1e2cb16d6b6950b5d471b17c2133e66bd3af57dcfb846ff28a884ef59acdd41c",
+    "familyId": "2a5e9fa8-4ca4-41b3-a270-1d9277fdd043",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T10:19:20.081Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T10:19:20.082Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T10:27:47.242Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6ee93a3ed4be5e285013e"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "2e5b8d15398853e3c0326711a3a5944cc3bcd1c48fd3c38415724eb6405dff9f",
+    "familyId": "2984a2d1-d46f-4971-9490-9030564f3fd0",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T11:03:47.041Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T11:03:47.041Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T11:21:41.382Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6eeaea3ed4be5e2850157"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "70b8a875899e5af438d3fddf3f7568bb1f7da79017fdb3231aa9d3f107ebe359",
+    "familyId": "4059e8d2-319f-4350-9bf6-66121e648980",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T11:04:14.018Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T11:04:14.018Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T11:34:08.793Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6f2c5a3ed4be5e28501c0"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "330e10b28b0709e1950957091d4b7b3f2f4d333788fdd11d9fd8f251beb4d892",
+    "familyId": "2984a2d1-d46f-4971-9490-9030564f3fd0",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T11:21:41.387Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T11:21:41.388Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T12:10:45.304Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6f5c8a3ed4be5e28501d4"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "b89cdfb5117d14d98b64374cfd8e53397c6cccb732f93077dff7fdab4cd1a44f",
+    "familyId": "a3026d48-cd98-408d-9b4a-4e136bae1cec",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T11:34:32.863Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T11:34:32.864Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T12:11:05.554Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6fe45a3ed4be5e28501ef"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "2cd9da85eb56842b1255d06cb8ffec5e844ffaff3cc3b0d781710c50de1c1010",
+    "familyId": "2984a2d1-d46f-4971-9490-9030564f3fd0",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T12:10:45.316Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T12:10:45.317Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T12:42:39.859Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6fe59a3ed4be5e2850201"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "07fa25b023c4f21286e775f954b8ff5dfc5b54f1b15b42c491b8a15004fe4def",
+    "familyId": "a3026d48-cd98-408d-9b4a-4e136bae1cec",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T12:11:05.566Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T12:11:05.567Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T12:12:02.741Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af7042da3ed4be5e285027b"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "7c698218eef56af20b1a72528b31feb2ebc8664848d36a84f0ad3d6b8bd9f469",
+    "familyId": "43391da2-b1fb-4c71-9fe8-2b2302bfcd5d",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T12:35:57.683Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T12:35:57.685Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T12:38:01.346Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af70504a3ed4be5e285030e"
+    },
+    "userId": {
+      "$oid": "6af70503a3ed4be5e285030a"
+    },
+    "tokenHash": "d154d8a37aa2d84eea80db0086d80a8a2038dd34427f3deb09f76ad8e179dd31",
+    "familyId": "cf56a6f1-4528-4e71-97dd-711b1b08e633",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T12:39:32.171Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T12:39:32.173Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T12:55:18.792Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af705bfa3ed4be5e2850325"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "662ddf406b26896f9a8b8a87697b015c01b59e5e340db4c0034d936aa1855b26",
+    "familyId": "2984a2d1-d46f-4971-9490-9030564f3fd0",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T12:42:39.869Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T12:42:39.869Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T12:42:39.869Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af7075fa3ed4be5e2850359"
+    },
+    "userId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "tokenHash": "7c72f736dd9279a9c4ed2c585f7447436a7703c58385dabe8ebf193eb14cc2fc",
+    "familyId": "3c64e6d1-8288-4021-bfa8-7e1eaec74bae",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T12:49:35.706Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T12:49:35.714Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T12:57:35.013Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af708b6a3ed4be5e285035d"
+    },
+    "userId": {
+      "$oid": "6af70503a3ed4be5e285030a"
+    },
+    "tokenHash": "28d96cce66c05e3f1c39eb726358b517e55ef2061c25b607763c264008d6baa2",
+    "familyId": "cf56a6f1-4528-4e71-97dd-711b1b08e633",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-20T12:55:18.801Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T12:55:18.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T12:55:18.801Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af7095ca3ed4be5e285036c"
+    },
+    "userId": {
+      "$oid": "6af6cce1a3ed4be5e284ff8a"
+    },
+    "tokenHash": "5d2072b9167df114e772d7c98fcf7baf1bd21d3bafe63322f1e26f93e59f0dc8",
+    "familyId": "cfee1701-6363-49a6-bd72-7b1e52080cc5",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T12:58:04.294Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T12:58:04.295Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T13:25:52.931Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af70fe0a3ed4be5e28503e7"
+    },
+    "userId": {
+      "$oid": "6af6cce1a3ed4be5e284ff8a"
+    },
+    "tokenHash": "2b154579608b34a57e2a8a5f37881d261d59c39121ea3df16da7be8a6a7bf400",
+    "familyId": "cfee1701-6363-49a6-bd72-7b1e52080cc5",
+    "isRevoked": true,
+    "expiresAt": {
+      "$date": "2026-11-20T13:25:52.946Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T13:25:52.949Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T13:36:53.578Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af80c55b0e0ac054fda35c0"
+    },
+    "userId": {
+      "$oid": "6af6cce1a3ed4be5e284ff8a"
+    },
+    "tokenHash": "e7e04c0a0090806110ca8f75dc89bd336101e48aac5ecaf60faec5378de00c52",
+    "familyId": "5281a972-40a2-4a52-97cb-92a778bf82a9",
+    "isRevoked": false,
+    "expiresAt": {
+      "$date": "2026-11-21T07:23:01.977Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-14T07:23:01.985Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-14T07:23:01.985Z"
+    },
+    "__v": 0
+  }
+]

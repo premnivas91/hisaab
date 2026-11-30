@@ -1,0 +1,18 @@
+[
+  {
+    "_id": "6ae4964f8bfddfbd5a0b4d57",
+    "provider": "ADMOB",
+    "environment": "PRODUCTION",
+    "androidAppId": "ca-app-pub-1234567890~0987654321",
+    "iosAppId": "ca-app-pub-1234567890~1122334455",
+    "bannerAdUnitIdAndroid": "ca-app-pub-1234567890/1111111111",
+    "bannerAdUnitIdIos": "ca-app-pub-1234567890/2222222222",
+    "isLive": true,
+    "version": 1,
+    "publishedBy": "6ae4964e8bfddfbd5a0b4ce7",
+    "publishedAt": "2026-10-30T13:06:23.115Z",
+    "createdAt": "2026-10-30T13:06:23.116Z",
+    "updatedAt": "2026-10-30T13:06:23.116Z",
+    "__v": 0
+  }
+]

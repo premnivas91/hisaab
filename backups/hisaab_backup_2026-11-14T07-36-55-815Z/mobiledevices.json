@@ -1,0 +1,57 @@
+[
+  {
+    "_id": {
+      "$oid": "6ae4964e1a26f86df2e9c621"
+    },
+    "installationId": "install-uuid-android-001",
+    "__v": 0,
+    "appVersion": "1.0.0",
+    "buildNumber": "101",
+    "createdAt": {
+      "$date": "2026-10-30T13:06:22.812Z"
+    },
+    "lastHeartbeatAt": {
+      "$date": "2026-10-30T13:06:22.832Z"
+    },
+    "platform": "ANDROID",
+    "registeredAt": {
+      "$date": "2026-10-30T13:06:22.812Z"
+    },
+    "status": "REVOKED",
+    "updatedAt": {
+      "$date": "2026-10-30T13:06:23.081Z"
+    },
+    "userId": {
+      "$oid": "6ae4964e8bfddfbd5a0b4cfa"
+    },
+    "revocationReason": "Reported stolen device",
+    "revokedAt": {
+      "$date": "2026-10-30T13:06:23.080Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae4964e8bfddfbd5a0b4d1f"
+    },
+    "userId": {
+      "$oid": "6ae4964e8bfddfbd5a0b4cf3"
+    },
+    "installationId": "install-uuid-ios-offline",
+    "platform": "IOS",
+    "appVersion": "1.0.0",
+    "status": "ONLINE",
+    "lastHeartbeatAt": {
+      "$date": "2026-10-30T13:00:22.840Z"
+    },
+    "registeredAt": {
+      "$date": "2026-10-30T13:00:22.840Z"
+    },
+    "createdAt": {
+      "$date": "2026-10-30T13:06:22.842Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-30T13:06:22.842Z"
+    },
+    "__v": 0
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "name": "@hisaab/web",
+  "version": "1.0.0",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "dev": "expo start --web",
+    "start": "expo start --web",
+    "web": "expo start --web",
+    "build:web": "expo export --platform web",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hisaab/config": "file:../packages/config",
+    "@hisaab/contracts": "file:../packages/contracts",
+    "@hisaab/ui": "file:../packages/ui",
+    "@react-native-firebase/app": "^27.1.1",
+    "@react-native-firebase/auth": "^27.1.1",
+    "@react-native-firebase/messaging": "27.2.0",
+    "@tanstack/react-query": "^5.104.5",
+    "expo": "~58.0.17",
+    "expo-constants": "~58.0.4",
+    "expo-linking": "~58.0.4",
+    "expo-local-authentication": "~58.0.2",
+    "expo-router": "~58.0.25",
+    "expo-secure-store": "~58.0.3",
+    "expo-status-bar": "~58.0.4",
+    "firebase": "^13.4.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.0",
+    "react-native-safe-area-context": "^5.10.1",
+    "react-native-screens": "^4.30.0",
+    "react-native-web": "~0.21.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "^5.9.3"
+  }
+}

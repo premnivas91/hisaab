@@ -1,0 +1,94 @@
+[
+  {
+    "_id": {
+      "$oid": "6af55ee714387cdb3204a900"
+    },
+    "shopId": {
+      "$oid": "6af55ee714387cdb3204a8fc"
+    },
+    "shopCustomerId": {
+      "$oid": "6af55ee714387cdb3204a8fe"
+    },
+    "amountMinor": 50000,
+    "currency": "INR",
+    "description": "Monthly grocery bill",
+    "effectiveDate": {
+      "$date": "2026-11-12T06:38:31.537Z"
+    },
+    "status": "REVERSED",
+    "createdBy": {
+      "$oid": "6af55ee714387cdb3204a8fa"
+    },
+    "createdAt": {
+      "$date": "2026-11-12T06:38:31.538Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-12T06:38:32.164Z"
+    },
+    "__v": 0,
+    "reversalReason": "Super Admin Correction: Authorized correction by operations manager",
+    "reversedAt": {
+      "$date": "2026-11-12T06:38:32.163Z"
+    },
+    "reversedBy": {
+      "$oid": "6af55ee714387cdb3204a8f4"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af55ee814387cdb3204a921"
+    },
+    "shopId": {
+      "$oid": "6af55ee714387cdb3204a8fc"
+    },
+    "shopCustomerId": {
+      "$oid": "6af55ee714387cdb3204a8fe"
+    },
+    "amountMinor": 42000,
+    "currency": "INR",
+    "description": "Billing error adjusted",
+    "effectiveDate": {
+      "$date": "2026-11-12T06:38:31.537Z"
+    },
+    "status": "FINALIZED",
+    "createdBy": {
+      "$oid": "6af55ee714387cdb3204a8f4"
+    },
+    "createdAt": {
+      "$date": "2026-11-12T06:38:32.169Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-12T06:38:32.169Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af7048ea3ed4be5e28502c4"
+    },
+    "shopId": {
+      "$oid": "6af6c2c068ccd9c519317d43"
+    },
+    "shopCustomerId": {
+      "$oid": "6af7048ea3ed4be5e28502bd"
+    },
+    "amountMinor": 10000,
+    "currency": "INR",
+    "description": "Demo",
+    "effectiveDate": {
+      "$date": "2026-11-13T12:37:34.658Z"
+    },
+    "idempotencyKey": "quick-credit-1794573455126-dzvjv",
+    "status": "FINALIZED",
+    "createdBy": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T12:37:34.660Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T12:37:34.660Z"
+    },
+    "__v": 0
+  }
+]

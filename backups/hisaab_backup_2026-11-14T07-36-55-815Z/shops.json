@@ -1,0 +1,42 @@
+[
+  {
+    "_id": {
+      "$oid": "6af55ee714387cdb3204a8fc"
+    },
+    "ownerId": {
+      "$oid": "6af55ee714387cdb3204a8fa"
+    },
+    "name": "Balaji Super Stores",
+    "category": "General Kirana",
+    "phone": "+919777700020",
+    "status": "ACTIVE",
+    "isPrimary": false,
+    "createdAt": {
+      "$date": "2026-11-12T06:38:31.531Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-12T06:38:31.531Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c2c068ccd9c519317d43"
+    },
+    "ownerId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "name": "Prems",
+    "category": "Kirana & Grocery",
+    "phone": "+919789815228",
+    "status": "ACTIVE",
+    "isPrimary": true,
+    "createdAt": {
+      "$date": "2026-11-13T07:56:48.340Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T07:56:48.340Z"
+    },
+    "__v": 0
+  }
+]

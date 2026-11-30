@@ -1,0 +1,34 @@
+[
+  {
+    "_id": "6af83bd899258fd50665a7bb",
+    "shopId": "6af83bd899258fd50665a7b9",
+    "customerPhone": "+919666600021",
+    "customerName": "Karthik Subramanian",
+    "invitationStatus": "NONE",
+    "linkingStatus": "PROVISIONAL",
+    "status": "ACTIVE",
+    "createdAt": "2026-11-14T10:45:44.575Z",
+    "updatedAt": "2026-11-14T10:45:44.575Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc121d8039b430727c0d8e",
+    "shopId": "6af83bd899258fd50665a7b9",
+    "customerId": "6afc121d8039b430727c0d8d",
+    "customerPhone": "+919999922222",
+    "displayPhone": "+91 99999 22222",
+    "customerName": "Customer With Financial Transactions",
+    "status": "INACTIVE",
+    "createdAt": "2026-11-17T08:36:45.875Z",
+    "updatedAt": "2026-11-17T08:36:45.911Z"
+  },
+  {
+    "_id": "6afc3281c8c74f4c83ca805c",
+    "shopId": "6afc3281c8c74f4c83ca805b",
+    "customerName": "Loyal Customer",
+    "customerPhone": "+919988779999",
+    "balance": 500,
+    "createdAt": "2026-11-17T10:54:57.375Z",
+    "updatedAt": "2026-11-17T10:54:57.375Z"
+  }
+]

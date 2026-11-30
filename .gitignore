@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs & caches
+.expo/
+dist/
+build/
+*.tsbuildinfo
+.cxx/
+.gradle/
+.idea/
+.kotlin/
+ios/Pods/
+ios/build/
+*.xcarchive
+
+# Logs & Debugging
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Secrets, Environment & Credentials (NEVER COMMIT)
+.env
+.env.local
+.env.*.local
+.env.development
+*.apk
+*.pem
+*.key
+*.cert
+*.crt
+*.p12
+*.jks
+*.keystore
+!**/debug.keystore
+
+# Local user configs
+local.properties
+
+# Uploaded User Content
+uploads/
+BACKEND/uploads/*
+!BACKEND/uploads/.gitkeep
+
+BACKEND/secrets/

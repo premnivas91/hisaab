@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "Hisaab",
+    "slug": "hisaab-web",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "hisaab",
+    "userInterfaceStyle": "automatic",
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "@react-native-firebase/app",
+      "@react-native-firebase/auth",
+      "expo-router",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Hisaab uses Face ID to unlock the session you already signed in with a PIN."
+        }
+      ]
+    ],
+    "ios": {
+      "bundleIdentifier": "com.hisaab",
+      "icon": "./assets/icon.png",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.hisaab",
+      "icon": "./assets/icon.png",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#A50211"
+      },
+      "permissions": ["USE_BIOMETRIC", "USE_FINGERPRINT"]
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

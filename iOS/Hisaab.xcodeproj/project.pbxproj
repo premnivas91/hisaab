@@ -1,0 +1,11 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		13B07F861A680F5B00A75B9A /* Hisaab */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Hisaab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+	};
+	rootObject = 83CBB9F71A601CBA00E9B192 /* Project object */;
+}

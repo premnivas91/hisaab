@@ -1,0 +1,6 @@
+{
+  "name": "@hisaab/admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reserved workspace for future separate web-only admin portal."
+}

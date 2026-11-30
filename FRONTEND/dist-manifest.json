@@ -1,0 +1,212 @@
+{
+  "builtAt": "2026-11-26T12:46:52.514Z",
+  "bundle": "entry-ae4da65b306c5e2434ccd4beff77adfe.js",
+  "fileCount": 41,
+  "files": [
+    {
+      "path": "+not-found.html",
+      "bytes": 33769,
+      "sha256": "395a94e0beb50028815a6e2c68f68f858ea50aca654d96e08940b61a8d15ac3f"
+    },
+    {
+      "path": "account-deletion.html",
+      "bytes": 44477,
+      "sha256": "1ee58d3ceb2f405760adcc2ecdcd726f84f123ad32cadc60a0a43a2032e0f48f"
+    },
+    {
+      "path": "admin.html",
+      "bytes": 35101,
+      "sha256": "f1163be37da1b8a84cec74d719972e5f95f924820fb54b2b2d9a66d1094b220e"
+    },
+    {
+      "path": "app.html",
+      "bytes": 35190,
+      "sha256": "36b6026db1ba44734b5906fe4cba14553fb8648383d85060a7097e88173fb0ac"
+    },
+    {
+      "path": "assets\\node_modules\\expo-router\\assets\\arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png",
+      "bytes": 9456,
+      "sha256": "6deca32b56b97fa1fa87facd6996b46cc45190a553400e7febdf1d2093099b57"
+    },
+    {
+      "path": "assets\\node_modules\\expo-router\\assets\\error.d1ea1496f9057eb392d5bbf3732a61b7.png",
+      "bytes": 469,
+      "sha256": "c15ec72a74d13957211808313d5c35deb7f7606c6d22dbddceb0000d4e0547ad"
+    },
+    {
+      "path": "assets\\node_modules\\expo-router\\assets\\file.19eeb73b9593a38f8e9f418337fc7d10.png",
+      "bytes": 138,
+      "sha256": "a69a2edb5b6c60b8433d5b6d23c69f520ccd8a602f3f60e7996e489718bc175c"
+    },
+    {
+      "path": "assets\\node_modules\\expo-router\\assets\\forward.d8b800c443b8972542883e0b9de2bdc6.png",
+      "bytes": 188,
+      "sha256": "708a79cf561b8a2a4850ce0254584d3a5231046be08fb7fadf4b6edfdb31178b"
+    },
+    {
+      "path": "assets\\node_modules\\expo-router\\assets\\pkg.ab19f4cbc543357183a20571f68380a3.png",
+      "bytes": 364,
+      "sha256": "27f4d229d440925bf7212d5dfffa45d596b2c7b3bb2905c96b839b2081a1dbeb"
+    },
+    {
+      "path": "assets\\node_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png",
+      "bytes": 653,
+      "sha256": "9adb8c5efca932e2b732b293da813bd2e31952263056bce9e2517fec0f0b6a76"
+    },
+    {
+      "path": "assets\\node_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png",
+      "bytes": 207,
+      "sha256": "84cf5eb3b20250f69e0e4733beb4da5f417f0682892a5ad1b5e62570753c21b1"
+    },
+    {
+      "path": "assets\\node_modules\\expo-router\\assets\\react-navigation\\elements\\clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png",
+      "bytes": 220,
+      "sha256": "d03a5cd7a66ef10c5147916f9d5878b2d0a0a5ad46f405a31cd9967efaa55afd"
+    },
+    {
+      "path": "assets\\node_modules\\expo-router\\assets\\react-navigation\\elements\\clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@2x.png",
+      "bytes": 334,
+      "sha256": "ab5613d2ce70fa67c5926e831353664945199fc195fa6fe76c5fe3cec452e31a"
+    },
+    {
+      "path": "assets\\node_modules\\expo-router\\assets\\react-navigation\\elements\\clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@3x.png",
+      "bytes": 502,
+      "sha256": "c4e54e6a0a7de636aa153378fbc62ea4a41695bfedf807f90df7b18ffd733f67"
+    },
+    {
+      "path": "assets\\node_modules\\expo-router\\assets\\react-navigation\\elements\\clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@4x.png",
+      "bytes": 645,
+      "sha256": "c86bb485eee687e06c500fc4234f51a6784b4530c2ae11d0c76481110bce3105"
+    },
+    {
+      "path": "assets\\node_modules\\expo-router\\assets\\react-navigation\\elements\\close-icon.808e1b1b9b53114ec2838071a7e6daa7.png",
+      "bytes": 141,
+      "sha256": "b1bc1810ca23e2c38cd76971c43591d726161061240d8b792b05757196ddb528"
+    },
+    {
+      "path": "assets\\node_modules\\expo-router\\assets\\react-navigation\\elements\\close-icon.808e1b1b9b53114ec2838071a7e6daa7@2x.png",
+      "bytes": 201,
+      "sha256": "cbdf9213e55f65c48d076acd8423b7c9aee4f1b81101ff6c95a38c4cd8a86461"
+    },
+    {
+      "path": "assets\\node_modules\\expo-router\\assets\\react-navigation\\elements\\close-icon.808e1b1b9b53114ec2838071a7e6daa7@3x.png",
+      "bytes": 266,
+      "sha256": "d05c9d30d79f45a78e5585a2e7ec67c6a06a883dd9137e1d5059e8c87b33ce76"
+    },
+    {
+      "path": "assets\\node_modules\\expo-router\\assets\\react-navigation\\elements\\close-icon.808e1b1b9b53114ec2838071a7e6daa7@4x.png",
+      "bytes": 332,
+      "sha256": "2325c53a73e54c438cbbc60dffdd8b513d471ba42e2f56713ef404b95e0ca1fc"
+    },
+    {
+      "path": "assets\\node_modules\\expo-router\\assets\\react-navigation\\elements\\search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png",
+      "bytes": 928,
+      "sha256": "5d075e0c287c4f4441b5b5c8fc7ea5cd27c11bb617ecea09755955bcb1889083"
+    },
+    {
+      "path": "assets\\node_modules\\expo-router\\assets\\sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png",
+      "bytes": 465,
+      "sha256": "acf691957a3bcce7d195856dce98a5cf14dce10bea28aa5c10b3550c078e23b5"
+    },
+    {
+      "path": "assets\\node_modules\\expo-router\\assets\\unmatched.20e71bdf79e3a97bf55fd9e164041578.png",
+      "bytes": 4752,
+      "sha256": "efc79da3c4c97dfb1571bff6202958ab0529c5aa31e8392600578b3e359d1447"
+    },
+    {
+      "path": "customer.html",
+      "bytes": 35190,
+      "sha256": "36b6026db1ba44734b5906fe4cba14553fb8648383d85060a7097e88173fb0ac"
+    },
+    {
+      "path": "deletion.html",
+      "bytes": 44477,
+      "sha256": "1ee58d3ceb2f405760adcc2ecdcd726f84f123ad32cadc60a0a43a2032e0f48f"
+    },
+    {
+      "path": "favicon.ico",
+      "bytes": 14510,
+      "sha256": "05ff1674b5f9eb0cb4c563152921ef9676b603dd87ec8dfdbb701a6d8259cff1"
+    },
+    {
+      "path": "help-and-support.html",
+      "bytes": 43912,
+      "sha256": "23e5e29350f6e15685147e11319028254b6b6ea15d87b8300d15e0eec7ca2522"
+    },
+    {
+      "path": "help-support.html",
+      "bytes": 43912,
+      "sha256": "23e5e29350f6e15685147e11319028254b6b6ea15d87b8300d15e0eec7ca2522"
+    },
+    {
+      "path": "help.html",
+      "bytes": 43912,
+      "sha256": "23e5e29350f6e15685147e11319028254b6b6ea15d87b8300d15e0eec7ca2522"
+    },
+    {
+      "path": "index.html",
+      "bytes": 85598,
+      "sha256": "2a20db0abb235cda39ce7dc421198e76bdb36fb753afd378a5d42e80ff09cf37"
+    },
+    {
+      "path": "invite.html",
+      "bytes": 36691,
+      "sha256": "0e3bc2f95563be40b10b81c65cff3560441df6a160d675302fde59961a587a60"
+    },
+    {
+      "path": "legal.html",
+      "bytes": 46636,
+      "sha256": "562eaf2394100efd26a828a4a5d5bd467e5232749d1ac85b4f118fc631a6d5d5"
+    },
+    {
+      "path": "privacy-policy.html",
+      "bytes": 46636,
+      "sha256": "562eaf2394100efd26a828a4a5d5bd467e5232749d1ac85b4f118fc631a6d5d5"
+    },
+    {
+      "path": "privacy.html",
+      "bytes": 46636,
+      "sha256": "562eaf2394100efd26a828a4a5d5bd467e5232749d1ac85b4f118fc631a6d5d5"
+    },
+    {
+      "path": "retailer.html",
+      "bytes": 35190,
+      "sha256": "36b6026db1ba44734b5906fe4cba14553fb8648383d85060a7097e88173fb0ac"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 106,
+      "sha256": "86fe1b4627203ae999dce4bca17ca05479618f965d400606d31e095da926f22e"
+    },
+    {
+      "path": "sitemap.xml",
+      "bytes": 605,
+      "sha256": "419c885029053f5429bb9c6bbeaaa19cfb94922889f0bcc9376e562055b3a998"
+    },
+    {
+      "path": "terms-and-conditions.html",
+      "bytes": 43706,
+      "sha256": "5fbaf62ebe02879039b6b1a2d4dba1d131463c1ab8cbfccf602488db831d514d"
+    },
+    {
+      "path": "terms.html",
+      "bytes": 43706,
+      "sha256": "5fbaf62ebe02879039b6b1a2d4dba1d131463c1ab8cbfccf602488db831d514d"
+    },
+    {
+      "path": "_expo\\.routes.json",
+      "bytes": 21,
+      "sha256": "18234e6b8c5aee837883245f400d379f3f9686f1396b7d90d7ebcdad76c51d47"
+    },
+    {
+      "path": "_expo\\static\\js\\web\\entry-ae4da65b306c5e2434ccd4beff77adfe.js",
+      "bytes": 2835934,
+      "sha256": "4ccd71097fe418eac7122bb522180a8d38065d7e53e55a2f0362a3168f37bd8f"
+    },
+    {
+      "path": "_sitemap.html",
+      "bytes": 33769,
+      "sha256": "395a94e0beb50028815a6e2c68f68f858ea50aca654d96e08940b61a8d15ac3f"
+    }
+  ]
+}

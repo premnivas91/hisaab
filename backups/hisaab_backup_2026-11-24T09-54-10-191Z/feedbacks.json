@@ -1,0 +1,130 @@
+[
+  {
+    "_id": "6afadf27b5b16e33535cfe61",
+    "ticketId": "FB-75998",
+    "userId": "6afaddb1176d2601f2a29b77",
+    "userName": "Aravind Customer",
+    "userMobile": "+919876540001",
+    "accountType": "CUSTOMER",
+    "activeMode": "CUSTOMER",
+    "platform": "ANDROID",
+    "appVersion": "1.0.0",
+    "category": "PAYMENT_ISSUE",
+    "rating": 5,
+    "subject": "Delayed UPI Payment Reflection",
+    "description": "Scanned store QR code for Rs 750 payment. Amount debited from bank but ledger took 15 mins to reflect.",
+    "attachments": [
+      {
+        "id": "d4141627-25ad-48d8-a4f6-4a8d2d2f485c",
+        "name": "payment_receipt.png",
+        "size": 1024,
+        "mimeType": "image/png",
+        "storedFilename": "att_FB-75998_1794826023043_d4141627.png",
+        "url": "/api/v1/feedback/attachments/d4141627-25ad-48d8-a4f6-4a8d2d2f485c",
+        "uploadedAt": "2026-11-16T10:47:03.044Z"
+      }
+    ],
+    "status": "RESOLVED",
+    "priority": "URGENT",
+    "activityHistory": [
+      {
+        "action": "CREATED",
+        "actorId": "6afaddb1176d2601f2a29b77",
+        "actorName": "Aravind Customer",
+        "actorRole": "CUSTOMER",
+        "details": "Ticket created under category PAYMENT_ISSUE",
+        "timestamp": "2026-11-16T10:47:03.045Z"
+      },
+      {
+        "action": "ADMIN_UPDATED",
+        "actorId": "6afadf27b5b16e33535cfe99",
+        "actorName": "Administrator",
+        "actorRole": "SUPER_ADMIN",
+        "details": "Status changed from NEW to IN_PROGRESS • Priority changed from HIGH to URGENT • Internal notes updated",
+        "timestamp": "2026-11-16T10:47:03.536Z"
+      },
+      {
+        "action": "ADMIN_REPLIED",
+        "actorId": "6afadf27b5b16e33535cfe99",
+        "actorName": "Hisaab Support",
+        "actorRole": "SUPER_ADMIN",
+        "details": "Admin replied. Status set to UNDER_REVIEW",
+        "timestamp": "2026-11-16T10:47:03.568Z"
+      },
+      {
+        "action": "USER_REPLIED",
+        "actorId": "6afaddb1176d2601f2a29b77",
+        "actorName": "Aravind Customer",
+        "actorRole": "USER",
+        "details": "User posted a reply to the ticket",
+        "timestamp": "2026-11-16T10:47:03.616Z"
+      },
+      {
+        "action": "ADMIN_UPDATED",
+        "actorId": "6afadf27b5b16e33535cfe99",
+        "actorName": "Administrator",
+        "actorRole": "SUPER_ADMIN",
+        "details": "Status changed from UNDER_REVIEW to RESOLVED",
+        "timestamp": "2026-11-16T10:47:03.646Z"
+      }
+    ],
+    "adminReplies": [
+      {
+        "id": "6e2abeca-acf8-48ae-9a8a-0da1751b0012",
+        "senderId": "6afadf27b5b16e33535cfe99",
+        "senderName": "Hisaab Support",
+        "senderRole": "ADMIN",
+        "message": "We identified the webhook latency with our banking switch. All ledger records now sync within 3 seconds.",
+        "createdAt": "2026-11-16T10:47:03.567Z",
+        "attachments": []
+      },
+      {
+        "id": "2fd96b4c-078c-4a0f-8c56-356381270a0d",
+        "senderId": "6afaddb1176d2601f2a29b77",
+        "senderName": "Aravind Customer",
+        "senderRole": "USER",
+        "message": "Confirmed! Just tested a Rs 100 transaction and it reflected immediately. Thank you!",
+        "attachments": [],
+        "createdAt": "2026-11-16T10:47:03.616Z"
+      }
+    ],
+    "createdAt": "2026-11-16T10:47:03.052Z",
+    "updatedAt": "2026-11-16T10:47:03.648Z",
+    "__v": 4,
+    "adminNotes": "Investigating gateway webhook delivery delays with payment partner.",
+    "adminResponse": "We identified the webhook latency with our banking switch. All ledger records now sync within 3 seconds.",
+    "respondedBy": "Hisaab Support",
+    "resolvedAt": "2026-11-16T10:47:03.646Z"
+  },
+  {
+    "_id": "6afadf27b5b16e33535cfe8b",
+    "ticketId": "FB-01998",
+    "userId": "6afadf27b5b16e33535cfe6f",
+    "userName": "Kiran Kirana Merchant",
+    "userMobile": "+919876540002",
+    "accountType": "SHOP_OWNER",
+    "activeMode": "SHOP_OWNER",
+    "platform": "ANDROID",
+    "appVersion": "1.0.0",
+    "category": "FEATURE_REQUEST",
+    "subject": "Bluetooth Thermal Bill Printing Support",
+    "description": "Would like to connect portable thermal POS printer for billing receipts.",
+    "attachments": [],
+    "status": "NEW",
+    "priority": "MEDIUM",
+    "activityHistory": [
+      {
+        "action": "CREATED",
+        "actorId": "6afadf27b5b16e33535cfe6f",
+        "actorName": "Kiran Kirana Merchant",
+        "actorRole": "SHOP_OWNER",
+        "details": "Ticket created under category FEATURE_REQUEST",
+        "timestamp": "2026-11-16T10:47:03.288Z"
+      }
+    ],
+    "adminReplies": [],
+    "createdAt": "2026-11-16T10:47:03.291Z",
+    "updatedAt": "2026-11-16T10:47:03.291Z",
+    "__v": 0
+  }
+]

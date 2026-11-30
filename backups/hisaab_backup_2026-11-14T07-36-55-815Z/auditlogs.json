@@ -1,0 +1,221 @@
+[
+  {
+    "_id": {
+      "$oid": "6af55ee714387cdb3204a910"
+    },
+    "actorId": {
+      "$oid": "6af55ee714387cdb3204a8f2"
+    },
+    "action": "ADMIN_USER_PROVISIONED",
+    "entityType": "User",
+    "entityId": {
+      "$oid": "6af55ee714387cdb3204a90e"
+    },
+    "reason": "Authorized hiring for internal security risk auditing team",
+    "metadata": {
+      "adminRole": "ADMIN",
+      "department": "Security & Risk",
+      "title": "Senior Risk Analyst",
+      "mfaEnforced": true
+    },
+    "createdAt": {
+      "$date": "2026-11-12T06:38:31.684Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af55ee814387cdb3204a926"
+    },
+    "actorId": {
+      "$oid": "6af55ee714387cdb3204a8f4"
+    },
+    "action": "ADMIN_TRANSACTION_CORRECTED",
+    "entityType": "CreditEntry",
+    "entityId": {
+      "$oid": "6af55ee714387cdb3204a900"
+    },
+    "shopId": {
+      "$oid": "6af55ee714387cdb3204a8fc"
+    },
+    "reason": "Authorized correction by operations manager",
+    "metadata": {
+      "originalAmountMinor": 50000,
+      "newAmountMinor": 42000,
+      "adjustmentEntryId": {
+        "$oid": "6af55ee814387cdb3204a921"
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-12T06:38:32.288Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af55ee814387cdb3204a92b"
+    },
+    "actorId": {
+      "$oid": "6af55ee714387cdb3204a8f2"
+    },
+    "action": "ADMIN_ROLE_ASSIGNED",
+    "entityType": "User",
+    "entityId": {
+      "$oid": "6af55ee714387cdb3204a8f6"
+    },
+    "reason": "Performance promotion approved by executive management",
+    "metadata": {
+      "changes": {
+        "department": {
+          "old": "Customer Care",
+          "new": "Advanced Operations"
+        },
+        "title": {
+          "old": "Senior Support Agent",
+          "new": "Promoted Operations Associate"
+        },
+        "adminRole": {
+          "old": "SUPPORT_AGENT",
+          "new": "ADMIN"
+        }
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-12T06:38:32.314Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af55ee814387cdb3204a937"
+    },
+    "actorId": {
+      "$oid": "6af55ee714387cdb3204a8f2"
+    },
+    "action": "ADMIN_ACCESS_REVOKED",
+    "entityType": "User",
+    "entityId": {
+      "$oid": "6af55ee814387cdb3204a931"
+    },
+    "reason": "Contract period completed",
+    "createdAt": {
+      "$date": "2026-11-12T06:38:32.380Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c2ce68ccd9c519317d59"
+    },
+    "actorId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "action": "SHOP_CREATED",
+    "entityType": "Shop",
+    "entityId": {
+      "$oid": "6af6c2ce68ccd9c519317d56"
+    },
+    "shopId": {
+      "$oid": "6af6c2ce68ccd9c519317d56"
+    },
+    "metadata": {
+      "name": "Prems",
+      "isPrimary": false
+    },
+    "createdAt": {
+      "$date": "2026-11-13T07:57:02.849Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6c31968ccd9c519317d9d"
+    },
+    "actorId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "action": "SHOP_DELETED",
+    "entityType": "Shop",
+    "entityId": {
+      "$oid": "6af6c2ce68ccd9c519317d56"
+    },
+    "metadata": {
+      "shopName": "Prems"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T07:58:17.985Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6cc37a3ed4be5e284ff77"
+    },
+    "actorId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "action": "CUSTOMER_NAME_UPDATED",
+    "entityType": "User",
+    "entityId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "metadata": {
+      "newName": "Prem Nivas",
+      "updatedShopCustomers": 0
+    },
+    "createdAt": {
+      "$date": "2026-11-13T08:37:11.858Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af7048ea3ed4be5e28502bf"
+    },
+    "actorId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "action": "CUSTOMER_LINKED",
+    "entityType": "ShopCustomer",
+    "entityId": {
+      "$oid": "6af7048ea3ed4be5e28502bd"
+    },
+    "shopId": {
+      "$oid": "6af6c2c068ccd9c519317d43"
+    },
+    "metadata": {
+      "customerPhone": "+919344713546",
+      "customerName": "Karthik Kumar",
+      "linkingStatus": "PROVISIONAL",
+      "source": "GIVE_CREDIT"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T12:37:34.329Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af7048ea3ed4be5e28502c6"
+    },
+    "actorId": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "action": "CREDIT_CREATED",
+    "entityType": "CreditEntry",
+    "entityId": {
+      "$oid": "6af7048ea3ed4be5e28502c4"
+    },
+    "shopId": {
+      "$oid": "6af6c2c068ccd9c519317d43"
+    },
+    "metadata": {
+      "amountMinor": 10000,
+      "currency": "INR"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T12:37:34.758Z"
+    },
+    "__v": 0
+  }
+]

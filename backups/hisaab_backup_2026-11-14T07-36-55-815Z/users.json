@@ -1,0 +1,364 @@
+[
+  {
+    "_id": {
+      "$oid": "6af55ee714387cdb3204a8f2"
+    },
+    "mobile": "+919999900001",
+    "name": "Hitasoft Super Administrator",
+    "preferredLanguage": "en",
+    "roles": [
+      "ADMIN",
+      "CUSTOMER"
+    ],
+    "accountType": "CUSTOMER",
+    "activeMode": "CUSTOMER",
+    "isOnboarded": false,
+    "status": "ACTIVE",
+    "tokenVersion": 0,
+    "isMobileVerified": true,
+    "isEmailVerified": false,
+    "adminRole": "SUPER_ADMIN",
+    "adminPermissions": [],
+    "mfaEnforced": false,
+    "verifiedAt": {
+      "$date": "2026-11-12T06:38:31.485Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-12T06:38:31.486Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-12T06:38:31.486Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af55ee714387cdb3204a8f4"
+    },
+    "mobile": "+919999900002",
+    "name": "Prakash Operations Lead",
+    "preferredLanguage": "en",
+    "roles": [
+      "ADMIN",
+      "CUSTOMER"
+    ],
+    "accountType": "CUSTOMER",
+    "activeMode": "CUSTOMER",
+    "isOnboarded": false,
+    "status": "ACTIVE",
+    "tokenVersion": 0,
+    "isMobileVerified": true,
+    "isEmailVerified": false,
+    "adminRole": "ADMIN",
+    "adminPermissions": [],
+    "adminDepartment": "Platform Operations",
+    "adminTitle": "Operations Manager",
+    "mfaEnforced": false,
+    "verifiedAt": {
+      "$date": "2026-11-12T06:38:31.505Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-12T06:38:31.506Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-12T06:38:31.506Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af55ee714387cdb3204a8f6"
+    },
+    "mobile": "+919999900003",
+    "name": "Anitha Support Specialist",
+    "preferredLanguage": "en",
+    "roles": [
+      "ADMIN",
+      "CUSTOMER"
+    ],
+    "accountType": "CUSTOMER",
+    "activeMode": "CUSTOMER",
+    "isOnboarded": false,
+    "status": "ACTIVE",
+    "tokenVersion": 1,
+    "isMobileVerified": true,
+    "isEmailVerified": false,
+    "adminRole": "ADMIN",
+    "adminPermissions": [],
+    "adminDepartment": "Advanced Operations",
+    "adminTitle": "Promoted Operations Associate",
+    "mfaEnforced": false,
+    "verifiedAt": {
+      "$date": "2026-11-12T06:38:31.510Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-12T06:38:31.511Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-12T06:38:32.311Z"
+    },
+    "__v": 0,
+    "assignedAt": {
+      "$date": "2026-11-12T06:38:32.309Z"
+    },
+    "assignedBy": {
+      "$oid": "6af55ee714387cdb3204a8f2"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af55ee714387cdb3204a8f8"
+    },
+    "mobile": "+919999900004",
+    "name": "Meenakshi Auditor",
+    "preferredLanguage": "en",
+    "roles": [
+      "ADMIN",
+      "CUSTOMER"
+    ],
+    "accountType": "CUSTOMER",
+    "activeMode": "CUSTOMER",
+    "isOnboarded": false,
+    "status": "ACTIVE",
+    "tokenVersion": 0,
+    "isMobileVerified": true,
+    "isEmailVerified": false,
+    "adminRole": "AUDITOR",
+    "adminPermissions": [],
+    "adminDepartment": "Financial Compliance",
+    "adminTitle": "Statutory Auditor",
+    "mfaEnforced": false,
+    "verifiedAt": {
+      "$date": "2026-11-12T06:38:31.516Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-12T06:38:31.518Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-12T06:38:31.518Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af55ee714387cdb3204a8fa"
+    },
+    "mobile": "+919777700020",
+    "name": "Balaji Stores Merchant",
+    "preferredLanguage": "en",
+    "roles": [
+      "SHOP_OWNER",
+      "CUSTOMER"
+    ],
+    "accountType": "SHOP_OWNER",
+    "activeMode": "CUSTOMER",
+    "isOnboarded": false,
+    "status": "ACTIVE",
+    "tokenVersion": 0,
+    "isMobileVerified": true,
+    "isEmailVerified": false,
+    "adminPermissions": [],
+    "mfaEnforced": false,
+    "verifiedAt": {
+      "$date": "2026-11-12T06:38:31.521Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-12T06:38:31.522Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-12T06:38:31.522Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af55ee714387cdb3204a90e"
+    },
+    "mobile": "+919840011223",
+    "name": "Vikram Sundaram",
+    "email": "vikram.s@hitasoft.com",
+    "preferredLanguage": "en",
+    "roles": [
+      "ADMIN",
+      "CUSTOMER"
+    ],
+    "accountType": "CUSTOMER",
+    "activeMode": "CUSTOMER",
+    "isOnboarded": false,
+    "status": "ACTIVE",
+    "tokenVersion": 0,
+    "isMobileVerified": true,
+    "isEmailVerified": false,
+    "adminRole": "ADMIN",
+    "adminPermissions": [],
+    "adminDepartment": "Security & Risk",
+    "adminTitle": "Senior Risk Analyst",
+    "assignedBy": {
+      "$oid": "6af55ee714387cdb3204a8f2"
+    },
+    "assignedAt": {
+      "$date": "2026-11-12T06:38:31.671Z"
+    },
+    "mfaEnforced": true,
+    "verifiedAt": {
+      "$date": "2026-11-12T06:38:31.672Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-12T06:38:31.673Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-12T06:38:31.673Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af55ee814387cdb3204a931"
+    },
+    "mobile": "+919888800099",
+    "name": "Temporary Staff Member",
+    "preferredLanguage": "en",
+    "roles": [
+      "CUSTOMER"
+    ],
+    "accountType": "CUSTOMER",
+    "activeMode": "CUSTOMER",
+    "isOnboarded": false,
+    "status": "ACTIVE",
+    "tokenVersion": 1,
+    "isMobileVerified": true,
+    "isEmailVerified": false,
+    "adminPermissions": [],
+    "mfaEnforced": false,
+    "verifiedAt": {
+      "$date": "2026-11-12T06:38:32.349Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-12T06:38:32.349Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-12T06:38:32.374Z"
+    },
+    "__v": 1
+  },
+  {
+    "_id": {
+      "$oid": "6af6c2a468ccd9c519317d38"
+    },
+    "mobile": "+919789815228",
+    "firebaseUid": "4uSFPvvLd7RxKsMGrDXCavvcezl2",
+    "pinHash": "$argon2id$v=19$m=19456,t=2,p=1$ENfATC99zxMFj4PZ4t7txA$nW/yAw9W3+8rVpaivEt3lltQrCOTlX6SRblhJXo0/LY",
+    "pinSetAt": {
+      "$date": "2026-11-13T07:56:20.509Z"
+    },
+    "pinFailedAttempts": 0,
+    "authMigrationStatus": "PIN_ENABLED",
+    "preferredLanguage": "en",
+    "roles": [
+      "CUSTOMER",
+      "SHOP_OWNER"
+    ],
+    "accountType": "SHOP_OWNER",
+    "activeMode": "CUSTOMER",
+    "isOnboarded": true,
+    "status": "ACTIVE",
+    "tokenVersion": 0,
+    "isMobileVerified": true,
+    "isEmailVerified": false,
+    "verifiedAt": {
+      "$date": "2026-11-13T07:56:20.509Z"
+    },
+    "adminPermissions": [],
+    "mfaEnforced": false,
+    "registrationOperationId": "27948395-2abe-47b7-9d90-4bf37cc93e9b",
+    "createdAt": {
+      "$date": "2026-11-13T07:56:20.635Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T12:49:35.629Z"
+    },
+    "__v": 0,
+    "primaryShopId": {
+      "$oid": "6af6c2c068ccd9c519317d43"
+    },
+    "lastLoginAt": {
+      "$date": "2026-11-13T12:35:57.476Z"
+    },
+    "name": "Prem Nivas"
+  },
+  {
+    "_id": {
+      "$oid": "6af6cce1a3ed4be5e284ff8a"
+    },
+    "mobile": "+919876543210",
+    "pinFailedAttempts": 0,
+    "authMigrationStatus": "UNMIGRATED",
+    "name": "Hitasoft Super Administrator",
+    "preferredLanguage": "en",
+    "roles": [
+      "ADMIN",
+      "SHOP_OWNER",
+      "CUSTOMER"
+    ],
+    "accountType": "SHOP_OWNER",
+    "activeMode": "SHOP_OWNER",
+    "isOnboarded": true,
+    "status": "ACTIVE",
+    "tokenVersion": 0,
+    "isMobileVerified": true,
+    "isEmailVerified": false,
+    "adminPermissions": [],
+    "mfaEnforced": false,
+    "verifiedAt": {
+      "$date": "2026-11-13T08:40:01.473Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T08:40:01.473Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-14T07:23:01.942Z"
+    },
+    "__v": 0,
+    "lastLoginAt": {
+      "$date": "2026-11-14T07:23:01.914Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af70503a3ed4be5e285030a"
+    },
+    "mobile": "+919344713546",
+    "firebaseUid": "VLlevKmArpemiP64wX08DGKVaPh2",
+    "pinHash": "$argon2id$v=19$m=19456,t=2,p=1$ng/pgUnugRc3YpNOGFDRbA$rcy34hnpOY1+aSrMUPqHdFMQiOtarGjI0rcmUrr5OC0",
+    "pinSetAt": {
+      "$date": "2026-11-13T12:39:31.751Z"
+    },
+    "pinFailedAttempts": 0,
+    "authMigrationStatus": "PIN_ENABLED",
+    "name": "Karthikeyan",
+    "preferredLanguage": "en",
+    "roles": [
+      "CUSTOMER"
+    ],
+    "accountType": "CUSTOMER",
+    "activeMode": "CUSTOMER",
+    "isOnboarded": true,
+    "status": "ACTIVE",
+    "tokenVersion": 0,
+    "isMobileVerified": true,
+    "isEmailVerified": false,
+    "verifiedAt": {
+      "$date": "2026-11-13T12:39:31.751Z"
+    },
+    "adminPermissions": [],
+    "mfaEnforced": false,
+    "registrationOperationId": "1f95d4d6-d503-436f-be52-fa1986d41e8d",
+    "createdAt": {
+      "$date": "2026-11-13T12:39:31.931Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T12:39:31.931Z"
+    },
+    "__v": 0
+  }
+]

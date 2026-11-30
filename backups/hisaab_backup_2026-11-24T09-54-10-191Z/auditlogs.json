@@ -1,0 +1,836 @@
+[
+  {
+    "_id": "6af83bd899258fd50665a7cd",
+    "actorId": "6af83bd899258fd50665a7af",
+    "action": "ADMIN_USER_PROVISIONED",
+    "entityType": "User",
+    "entityId": "6af83bd899258fd50665a7cb",
+    "reason": "Authorized hiring for internal security risk auditing team",
+    "metadata": {
+      "adminRole": "ADMIN",
+      "department": "Security & Risk",
+      "title": "Senior Risk Analyst",
+      "mfaEnforced": true
+    },
+    "createdAt": "2026-11-14T10:45:44.688Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af83bd899258fd50665a7e3",
+    "actorId": "6af83bd899258fd50665a7b1",
+    "action": "ADMIN_TRANSACTION_CORRECTED",
+    "entityType": "CreditEntry",
+    "entityId": "6af83bd899258fd50665a7bd",
+    "shopId": "6af83bd899258fd50665a7b9",
+    "reason": "Authorized correction by operations manager",
+    "metadata": {
+      "originalAmountMinor": 50000,
+      "newAmountMinor": 42000,
+      "adjustmentEntryId": "6af83bd899258fd50665a7de"
+    },
+    "createdAt": "2026-11-14T10:45:44.938Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af83bd899258fd50665a7e8",
+    "actorId": "6af83bd899258fd50665a7af",
+    "action": "ADMIN_ROLE_ASSIGNED",
+    "entityType": "User",
+    "entityId": "6af83bd899258fd50665a7b3",
+    "reason": "Performance promotion approved by executive management",
+    "metadata": {
+      "changes": {
+        "department": {
+          "old": "Customer Care",
+          "new": "Advanced Operations"
+        },
+        "title": {
+          "old": "Senior Support Agent",
+          "new": "Promoted Operations Associate"
+        },
+        "adminRole": {
+          "old": "SUPPORT_AGENT",
+          "new": "ADMIN"
+        }
+      }
+    },
+    "createdAt": "2026-11-14T10:45:44.958Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af83bd999258fd50665a7f4",
+    "actorId": "6af83bd899258fd50665a7af",
+    "action": "ADMIN_ACCESS_REVOKED",
+    "entityType": "User",
+    "entityId": "6af83bd899258fd50665a7ee",
+    "reason": "Contract period completed",
+    "createdAt": "2026-11-14T10:45:45.009Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af83e9c13674f27007fc673",
+    "actorId": "6af83c2c82d0494e9cb60ea4",
+    "action": "ADMIN_ACCESS_REVOKED",
+    "entityType": "User",
+    "entityId": "6af83bd899258fd50665a7cb",
+    "reason": "TEST",
+    "createdAt": "2026-11-14T10:57:32.538Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af83ea013674f27007fc67d",
+    "actorId": "6af83c2c82d0494e9cb60ea4",
+    "action": "ADMIN_ACCESS_REVOKED",
+    "entityType": "User",
+    "entityId": "6af83bd899258fd50665a7b5",
+    "reason": "TEST",
+    "createdAt": "2026-11-14T10:57:36.462Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af83ea513674f27007fc687",
+    "actorId": "6af83c2c82d0494e9cb60ea4",
+    "action": "ADMIN_ACCESS_REVOKED",
+    "entityType": "User",
+    "entityId": "6af83bd899258fd50665a7b3",
+    "reason": "TEST",
+    "createdAt": "2026-11-14T10:57:41.285Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af83ea813674f27007fc690",
+    "actorId": "6af83c2c82d0494e9cb60ea4",
+    "action": "ADMIN_ACCESS_REVOKED",
+    "entityType": "User",
+    "entityId": "6af83bd899258fd50665a7b1",
+    "reason": "TEST",
+    "createdAt": "2026-11-14T10:57:44.771Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af83eac13674f27007fc699",
+    "actorId": "6af83c2c82d0494e9cb60ea4",
+    "action": "ADMIN_ACCESS_REVOKED",
+    "entityType": "User",
+    "entityId": "6af83bd899258fd50665a7af",
+    "reason": "TEST",
+    "createdAt": "2026-11-14T10:57:48.429Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af83f3113674f27007fc6af",
+    "actorId": "6af83c2c82d0494e9cb60ea4",
+    "action": "ADMIN_USER_PROVISIONED",
+    "entityType": "User",
+    "entityId": "6af83f3013674f27007fc6ad",
+    "reason": "Administrative officer",
+    "metadata": {
+      "adminRole": "SUPER_ADMIN",
+      "department": "Admin TEAM",
+      "title": "Administrative officer",
+      "customPermissions": [],
+      "mfaEnforced": true
+    },
+    "createdAt": "2026-11-14T11:00:01.000Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af84160cfda024d6a9bf407",
+    "actorId": "6af83f3013674f27007fc6ad",
+    "action": "ADMIN_PERMISSIONS_UPDATED",
+    "entityType": "User",
+    "entityId": "6af83f3013674f27007fc6ad",
+    "reason": "Admin",
+    "metadata": {
+      "changes": {
+        "customPermissions": {
+          "old": [],
+          "new": [
+            "users:read",
+            "users:write",
+            "users:suspend",
+            "users:revoke_sessions",
+            "stores:read",
+            "stores:write",
+            "stores:suspend",
+            "transactions:read",
+            "transactions:correct",
+            "disputes:read",
+            "disputes:write",
+            "tickets:read",
+            "tickets:write",
+            "devices:read",
+            "devices:revoke",
+            "notifications:read",
+            "notifications:send",
+            "analytics:read",
+            "reports:export",
+            "audit:read",
+            "admins:read",
+            "admins:write",
+            "roles:assign",
+            "settings:read",
+            "settings:write"
+          ]
+        }
+      }
+    },
+    "createdAt": "2026-11-14T11:09:20.803Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af84503cb88c8b2d6d1c862",
+    "actorId": "6af83f3013674f27007fc6ad",
+    "action": "ADMIN_PIN_ISSUED",
+    "entityType": "User",
+    "entityId": "6af83f3013674f27007fc6ad",
+    "reason": "Issued a new temporary admin PIN",
+    "metadata": {
+      "pinSmsDelivered": false
+    },
+    "createdAt": "2026-11-14T11:24:51.181Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af85cf77f4c6e5d63ddac97",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_USER_PROVISIONED",
+    "entityType": "User",
+    "entityId": "6af85cf77f4c6e5d63ddac95",
+    "reason": "Admin",
+    "metadata": {
+      "adminRole": "SUPER_ADMIN",
+      "customPermissions": [],
+      "mfaEnforced": true,
+      "pinSmsDelivered": false
+    },
+    "createdAt": "2026-11-14T13:07:03.084Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af85d6d7f4c6e5d63ddacb2",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_PIN_ISSUED",
+    "entityType": "User",
+    "entityId": "6af85cf77f4c6e5d63ddac95",
+    "reason": "Issued a new temporary admin PIN",
+    "metadata": {
+      "pinSmsDelivered": false
+    },
+    "createdAt": "2026-11-14T13:09:01.546Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af85d8d7f4c6e5d63ddacc0",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_ACCESS_REVOKED",
+    "entityType": "User",
+    "entityId": "6af83c2c82d0494e9cb60ea4",
+    "reason": "Demo",
+    "createdAt": "2026-11-14T13:09:33.842Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af861213d7d0500d2492c54",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_PIN_ISSUED",
+    "entityType": "User",
+    "entityId": "6af84745cb88c8b2d6d1c893",
+    "reason": "Issued a new temporary admin PIN",
+    "metadata": {
+      "pinSmsDelivered": false
+    },
+    "createdAt": "2026-11-14T13:24:49.818Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afab92bebbd508f87311678",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6af83c2c82d0494e9cb60ea4",
+    "reason": "Demo",
+    "metadata": {
+      "mobile": "+919876543210",
+      "name": "Hitasoft Super Administrator",
+      "roles": [
+        "SHOP_OWNER",
+        "CUSTOMER"
+      ]
+    },
+    "createdAt": "2026-11-16T08:04:59.439Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afab92febbd508f8731169a",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6af83bd899258fd50665a7ee",
+    "reason": "Demo",
+    "metadata": {
+      "mobile": "+919888800099",
+      "name": "Temporary Staff Member",
+      "roles": [
+        "CUSTOMER"
+      ]
+    },
+    "createdAt": "2026-11-16T08:05:03.922Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afab947ebbd508f873116c0",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6af83bd899258fd50665a7b5",
+    "reason": "Demo",
+    "metadata": {
+      "mobile": "+919999900004",
+      "name": "Meenakshi Auditor",
+      "roles": [
+        "CUSTOMER"
+      ]
+    },
+    "createdAt": "2026-11-16T08:05:27.486Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afab94bebbd508f873116de",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6af83bd899258fd50665a7b3",
+    "reason": "Demo",
+    "metadata": {
+      "mobile": "+919999900003",
+      "name": "Anitha Support Specialist",
+      "roles": [
+        "CUSTOMER"
+      ]
+    },
+    "createdAt": "2026-11-16T08:05:31.871Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afab950ebbd508f873116fa",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6af83bd899258fd50665a7af",
+    "reason": "Demo",
+    "metadata": {
+      "mobile": "+919999900001",
+      "name": "Hitasoft Super Administrator",
+      "roles": [
+        "CUSTOMER"
+      ]
+    },
+    "createdAt": "2026-11-16T08:05:36.798Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afab956ebbd508f87311714",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6af83bd899258fd50665a7b1",
+    "reason": "Demo",
+    "metadata": {
+      "mobile": "+919999900002",
+      "name": "Prakash Operations Lead",
+      "roles": [
+        "CUSTOMER"
+      ]
+    },
+    "createdAt": "2026-11-16T08:05:42.318Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afab968ebbd508f8731172f",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6af83bd899258fd50665a7cb",
+    "reason": "Demo",
+    "metadata": {
+      "mobile": "+919840011223",
+      "name": "Vikram Sundaram",
+      "roles": [
+        "CUSTOMER"
+      ]
+    },
+    "createdAt": "2026-11-16T08:06:00.110Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afadf27b5b16e33535cfec2",
+    "actorId": "6afadf27b5b16e33535cfe99",
+    "action": "ADMIN_FEEDBACK_UPDATED",
+    "entityType": "Feedback",
+    "entityId": "6afadf27b5b16e33535cfe61",
+    "reason": "Status changed from NEW to IN_PROGRESS • Priority changed from HIGH to URGENT • Internal notes updated",
+    "metadata": {
+      "ticketId": "FB-75998",
+      "status": "IN_PROGRESS",
+      "priority": "URGENT"
+    },
+    "createdAt": "2026-11-16T10:47:03.547Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afadf27b5b16e33535cfec9",
+    "actorId": "6afadf27b5b16e33535cfe99",
+    "action": "ADMIN_FEEDBACK_REPLIED",
+    "entityType": "Feedback",
+    "entityId": "6afadf27b5b16e33535cfe61",
+    "reason": "Support reply to ticket #FB-75998",
+    "metadata": {
+      "ticketId": "FB-75998",
+      "newStatus": "UNDER_REVIEW"
+    },
+    "createdAt": "2026-11-16T10:47:03.575Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afadf27b5b16e33535cfed6",
+    "actorId": "6afadf27b5b16e33535cfe99",
+    "action": "ADMIN_FEEDBACK_UPDATED",
+    "entityType": "Feedback",
+    "entityId": "6afadf27b5b16e33535cfe61",
+    "reason": "Status changed from UNDER_REVIEW to RESOLVED",
+    "metadata": {
+      "ticketId": "FB-75998",
+      "status": "RESOLVED",
+      "priority": "URGENT"
+    },
+    "createdAt": "2026-11-16T10:47:03.654Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc044d7540d1dfd9a9cad9",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_NOTIFICATION_SENT",
+    "entityType": "Notification",
+    "entityId": "6afc044d7540d1dfd9a9cad5",
+    "reason": "Broadcast to ALL_USERS",
+    "metadata": {
+      "title": "TEST",
+      "sentCount": 19
+    },
+    "createdAt": "2026-11-17T07:37:49.524Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc070840f55be360594032",
+    "actorId": "6afc0707e06ad6c95a829d3b",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afbfa0f26da273baaea6f99",
+    "reason": "Testing nonexistent user from issue report",
+    "metadata": {
+      "softDeleted": true,
+      "previousStatus": "ACTIVE",
+      "ownedShopsCount": 1,
+      "customerLinksCount": 0,
+      "creditCount": 0,
+      "paymentCount": 0,
+      "feedbackCount": 0
+    },
+    "createdAt": "2026-11-17T07:49:28.098Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc070840f55be36059403f",
+    "actorId": "6afc0707e06ad6c95a829d3b",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afbfa0f26da273baaea6f98",
+    "reason": "Second nonexistent user from issue report",
+    "metadata": {
+      "softDeleted": false,
+      "permanent": true
+    },
+    "createdAt": "2026-11-17T07:49:28.137Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc076740f55be360594090",
+    "actorId": "6afc07670d6e9e6107354fdd",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afc07670d6e9e6107354fe1",
+    "reason": "Deleting clean test user",
+    "metadata": {
+      "softDeleted": false,
+      "permanent": true
+    },
+    "createdAt": "2026-11-17T07:51:03.599Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc077140f55be3605940b0",
+    "actorId": "6afc0771d68bae1cefc12fe0",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afc0771d68bae1cefc12fe4",
+    "reason": "Deleting clean test user",
+    "metadata": {
+      "softDeleted": false,
+      "permanent": true
+    },
+    "createdAt": "2026-11-17T07:51:13.618Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc077140f55be3605940bd",
+    "actorId": "6afc0771d68bae1cefc12fe0",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afc0771d68bae1cefc12fe7",
+    "reason": "Customer requested account closure",
+    "metadata": {
+      "softDeleted": true,
+      "previousStatus": "ACTIVE",
+      "ownedShopsCount": 0,
+      "customerLinksCount": 1,
+      "creditCount": 0,
+      "paymentCount": 0,
+      "feedbackCount": 0
+    },
+    "createdAt": "2026-11-17T07:51:13.650Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc077140f55be3605940ca",
+    "actorId": "6afc0771d68bae1cefc12fe0",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afc0771d68bae1cefc12fec",
+    "reason": "Owner closing enterprise",
+    "metadata": {
+      "softDeleted": true,
+      "previousStatus": "ACTIVE",
+      "ownedShopsCount": 2,
+      "customerLinksCount": 0,
+      "creditCount": 0,
+      "paymentCount": 0,
+      "feedbackCount": 0
+    },
+    "createdAt": "2026-11-17T07:51:13.679Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc0ba840f55be360594252",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afc0779e161d4170398c3ce",
+    "reason": "Demo",
+    "metadata": {
+      "softDeleted": false,
+      "permanent": true
+    },
+    "createdAt": "2026-11-17T08:09:12.528Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc0baf40f55be36059428e",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afc0779e161d4170398c3cc",
+    "reason": "Demo",
+    "metadata": {
+      "softDeleted": false,
+      "permanent": true
+    },
+    "createdAt": "2026-11-17T08:09:19.893Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc0bc640f55be3605942c8",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6af83bd899258fd50665a7b7",
+    "reason": "Demo",
+    "metadata": {
+      "softDeleted": true,
+      "previousStatus": "ACTIVE",
+      "ownedShopsCount": 1,
+      "customerLinksCount": 0,
+      "creditCount": 2,
+      "paymentCount": 0,
+      "feedbackCount": 0
+    },
+    "createdAt": "2026-11-17T08:09:42.744Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc0be440f55be36059430c",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_USER_STATUS_CHANGED",
+    "entityType": "User",
+    "entityId": "6af83bd899258fd50665a7b7",
+    "reason": "Demo",
+    "metadata": {
+      "oldStatus": "DEACTIVATED",
+      "newStatus": "ACTIVE"
+    },
+    "createdAt": "2026-11-17T08:10:12.020Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc1186b549311ed1a2d15f",
+    "actorId": "6afc1185e588f49dcdd23cba",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afc1186e588f49dcdd23cbe",
+    "reason": "Clean account test deletion",
+    "metadata": {
+      "softDeleted": false,
+      "permanent": true
+    },
+    "createdAt": "2026-11-17T08:34:14.704Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc1217b549311ed1a2d1e9",
+    "actorId": "6afc12164cb455c438032ce5",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afc12164cb455c438032ce9",
+    "reason": "Clean account test deletion",
+    "metadata": {
+      "softDeleted": false,
+      "permanent": true
+    },
+    "createdAt": "2026-11-17T08:36:39.004Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc1217b549311ed1a2d1f6",
+    "actorId": "6afc12164cb455c438032ce5",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afc12174cb455c438032cea",
+    "reason": "Soft deactivation test",
+    "metadata": {
+      "softDeleted": true,
+      "previousStatus": "ACTIVE",
+      "ownedShopsCount": 1,
+      "customerLinksCount": 0,
+      "creditCount": 0,
+      "paymentCount": 0,
+      "feedbackCount": 0
+    },
+    "createdAt": "2026-11-17T08:36:39.074Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc121db549311ed1a2d22a",
+    "actorId": "6afc121d8039b430727c0d86",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afc121d8039b430727c0d8a",
+    "reason": "Deleting clean test user",
+    "metadata": {
+      "softDeleted": false,
+      "permanent": true
+    },
+    "createdAt": "2026-11-17T08:36:45.858Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc121db549311ed1a2d237",
+    "actorId": "6afc121d8039b430727c0d86",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afc121d8039b430727c0d8d",
+    "reason": "Customer requested account closure",
+    "metadata": {
+      "softDeleted": true,
+      "previousStatus": "ACTIVE",
+      "ownedShopsCount": 0,
+      "customerLinksCount": 1,
+      "creditCount": 0,
+      "paymentCount": 0,
+      "feedbackCount": 0
+    },
+    "createdAt": "2026-11-17T08:36:45.914Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc121db549311ed1a2d244",
+    "actorId": "6afc121d8039b430727c0d86",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afc121d8039b430727c0d92",
+    "reason": "Owner closing enterprise",
+    "metadata": {
+      "softDeleted": true,
+      "previousStatus": "ACTIVE",
+      "ownedShopsCount": 2,
+      "customerLinksCount": 0,
+      "creditCount": 0,
+      "paymentCount": 0,
+      "feedbackCount": 0
+    },
+    "createdAt": "2026-11-17T08:36:45.979Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc2ba6b549311ed1a2d3df",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afc122c4465fbbe2fc06c98",
+    "reason": "DEMO",
+    "metadata": {
+      "softDeleted": true,
+      "previousStatus": "ACTIVE",
+      "ownedShopsCount": 1,
+      "customerLinksCount": 0,
+      "creditCount": 0,
+      "paymentCount": 0,
+      "feedbackCount": 0
+    },
+    "createdAt": "2026-11-17T10:25:42.037Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc2babb549311ed1a2d421",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afc122b4465fbbe2fc06c97",
+    "reason": "DEMO",
+    "metadata": {
+      "softDeleted": false,
+      "permanent": true
+    },
+    "createdAt": "2026-11-17T10:25:47.790Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc2c80b549311ed1a2d4bf",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_NOTIFICATION_SENT",
+    "entityType": "Notification",
+    "entityId": "6afc2c7eb549311ed1a2d4bb",
+    "reason": "Broadcast to ALL_USERS",
+    "metadata": {
+      "title": "TEST",
+      "sentCount": 23
+    },
+    "createdAt": "2026-11-17T10:29:20.405Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc2cb5b549311ed1a2d4db",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_NOTIFICATION_SENT",
+    "entityType": "Notification",
+    "entityId": "6afc2cb4b549311ed1a2d4d7",
+    "reason": "Broadcast to ALL_USERS",
+    "metadata": {
+      "title": "HI",
+      "sentCount": 23
+    },
+    "createdAt": "2026-11-17T10:30:13.266Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc32818e0d05ce16be8042",
+    "actorId": "6afc3280c8c74f4c83ca8055",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afc3281c8c74f4c83ca8059",
+    "reason": "Clean account test deletion",
+    "metadata": {
+      "softDeleted": false,
+      "permanent": true
+    },
+    "createdAt": "2026-11-17T10:54:57.353Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc32818e0d05ce16be804f",
+    "actorId": "6afc3280c8c74f4c83ca8055",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afc3281c8c74f4c83ca805a",
+    "reason": "Soft deactivation test",
+    "metadata": {
+      "softDeleted": true,
+      "previousStatus": "ACTIVE",
+      "ownedShopsCount": 1,
+      "customerLinksCount": 0,
+      "creditCount": 0,
+      "paymentCount": 0,
+      "feedbackCount": 0
+    },
+    "createdAt": "2026-11-17T10:54:57.418Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc37878e0d05ce16be80c9",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_NOTIFICATION_SENT",
+    "entityType": "Notification",
+    "entityId": "6afc37858e0d05ce16be80c5",
+    "reason": "Broadcast to ALL_USERS",
+    "metadata": {
+      "title": "HI",
+      "sentCount": 23
+    },
+    "createdAt": "2026-11-17T11:16:23.395Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc53da1efad7a9800a4230",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_NOTIFICATION_SENT",
+    "entityType": "Notification",
+    "entityId": "6afc53d91efad7a9800a422c",
+    "reason": "Broadcast to ALL_USERS",
+    "metadata": {
+      "title": "TEST",
+      "sentCount": 23
+    },
+    "createdAt": "2026-11-17T13:17:14.640Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc53f71efad7a9800a425c",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_NOTIFICATION_SENT",
+    "entityType": "Notification",
+    "entityId": "6afc53f61efad7a9800a4258",
+    "reason": "Broadcast to ALL_USERS",
+    "metadata": {
+      "title": "test",
+      "sentCount": 23
+    },
+    "createdAt": "2026-11-17T13:17:43.581Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b052539c3be994ed3397fe3",
+    "actorId": "6af84745cb88c8b2d6d1c893",
+    "action": "ADMIN_USER_DELETED",
+    "entityType": "User",
+    "entityId": "6afc3281c8c74f4c83ca805e",
+    "reason": "DEMO",
+    "metadata": {
+      "mobile": "+919988770066",
+      "name": "Pin Reset User",
+      "roles": [
+        "CUSTOMER"
+      ]
+    },
+    "createdAt": "2026-11-24T05:48:41.133Z",
+    "__v": 0
+  }
+]

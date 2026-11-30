@@ -1,0 +1,63 @@
+[
+  {
+    "_id": "6afc06ced95fbed06790e875",
+    "shopId": "6af83bd899258fd50665a7b9",
+    "shopCustomerId": "6afc06ced95fbed06790e874",
+    "amountMinor": 25000,
+    "currency": "INR",
+    "description": "Groceries credit ledger test",
+    "status": "FINALIZED",
+    "createdAt": "2026-11-17T07:48:30.413Z"
+  },
+  {
+    "_id": "6afc0771d68bae1cefc12fe9",
+    "shopId": "6af83bd899258fd50665a7b9",
+    "shopCustomerId": "6afc0771d68bae1cefc12fe8",
+    "amountMinor": 25000,
+    "currency": "INR",
+    "description": "Groceries credit ledger test",
+    "status": "FINALIZED",
+    "createdAt": "2026-11-17T07:51:13.630Z"
+  },
+  {
+    "_id": "6afc1186e588f49dcdd23cc2",
+    "shopCustomerId": "6afc1186e588f49dcdd23cc1",
+    "type": "GIVE",
+    "amount": 500,
+    "date": "2026-11-17T08:34:14.736Z",
+    "createdAt": "2026-11-17T08:34:14.736Z",
+    "updatedAt": "2026-11-17T08:34:14.736Z"
+  },
+  {
+    "_id": "6afc12174cb455c438032ced",
+    "shopId": "6afc12174cb455c438032ceb",
+    "shopCustomerId": "6afc12174cb455c438032cec",
+    "amountMinor": 50000,
+    "currency": "INR",
+    "description": "Test entry",
+    "status": "FINALIZED",
+    "createdAt": "2026-11-17T08:36:39.035Z",
+    "updatedAt": "2026-11-17T08:36:39.035Z"
+  },
+  {
+    "_id": "6afc121d8039b430727c0d8f",
+    "shopId": "6af83bd899258fd50665a7b9",
+    "shopCustomerId": "6afc121d8039b430727c0d8e",
+    "amountMinor": 25000,
+    "currency": "INR",
+    "description": "Groceries credit ledger test",
+    "status": "FINALIZED",
+    "createdAt": "2026-11-17T08:36:45.876Z"
+  },
+  {
+    "_id": "6afc3281c8c74f4c83ca805d",
+    "shopId": "6afc3281c8c74f4c83ca805b",
+    "shopCustomerId": "6afc3281c8c74f4c83ca805c",
+    "amountMinor": 50000,
+    "currency": "INR",
+    "description": "Test entry",
+    "status": "FINALIZED",
+    "createdAt": "2026-11-17T10:54:57.382Z",
+    "updatedAt": "2026-11-17T10:54:57.382Z"
+  }
+]

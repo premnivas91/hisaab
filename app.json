@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Hisaab",
+    "slug": "hisaab",
+    "version": "1.0.0",
+    "scheme": "hisaab",
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ],
+    "android": {
+      "softwareKeyboardLayoutMode": "resize",
+      "package": "com.hisaab"
+    }
+  }
+}

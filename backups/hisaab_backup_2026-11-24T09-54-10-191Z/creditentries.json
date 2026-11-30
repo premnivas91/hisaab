@@ -1,0 +1,33 @@
+[
+  {
+    "_id": "6af83bd899258fd50665a7bd",
+    "shopId": "6af83bd899258fd50665a7b9",
+    "shopCustomerId": "6af83bd899258fd50665a7bb",
+    "amountMinor": 50000,
+    "currency": "INR",
+    "description": "Monthly grocery bill",
+    "effectiveDate": "2026-11-14T10:45:44.577Z",
+    "status": "REVERSED",
+    "createdBy": "6af83bd899258fd50665a7b7",
+    "createdAt": "2026-11-14T10:45:44.578Z",
+    "updatedAt": "2026-11-14T10:45:44.877Z",
+    "__v": 0,
+    "reversalReason": "Super Admin Correction: Authorized correction by operations manager",
+    "reversedAt": "2026-11-14T10:45:44.876Z",
+    "reversedBy": "6af83bd899258fd50665a7b1"
+  },
+  {
+    "_id": "6af83bd899258fd50665a7de",
+    "shopId": "6af83bd899258fd50665a7b9",
+    "shopCustomerId": "6af83bd899258fd50665a7bb",
+    "amountMinor": 42000,
+    "currency": "INR",
+    "description": "Billing error adjusted",
+    "effectiveDate": "2026-11-14T10:45:44.577Z",
+    "status": "FINALIZED",
+    "createdBy": "6af83bd899258fd50665a7b1",
+    "createdAt": "2026-11-14T10:45:44.882Z",
+    "updatedAt": "2026-11-14T10:45:44.882Z",
+    "__v": 0
+  }
+]

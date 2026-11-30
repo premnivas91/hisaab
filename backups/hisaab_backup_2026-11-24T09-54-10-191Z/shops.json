@@ -1,0 +1,271 @@
+[
+  {
+    "_id": "6af83bd899258fd50665a7b9",
+    "ownerId": "6af83bd899258fd50665a7b7",
+    "name": "Balaji Super Stores",
+    "category": "General Kirana",
+    "phone": "+919777700020",
+    "status": "ARCHIVED",
+    "isPrimary": false,
+    "createdAt": "2026-11-14T10:45:44.573Z",
+    "updatedAt": "2026-11-17T08:09:42.742Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afb03ef89980dcdf0787646",
+    "name": "Sri Krishna Kirana",
+    "ownerId": "6afb03ef89980dcdf0787644",
+    "__v": 0,
+    "createdAt": "2026-11-17T06:43:08.997Z",
+    "updatedAt": "2026-11-17T06:43:08.997Z"
+  },
+  {
+    "_id": "6afb040c31c6748ac8fb2158",
+    "name": "Sri Krishna Kirana",
+    "ownerId": "6afb040c31c6748ac8fb2156",
+    "__v": 0,
+    "createdAt": "2026-11-17T06:43:08.997Z",
+    "updatedAt": "2026-11-17T06:43:08.997Z"
+  },
+  {
+    "_id": "6afb043554ff2ec48008d168",
+    "name": "Sri Krishna Kirana",
+    "ownerId": "6afb043554ff2ec48008d166",
+    "__v": 0,
+    "createdAt": "2026-11-17T06:43:08.997Z",
+    "updatedAt": "2026-11-17T06:43:08.997Z"
+  },
+  {
+    "_id": "6afb0450891fb00579fae65e",
+    "name": "Sri Krishna Kirana",
+    "ownerId": "6afb0450891fb00579fae65c",
+    "__v": 0,
+    "createdAt": "2026-11-17T06:43:08.997Z",
+    "updatedAt": "2026-11-17T06:43:08.997Z"
+  },
+  {
+    "_id": "6afb04b8fbf8b8d7ec6ee2ad",
+    "name": "Sri Krishna Kirana",
+    "ownerId": "6afb04b8fbf8b8d7ec6ee2ab",
+    "__v": 0,
+    "createdAt": "2026-11-17T06:43:08.997Z",
+    "updatedAt": "2026-11-17T06:43:08.997Z"
+  },
+  {
+    "_id": "6afb04f2538c8d53152bb436",
+    "ownerId": "6afb04f2538c8d53152bb434",
+    "name": "Sri Krishna Kirana",
+    "category": "Kirana & Grocery",
+    "status": "ACTIVE",
+    "isPrimary": false,
+    "createdAt": "2026-11-16T13:28:18.218Z",
+    "updatedAt": "2026-11-16T13:28:18.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afbf96b92f86a767a13c7e0",
+    "ownerId": "6afbf96b92f86a767a13c7df",
+    "name": "Super Store Test",
+    "category": "Grocery",
+    "status": "ACTIVE",
+    "isPrimary": true,
+    "createdAt": "2026-11-17T06:51:23.714Z",
+    "updatedAt": "2026-11-17T06:51:23.714Z"
+  },
+  {
+    "_id": "6afbfa0f26da273baaea6f9a",
+    "ownerId": "6afbfa0f26da273baaea6f99",
+    "name": "Super Store Test",
+    "category": "Grocery",
+    "status": "ARCHIVED",
+    "isPrimary": false,
+    "createdAt": "2026-11-17T06:54:07.984Z",
+    "updatedAt": "2026-11-17T07:49:28.095Z"
+  },
+  {
+    "_id": "6afc06ced95fbed06790e879",
+    "name": "Store 1 - North Market",
+    "ownerId": "6afc06ced95fbed06790e878",
+    "status": "ACTIVE",
+    "isPrimary": true,
+    "createdAt": "2026-11-17T07:48:30.461Z"
+  },
+  {
+    "_id": "6afc06ced95fbed06790e87a",
+    "name": "Store 2 - South Branch",
+    "ownerId": "6afc06ced95fbed06790e878",
+    "status": "ACTIVE",
+    "isPrimary": false,
+    "createdAt": "2026-11-17T07:48:30.462Z"
+  },
+  {
+    "_id": "6afc0771d68bae1cefc12fed",
+    "name": "Store 1 - North Market",
+    "ownerId": "6afc0771d68bae1cefc12fec",
+    "status": "ARCHIVED",
+    "isPrimary": false,
+    "createdAt": "2026-11-17T07:51:13.660Z",
+    "updatedAt": "2026-11-17T07:51:13.677Z"
+  },
+  {
+    "_id": "6afc0771d68bae1cefc12fee",
+    "name": "Store 2 - South Branch",
+    "ownerId": "6afc0771d68bae1cefc12fec",
+    "status": "ARCHIVED",
+    "isPrimary": false,
+    "createdAt": "2026-11-17T07:51:13.661Z",
+    "updatedAt": "2026-11-17T07:51:13.677Z"
+  },
+  {
+    "_id": "6afc0777a38dd35efdcbb578",
+    "ownerId": "6afc0777a38dd35efdcbb577",
+    "name": "Super Store Test",
+    "category": "Grocery",
+    "status": "ACTIVE",
+    "isPrimary": true,
+    "createdAt": "2026-11-17T07:51:19.222Z",
+    "updatedAt": "2026-11-17T07:51:19.222Z"
+  },
+  {
+    "_id": "6afc1186e588f49dcdd23cbd",
+    "ownerId": "6afc1186e588f49dcdd23cbc",
+    "name": "Verified Test Mart",
+    "address": "123 Market Road",
+    "currency": "INR",
+    "isActive": true,
+    "status": "ACTIVE",
+    "createdAt": "2026-11-17T08:34:14.088Z",
+    "updatedAt": "2026-11-17T08:34:14.088Z"
+  },
+  {
+    "_id": "6afc1186e588f49dcdd23cc0",
+    "ownerId": "6afc1186e588f49dcdd23cbf",
+    "name": "Ledger Shop",
+    "address": "456 Business Lane",
+    "currency": "INR",
+    "isActive": true,
+    "status": "ACTIVE",
+    "createdAt": "2026-11-17T08:34:14.723Z",
+    "updatedAt": "2026-11-17T08:34:14.723Z"
+  },
+  {
+    "_id": "6afc12164cb455c438032ce8",
+    "ownerId": "6afc12164cb455c438032ce7",
+    "name": "Verified Test Mart",
+    "address": "123 Market Road",
+    "currency": "INR",
+    "isActive": true,
+    "status": "ACTIVE",
+    "createdAt": "2026-11-17T08:36:38.610Z",
+    "updatedAt": "2026-11-17T08:36:38.726Z",
+    "isPrimary": true
+  },
+  {
+    "_id": "6afc12174cb455c438032ceb",
+    "ownerId": "6afc12174cb455c438032cea",
+    "name": "Ledger Shop",
+    "address": "456 Business Lane",
+    "currency": "INR",
+    "isActive": true,
+    "status": "ARCHIVED",
+    "createdAt": "2026-11-17T08:36:39.030Z",
+    "updatedAt": "2026-11-17T08:36:39.070Z",
+    "isPrimary": false
+  },
+  {
+    "_id": "6afc121d8039b430727c0d93",
+    "name": "Store 1 - North Market",
+    "ownerId": "6afc121d8039b430727c0d92",
+    "status": "ARCHIVED",
+    "isPrimary": false,
+    "createdAt": "2026-11-17T08:36:45.944Z",
+    "updatedAt": "2026-11-17T08:36:45.977Z"
+  },
+  {
+    "_id": "6afc121d8039b430727c0d94",
+    "name": "Store 2 - South Branch",
+    "ownerId": "6afc121d8039b430727c0d92",
+    "status": "ARCHIVED",
+    "isPrimary": false,
+    "createdAt": "2026-11-17T08:36:45.945Z",
+    "updatedAt": "2026-11-17T08:36:45.977Z"
+  },
+  {
+    "_id": "6afc122c4465fbbe2fc06c99",
+    "ownerId": "6afc122c4465fbbe2fc06c98",
+    "name": "Super Store Test",
+    "category": "Grocery",
+    "status": "ARCHIVED",
+    "isPrimary": false,
+    "createdAt": "2026-11-17T08:37:00.186Z",
+    "updatedAt": "2026-11-17T10:25:42.036Z"
+  },
+  {
+    "_id": "6afc31b895c31f1440142c67",
+    "ownerId": "6afc31b895c31f1440142c65",
+    "name": "Sri Krishna Kirana",
+    "category": "Kirana & Grocery",
+    "status": "ACTIVE",
+    "isPrimary": false,
+    "createdAt": "2026-11-17T10:51:36.103Z",
+    "updatedAt": "2026-11-17T10:51:36.103Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc31e62d46eba41e2afb25",
+    "ownerId": "6afc31e62d46eba41e2afb23",
+    "name": "Sri Krishna Kirana",
+    "category": "Kirana & Grocery",
+    "status": "ACTIVE",
+    "isPrimary": false,
+    "createdAt": "2026-11-17T10:52:23.024Z",
+    "updatedAt": "2026-11-17T10:52:23.024Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc323f42e62d645dd5c6dd",
+    "ownerId": "6afc323f42e62d645dd5c6db",
+    "name": "Sri Krishna Kirana",
+    "category": "Kirana & Grocery",
+    "status": "ACTIVE",
+    "isPrimary": false,
+    "createdAt": "2026-11-17T10:53:51.883Z",
+    "updatedAt": "2026-11-17T10:53:51.883Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc3265ed85f3e60db5c8d1",
+    "ownerId": "6afc3265ed85f3e60db5c8cf",
+    "name": "Sri Krishna Kirana",
+    "category": "Kirana & Grocery",
+    "status": "ACTIVE",
+    "isPrimary": false,
+    "createdAt": "2026-11-17T10:54:29.425Z",
+    "updatedAt": "2026-11-17T10:54:29.425Z",
+    "__v": 0
+  },
+  {
+    "_id": "6afc3280c8c74f4c83ca8058",
+    "ownerId": "6afc3280c8c74f4c83ca8057",
+    "name": "Verified Test Mart",
+    "address": "123 Market Road",
+    "currency": "INR",
+    "isActive": true,
+    "status": "ACTIVE",
+    "createdAt": "2026-11-17T10:54:56.988Z",
+    "updatedAt": "2026-11-17T10:54:57.092Z",
+    "isPrimary": true
+  },
+  {
+    "_id": "6afc3281c8c74f4c83ca805b",
+    "ownerId": "6afc3281c8c74f4c83ca805a",
+    "name": "Ledger Shop",
+    "address": "456 Business Lane",
+    "currency": "INR",
+    "isActive": true,
+    "status": "ARCHIVED",
+    "createdAt": "2026-11-17T10:54:57.370Z",
+    "updatedAt": "2026-11-17T10:54:57.415Z",
+    "isPrimary": false
+  }
+]
