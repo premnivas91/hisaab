@@ -1297,7 +1297,7 @@ export function CustomerPortalHomeView({
               setShowUpgradeModal(true);
             }}
           >
-            <Text style={styles.upgradeBtnText}>Upgrade to Shop Owner</Text>
+            <Text style={styles.upgradeBtnText}>👑  Upgrade to Shop Owner</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -1699,7 +1699,7 @@ export function CustomerPortalHomeView({
             }}
             activeOpacity={0.85}
           >
-            <Icon name="inbox" size={15} color={colors.text} style={{ marginRight: 6 }} />
+            <Icon name="receipt" size={16} color={colors.primary} style={{ marginRight: 8 }} />
             <Text style={[styles.feedbackSecondaryBtnText, { color: colors.text, flexShrink: 1, textAlign: 'center' }]}>My Tickets</Text>
           </TouchableOpacity>
         </View>
@@ -2894,7 +2894,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingVertical: 10,
     paddingHorizontal: 8,
-    borderRadius: 999,
+    borderRadius: 14,
     borderWidth: 1,
     gap: 6,
   },

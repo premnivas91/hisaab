@@ -31,7 +31,6 @@ import { subscribeNotificationInboxOpen, consumeNotificationInboxOpen } from '..
 import { fetchUnreadNotificationCount } from '../api/client';
 import { Icon } from '../components/primitives/Icon';
 import { AlertBanner } from '../components/primitives/AlertBanner';
-import { LoadingIndicator } from '../components/primitives/LoadingIndicator';
 import { modeStorage } from '../storage/modeStorage';
 import { HisaabBottomNavigation, BottomNavTab } from '../components/design-system/HisaabBottomNavigation';
 import { HisaabNavigationRail } from '../components/design-system/HisaabNavigationRail';
@@ -39,7 +38,7 @@ import { CustomerBottomNavigation, CustomerNavTab } from '../components/design-s
 import { CustomerNavigationRail } from '../components/design-system/CustomerNavigationRail';
 import { ShopCustomerDTO } from '@hisaab/contracts';
 import { AppLockGate } from '../security/AppLockGate';
-import { StartupSplash, STARTUP_SPLASH_MS } from '../components/StartupSplash';
+import { StartupSplash } from '../components/StartupSplash';
 
 export interface AppEntryProps {
   initialMode?: 'MERCHANT' | 'CUSTOMER' | 'ADMIN';
@@ -181,24 +180,9 @@ export default function AppEntry({ initialMode, onNavigateHome }: AppEntryProps 
   // Tabs: 'HOME' | 'SHOPS' | 'PENDING' | 'HISTORY' | 'PROFILE' | 'SETTINGS'
   const [customerNavTab, setCustomerNavTab] = useState<CustomerNavTab>('HOME');
   const [customerSubView, setCustomerSubView] = useState<'MAIN' | 'INVITATION'>('MAIN');
-  const [splashVisible, setSplashVisible] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setSplashVisible(false), STARTUP_SPLASH_MS);
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (splashVisible) {
-    return <StartupSplash />;
-  }
 
   if (authLoading) {
-    return (
-      <LoadingIndicator
-        fullScreen
-        message="Initializing Hisaab session..."
-      />
-    );
+    return <StartupSplash />;
   }
 
   // If not logged in, render the unified authentication view

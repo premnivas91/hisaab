@@ -154,6 +154,7 @@ export function SecurityLockSection({
 
       {showBiometric && (
         <Row
+          icon="shield"
           label="Enable biometric login"
           detail={cap?.enrolled ? 'Fingerprint or face enrolled on this device.' : 'Enroll a fingerprint or face in system settings first.'}
           value={prefs.biometricEnabled}
@@ -164,6 +165,7 @@ export function SecurityLockSection({
       )}
       {showDevice && (
         <Row
+          icon="phone"
           label="Enable device credential login"
           detail="Use this device PIN, pattern, or password."
           value={prefs.deviceCredentialEnabled}
@@ -174,6 +176,7 @@ export function SecurityLockSection({
       {(showBiometric || showDevice) && (
         <>
           <Row
+            icon="lock"
             label="Automatic app lock"
             detail="Lock when you leave Hisaab."
             value={prefs.autoLock}
@@ -196,7 +199,7 @@ export function SecurityLockSection({
                     },
                   ]}
                 >
-                  <Text style={{ color: selected ? '#FFFFFF' : colors.text, fontWeight: '700', textAlign: 'center', flexShrink: 1 }}>
+                  <Text style={{ color: selected ? '#FFFFFF' : colors.text, fontWeight: '700', textAlign: 'center', fontSize: 11, lineHeight: 14 }}>
                     {item.label}
                   </Text>
                 </TouchableOpacity>
@@ -204,6 +207,7 @@ export function SecurityLockSection({
             })}
           </View>
           <Row
+            icon="settings"
             label="Require authentication after app restart"
             detail="Confirm fingerprint, face, or device PIN, then ask again whenever Hisaab is opened."
             value={prefs.requireOnRestart}
@@ -224,6 +228,7 @@ export function SecurityLockSection({
 }
 
 function Row({
+  icon,
   label,
   detail,
   value,
@@ -231,6 +236,7 @@ function Row({
   onChange,
   colors,
 }: {
+  icon?: 'shield' | 'lock' | 'settings' | 'phone';
   label: string;
   detail: string;
   value: boolean;
@@ -240,6 +246,7 @@ function Row({
 }) {
   return (
     <View style={styles.switchRow}>
+      {icon ? <Icon name={icon} size={18} color={colors.primary} /> : null}
       <View style={{ flex: 1, paddingRight: 12 }}>
         <Text style={{ color: colors.text, fontWeight: '700' }}>{label}</Text>
         <Text style={[styles.sub, { color: colors.textSecondary }]}>{detail}</Text>
@@ -255,15 +262,14 @@ const styles = StyleSheet.create({
   title: { fontSize: 16, fontWeight: '700' },
   sub: { fontSize: 13, lineHeight: 18, marginTop: 4 },
   switchRow: { flexDirection: 'row', alignItems: 'center', marginTop: 14, gap: 8 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
+  chips: { flexDirection: 'row', gap: 8, marginTop: 8 },
   chip: {
-    flexGrow: 1,
-    flexBasis: '46%',
-    minWidth: 120,
+    flex: 1,
+    minWidth: 0,
     minHeight: 44,
     borderWidth: 1,
-    borderRadius: 999,
-    paddingHorizontal: 10,
+    borderRadius: 22,
+    paddingHorizontal: 4,
     paddingVertical: 8,
     alignItems: 'center',
     justifyContent: 'center',
