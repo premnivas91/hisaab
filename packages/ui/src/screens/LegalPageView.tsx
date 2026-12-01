@@ -8,6 +8,7 @@ import {
   Platform,
   Linking,
   useWindowDimensions,
+  Image,
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 
@@ -67,9 +68,7 @@ export function LegalPageView({
             activeOpacity={0.8}
             accessibilityLabel="Hisaab Home"
           >
-            <View style={[styles.logoBadge, { backgroundColor: PRIMARY_CRIMSON }]}>
-              <Text style={styles.logoBadgeText}>₹</Text>
-            </View>
+            <Image source={require('../../assets/hisaab-icon.jpg')} style={styles.logoBadge} accessibilityLabel="Hisaab" />
             <View>
               <Text style={[styles.brandTitle, { color: PRIMARY_CRIMSON }]}>Hisaab</Text>
               <Text style={[styles.brandSub, { color: MUTED_TEXT }]}>Simple accounts for your store</Text>
@@ -402,9 +401,7 @@ export function LegalPageView({
         <View style={[styles.footer, { backgroundColor: isDark ? '#0D0D0E' : '#18181B' }]}>
           <View style={styles.footerInner}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-              <View style={[styles.logoBadgeSmall, { backgroundColor: PRIMARY_CRIMSON }]}>
-                <Text style={styles.logoBadgeSmallText}>₹</Text>
-              </View>
+              <Image source={require('../../assets/hisaab-icon.jpg')} style={styles.logoBadgeSmall} accessibilityLabel="Hisaab" />
               <Text style={styles.footerBrandText}>Hisaab by Hitasoft</Text>
             </View>
             <Text style={styles.footerSubText}>
@@ -465,13 +462,6 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  logoBadgeText: {
-    color: '#FFFFFF',
-    fontSize: 20,
-    fontWeight: '800',
   },
   brandTitle: {
     fontSize: 20,
@@ -668,13 +658,6 @@ const styles = StyleSheet.create({
     width: 22,
     height: 22,
     borderRadius: 6,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  logoBadgeSmallText: {
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '800',
   },
   footerBrandText: {
     color: '#FFFFFF',

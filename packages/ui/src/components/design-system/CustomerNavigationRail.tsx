@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   View,
   ViewStyle,
+  Image,
 } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
 import { useResponsive } from '../../hooks/useResponsive';
@@ -70,7 +71,7 @@ export const CustomerNavigationRail: React.FC<CustomerNavigationRailProps> = ({
       {/* Brand Header */}
       <View style={[styles.headerContainer, { borderColor: colors.border }]}>
         <View style={styles.brandRow}>
-          <View style={[styles.brandDot, { backgroundColor: colors.primary }]} />
+          <Image source={require('../../../assets/hisaab-icon.jpg')} style={styles.brandMark} accessibilityLabel="Hisaab" />
           {isExpanded && (
             <View style={styles.brandTextGroup}>
               <Text style={[styles.brandTitle, { color: colors.primary }]}>Hisaab</Text>
@@ -219,10 +220,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
   },
-  brandDot: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
+  brandMark: {
+    width: 28,
+    height: 28,
+    borderRadius: 7,
   },
   brandTextGroup: {
     flexDirection: 'column',

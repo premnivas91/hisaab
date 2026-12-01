@@ -5,6 +5,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   ViewStyle,
+  Image,
 } from 'react-native';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useResponsive } from '../../hooks/useResponsive';
@@ -80,11 +81,10 @@ export const HisaabTopBar: React.FC<HisaabTopBarProps> = ({
           <View style={styles.titleCol}>
             <View style={styles.titleRow}>
               {!onBack && (
-                <View
-                  style={[
-                    styles.brandDot,
-                    { backgroundColor: colors.primary, borderRadius: radius.full },
-                  ]}
+                <Image
+                  source={require('../../../assets/hisaab-icon.jpg')}
+                  style={styles.brandMark}
+                  accessibilityLabel="Hisaab"
                 />
               )}
               <Text
@@ -219,9 +219,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
   },
-  brandDot: {
-    width: 8,
-    height: 8,
+  brandMark: {
+    width: 22,
+    height: 22,
+    borderRadius: 6,
   },
   titleText: {
     letterSpacing: -0.3,

@@ -9,6 +9,7 @@ import {
   Platform,
   Modal,
   Linking,
+  Image,
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 import { Icon, IconName } from '../components/primitives/Icon';
@@ -172,9 +173,7 @@ export function LandingPageView({
         <View style={styles.navContainer}>
           {/* Brand Logo */}
           <TouchableOpacity style={styles.brandRow} onPress={scrollToTop} activeOpacity={0.8} accessibilityLabel="Hisaab Home">
-            <View style={[styles.logoBadge, { backgroundColor: PRIMARY_CRIMSON }]}>
-              <Text style={styles.logoBadgeText}>₹</Text>
-            </View>
+            <Image source={require('../../assets/hisaab-icon.jpg')} style={styles.logoBadge} accessibilityLabel="Hisaab" />
             <View>
               <Text style={[styles.brandTitle, { color: PRIMARY_CRIMSON }]}>Hisaab</Text>
               <Text style={[styles.brandSub, { color: MUTED_TEXT }]}>Simple accounts for your store</Text>
@@ -830,9 +829,7 @@ export function LandingPageView({
         <View style={styles.footerContainer}>
           <View style={styles.footerColMain}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-              <View style={[styles.logoBadge, { backgroundColor: PRIMARY_CRIMSON }]}>
-                <Text style={styles.logoBadgeText}>₹</Text>
-              </View>
+              <Image source={require('../../assets/hisaab-icon.jpg')} style={styles.logoBadge} accessibilityLabel="Hisaab" />
               <Text style={styles.footerBrandTitle}>Hisaab</Text>
             </View>
             <Text style={styles.footerBrandDesc}>
@@ -1161,13 +1158,6 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  logoBadgeText: {
-    color: '#FFFFFF',
-    fontSize: 22,
-    fontWeight: '800',
   },
   brandTitle: {
     fontSize: 22,

@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   View,
   ViewStyle,
+  Image,
 } from 'react-native';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useResponsive } from '../../hooks/useResponsive';
@@ -104,17 +105,11 @@ export const HisaabNavigationRail: React.FC<HisaabNavigationRailProps> = ({
           },
         ]}
       >
-        <View
-          style={[
-            styles.brandEmblem,
-            {
-              backgroundColor: brandCrimson,
-              borderRadius: radius.md,
-            },
-          ]}
-        >
-          <Text style={styles.brandEmblemText}>₹</Text>
-        </View>
+        <Image
+          source={require('../../../assets/hisaab-icon.jpg')}
+          style={[styles.brandEmblem, { borderRadius: radius.md }]}
+          accessibilityLabel="Hisaab"
+        />
 
         {isExpanded && (
           <View style={styles.brandInfo}>
@@ -392,15 +387,7 @@ const styles = StyleSheet.create({
   brandEmblem: {
     width: 38,
     height: 38,
-    alignItems: 'center',
-    justifyContent: 'center',
     flexShrink: 0,
-  },
-  brandEmblemText: {
-    color: '#FFFFFF',
-    fontSize: 20,
-    fontWeight: '800',
-    lineHeight: 24,
   },
   brandInfo: {
     marginLeft: 10,

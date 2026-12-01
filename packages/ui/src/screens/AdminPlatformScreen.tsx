@@ -9,6 +9,7 @@ import {
   ActivityIndicator,
   Platform,
   useWindowDimensions,
+  Image,
 } from 'react-native';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -185,7 +186,7 @@ export function AdminPlatformScreen({
         >
           <View style={styles.topBarLeft}>
             <View style={styles.logoBadgeWrap}>
-              <View style={styles.crimsonDot} />
+              <Image source={require('../../assets/hisaab-icon.jpg')} style={styles.brandMark} accessibilityLabel="Hisaab" />
               <Text style={[styles.adminLogoText, { color: isDark ? '#FFFFFF' : '#0F172A' }]}>
                 Hisaab
               </Text>
@@ -660,11 +661,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
-  crimsonDot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: '#AA001A',
+  brandMark: {
+    width: 28,
+    height: 28,
+    borderRadius: 7,
   },
   adminLogoText: {
     color: '#FFFFFF',

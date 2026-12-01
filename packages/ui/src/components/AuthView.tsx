@@ -11,6 +11,7 @@ import {
   Platform,
   Keyboard,
   NativeModules,
+  Image,
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 import { useResponsive } from '../hooks/useResponsive';
@@ -654,7 +655,7 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
         </TouchableOpacity>
       )}
       <View style={styles.brandingRow}>
-        <View style={[styles.brandDot, { backgroundColor: colors.primary }]} />
+        <Image source={require('../../assets/hisaab-icon.jpg')} style={styles.brandMark} accessibilityLabel="Hisaab" />
         <Text style={[styles.brandTitle, { color: colors.primary }]}>{APP_CONFIG.name}</Text>
       </View>
       <Text style={[styles.screenTitle, { color: colors.text }]}>{title}</Text>
@@ -2193,10 +2194,10 @@ const styles = StyleSheet.create({
     gap: 8,
     marginBottom: 8,
   },
-  brandDot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
+  brandMark: {
+    width: 32,
+    height: 32,
+    borderRadius: 8,
   },
   brandTitle: {
     fontSize: 20,
