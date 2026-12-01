@@ -46,6 +46,7 @@ import {
   exchangeFirebaseToken,
   migratePin,
 } from '../api/client';
+import { isRetryableApiCode, safeCaughtMessage } from '../api/userFacingError';
 import { APP_CONFIG } from '@hisaab/config';
 import { AccountType, RegisterCompletePayload, STANDARD_SHOP_CATEGORIES } from '@hisaab/contracts';
 
@@ -79,7 +80,7 @@ function mapRegistrationVerificationError(code: string, message: string): string
     case 'INVALID_MOBILE':
       return 'Enter a valid mobile number with country code.';
     case 'NETWORK_ERROR':
-      return 'Network connection failed. Check your internet connection and try again.';
+      return "Network connection problem. We couldn't connect to the server. Please check your internet connection and try again later.";
     case 'INVALID_REGISTRATION_CHALLENGE':
     case 'REGISTRATION_CHALLENGE_FAILED':
       return 'Registration challenge generation failed. Please restart phone verification.';
@@ -88,7 +89,10 @@ function mapRegistrationVerificationError(code: string, message: string): string
     case 'FIREBASE_AUTH_FAILED':
       return 'Backend token verification failed. Please restart phone verification.';
     default:
-      return message || 'Verification could not be completed. Please try again.';
+      if (!message || /https?:\/\/|\/api\//i.test(message)) {
+        return 'Verification could not be completed. Please try again.';
+      }
+      return message;
   }
 }
 
@@ -208,6 +212,8 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
   // Feedback Messages
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [errorTitle, setErrorTitle] = useState<string | null>(null);
+  const [errorCode, setErrorCode] = useState<string | null>(null);
   const [infoMsg, setInfoMsg] = useState<string | null>(null);
   const [successBanner, setSuccessBanner] = useState<string | null>(null);
 
@@ -234,7 +240,30 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
   // Reset transient forms when transitioning steps
   const clearErrors = () => {
     setErrorMsg(null);
+    setErrorTitle(null);
+    setErrorCode(null);
     setInfoMsg(null);
+  };
+
+  const showApiError = (code: string | undefined, message: string) => {
+    setErrorCode(code || null);
+    if (code === 'NETWORK_ERROR') {
+      setErrorTitle('Network connection problem');
+      setErrorMsg(message);
+      return;
+    }
+    if (code === 'TIMEOUT') {
+      setErrorTitle('Connection timed out');
+      setErrorMsg(message);
+      return;
+    }
+    if (code?.startsWith('HTTP_5')) {
+      setErrorTitle('Service temporarily unavailable');
+      setErrorMsg(message);
+      return;
+    }
+    setErrorTitle(null);
+    setErrorMsg(message);
   };
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -282,12 +311,21 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
         } else if (code === 'RATE_LIMIT_EXCEEDED') {
           setErrorMsg('Too many sign-in attempts. Please wait a moment before trying again.');
         } else {
-          setErrorMsg(res.error?.message || 'Mobile number or PIN is incorrect, or sign-in is temporarily unavailable.');
+          showApiError(
+            res.error?.code,
+            res.error?.message || 'Mobile number or PIN is incorrect, or sign-in is temporarily unavailable.'
+          );
         }
         return;
       }
     } catch (err: any) {
-      setErrorMsg(err?.message || 'Cannot reach API server. Please check your network connection.');
+      showApiError(
+        'NETWORK_ERROR',
+        safeCaughtMessage(
+          err,
+          "Network connection problem. We couldn't connect to the server. Please check your internet connection and try again later."
+        )
+      );
     } finally {
       setLoading(false);
     }
@@ -411,11 +449,11 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
       if (__DEV__) {
         console.warn(`[HISAAB_OTP][05_BACKEND_VERIFY] Exception during OTP verification finish:`, err?.message);
       }
-      const msg = err?.message || '';
-      if (msg.includes('Network') || msg.includes('Failed to fetch')) {
-        setErrorMsg('Network connection failed. Check your internet connection and try again.');
+      const msg = safeCaughtMessage(err, '');
+      if (msg.startsWith('Network connection problem') || msg === 'Connection timed out. Please try again.') {
+        showApiError('NETWORK_ERROR', "Network connection problem. We couldn't connect to the server. Please check your internet connection and try again later.");
       } else {
-        setErrorMsg('Backend token verification failed. Please restart phone verification.');
+        setErrorMsg('Verification failed. Please request a new code and try again.');
       }
     }
   };
@@ -504,7 +542,7 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
         setErrorMsg(res.error?.message || 'Account registration could not be completed.');
       }
     } catch (err: any) {
-      setErrorMsg(err?.message || 'Registration failed due to a network error. Please try again.');
+      showApiError('NETWORK_ERROR', safeCaughtMessage(err, 'Registration failed due to a network error. Please try again.'));
     } finally {
       setLoading(false);
     }
@@ -527,7 +565,7 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
         setErrorMsg(mapRegistrationVerificationError(res.error?.code || '', res.error?.message || 'Recovery verification failed. Please try again.'));
       }
     } catch (err: any) {
-      setErrorMsg(err?.message || 'Recovery verification failed.');
+      showApiError('NETWORK_ERROR', safeCaughtMessage(err, 'Recovery verification failed.'));
     }
   };
 
@@ -580,7 +618,7 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
         setErrorMsg(res.error?.message || 'Failed to reset PIN. Please try again.');
       }
     } catch (err: any) {
-      setErrorMsg(err?.message || 'PIN reset failed due to a network error.');
+      showApiError('NETWORK_ERROR', safeCaughtMessage(err, 'PIN reset failed due to a network error.'));
     } finally {
       setLoading(false);
     }
@@ -601,7 +639,7 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
         setErrorMsg(res.error?.message || 'Failed to verify account.');
       }
     } catch (err: any) {
-      setErrorMsg(err?.message || 'Sign in failed.');
+      showApiError('NETWORK_ERROR', safeCaughtMessage(err, 'Sign in failed.'));
     }
   };
 
@@ -629,7 +667,7 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
         setErrorMsg(res.error?.message || 'Failed to set PIN. Please try again.');
       }
     } catch (err: any) {
-      setErrorMsg(err?.message || 'Failed to set PIN due to network error.');
+      showApiError('NETWORK_ERROR', safeCaughtMessage(err, 'Failed to set PIN due to network error.'));
     } finally {
       setLoading(false);
     }
@@ -716,8 +754,23 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
           {errorMsg && (
             <AlertBanner
               variant="error"
+              title={errorTitle || undefined}
               message={errorMsg}
-              onClose={() => setErrorMsg(null)}
+              onClose={() => {
+                setErrorMsg(null);
+                setErrorTitle(null);
+                setErrorCode(null);
+              }}
+              action={
+                step === 'LOGIN' && isRetryableApiCode(errorCode)
+                  ? {
+                      label: loading ? 'Retrying…' : 'Retry',
+                      onPress: () => {
+                        if (!loading) handlePinLogin();
+                      },
+                    }
+                  : undefined
+              }
               style={styles.banner}
             />
           )}

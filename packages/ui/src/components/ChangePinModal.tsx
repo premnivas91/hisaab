@@ -15,6 +15,7 @@ import { AlertBanner } from './primitives/AlertBanner';
 import { Icon } from './primitives/Icon';
 import { KeyboardAwareModal } from './layout/KeyboardAwareModal';
 import { changePin } from '../api/client';
+import { safeCaughtMessage } from '../api/userFacingError';
 
 export interface ChangePinModalProps {
   visible: boolean;
@@ -86,7 +87,7 @@ export function ChangePinModal({ visible, onClose, onSuccess }: ChangePinModalPr
         setErrorMsg(res.error?.message || 'Failed to update PIN. Please verify your current PIN.');
       }
     } catch (err: any) {
-      setErrorMsg(err?.message || 'Network error occurred. Please try again.');
+      setErrorMsg(safeCaughtMessage(err, 'Network error occurred. Please try again.'));
     } finally {
       setLoading(false);
     }

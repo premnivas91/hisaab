@@ -18,6 +18,7 @@ import { Icon } from './primitives/Icon';
 import { AlertBanner } from './primitives/AlertBanner';
 import { KeyboardAwareScreen, KeyboardAwareScreenRef } from './layout/KeyboardAwareScreen';
 import { selectAccountType } from '../api/client';
+import { safeCaughtMessage } from '../api/userFacingError';
 import { UserProfile, AccountType } from '@hisaab/contracts';
 
 export interface AccountTypeSelectionViewProps {
@@ -77,7 +78,7 @@ export function AccountTypeSelectionView({ onCompleted }: AccountTypeSelectionVi
       }
     } catch (err: any) {
       setLoading(false);
-      setErrorMsg(err?.message || 'Network error occurred while saving account selection.');
+      setErrorMsg(safeCaughtMessage(err, 'Network error occurred while saving account selection.'));
     }
   };
 

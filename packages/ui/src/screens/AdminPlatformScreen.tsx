@@ -14,6 +14,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { adminForgotPinReset, adminLogin } from '../api/client';
+import { safeCaughtMessage } from '../api/userFacingError';
 import {
   confirmPhoneVerificationCode,
   getFirebaseIdToken,
@@ -71,7 +72,7 @@ export function AdminPlatformScreen({
         setErrorMessage(res.error?.message || 'Administrative authentication failed.');
       }
     } catch (err: any) {
-      setErrorMessage(err?.message || 'Failed to authenticate administrator.');
+      setErrorMessage(safeCaughtMessage(err, 'Failed to authenticate administrator.'));
     } finally {
       setSubmitting(false);
     }
@@ -155,7 +156,7 @@ export function AdminPlatformScreen({
         setErrorMessage(res.error?.message || 'Could not reset the PIN.');
       }
     } catch (err: any) {
-      setErrorMessage(err?.message || 'Could not reset the PIN.');
+      setErrorMessage(safeCaughtMessage(err, 'Could not reset the PIN.'));
     } finally {
       setSubmitting(false);
     }

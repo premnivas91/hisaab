@@ -6,6 +6,7 @@ import {
   StyleSheet,
   ActivityIndicator,
   useWindowDimensions,
+  Image,
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 import { useResponsive } from '../hooks/useResponsive';
@@ -304,9 +305,11 @@ export default function AppEntry({ initialMode, onNavigateHome }: AppEntryProps 
         >
           <View style={styles.brandingGroup}>
             <View style={styles.brandTitleRow}>
-              <View style={[styles.brandLogoMark, { backgroundColor: colors.primary }]}>
-                <Icon name="wallet" size={16} color="#FFFFFF" />
-              </View>
+              <Image
+                source={require('../../assets/hisaab-icon.jpg')}
+                style={styles.brandLogoMark}
+                accessibilityLabel="Hisaab"
+              />
               <Text style={[styles.brandTitle, { color: colors.primary }]}>{APP_CONFIG.name}</Text>
             </View>
             <Text
@@ -658,8 +661,6 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   brandLogoDot: {
     width: 9,

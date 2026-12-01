@@ -17,6 +17,7 @@ import { AlertBanner } from './primitives/AlertBanner';
 import { Icon } from './primitives/Icon';
 import { KeyboardAwareScreen } from './layout/KeyboardAwareScreen';
 import { migratePin } from '../api/client';
+import { safeCaughtMessage } from '../api/userFacingError';
 
 export interface PinMigrationViewProps {
   onComplete?: () => Promise<void> | void;
@@ -63,7 +64,7 @@ export function PinMigrationView({ onComplete }: PinMigrationViewProps) {
         setErrorMsg(res.error?.message || 'Failed to enable PIN. Please try again.');
       }
     } catch (err: any) {
-      setErrorMsg(err?.message || 'Network error occurred. Please try again.');
+      setErrorMsg(safeCaughtMessage(err, 'Network error occurred. Please try again.'));
     } finally {
       setLoading(false);
     }

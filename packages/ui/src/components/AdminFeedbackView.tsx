@@ -29,6 +29,7 @@ import {
   updateAdminFeedback,
   replyAdminFeedback,
 } from '../api/client';
+import { safeCaughtMessage } from '../api/userFacingError';
 import { Icon } from './primitives/Icon';
 import { ConfirmDialog } from './primitives/ConfirmDialog';
 
@@ -180,7 +181,7 @@ export function AdminFeedbackView({ isDark, onSelectUser }: AdminFeedbackViewPro
         Alert.alert('Update Failed', res.error?.message || 'Could not update status');
       }
     } catch (err: any) {
-      Alert.alert('Error', err?.message || 'Failed to update status');
+      Alert.alert('Error', safeCaughtMessage(err, 'Failed to update status'));
     }
   };
 
@@ -193,7 +194,7 @@ export function AdminFeedbackView({ isDark, onSelectUser }: AdminFeedbackViewPro
         refetchDetails();
       }
     } catch (err: any) {
-      Alert.alert('Error', err?.message || 'Failed to update priority');
+      Alert.alert('Error', safeCaughtMessage(err, 'Failed to update priority'));
     }
   };
 
@@ -210,7 +211,7 @@ export function AdminFeedbackView({ isDark, onSelectUser }: AdminFeedbackViewPro
         refetchDetails();
       }
     } catch (err: any) {
-      Alert.alert('Error', err?.message || 'Could not save internal notes');
+      Alert.alert('Error', safeCaughtMessage(err, 'Could not save internal notes'));
     } finally {
       setIsSavingNotes(false);
     }
@@ -242,7 +243,7 @@ export function AdminFeedbackView({ isDark, onSelectUser }: AdminFeedbackViewPro
         Alert.alert('Reply Failed', res.error?.message || 'Could not send reply.');
       }
     } catch (err: any) {
-      Alert.alert('Error', err?.message || 'Failed to send reply.');
+      Alert.alert('Error', safeCaughtMessage(err, 'Failed to send reply.'));
     } finally {
       setIsSubmittingReply(false);
     }

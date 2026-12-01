@@ -1,4 +1,5 @@
 import { NativeModules, Platform } from 'react-native';
+import { httpFailureError, networkFailureError } from './userFacingError';
 import {
   HealthResponse,
   ReadinessResponse,
@@ -254,11 +255,15 @@ export async function apiRequest<T>(endpoint: string, options: RequestOptions = 
     const data = await res.json().catch(() => null);
 
     if (!res.ok) {
+      const friendly = httpFailureError(res.status, data?.error?.message, data?.error?.code);
+      if (__DEV__) {
+        console.warn('[api] request failed', { endpoint, status: res.status, code: friendly.code });
+      }
       return {
         success: false,
         error: {
-          code: data?.error?.code || `HTTP_${res.status}`,
-          message: data?.error?.message || `Request failed with status ${res.status}`,
+          code: friendly.code,
+          message: friendly.message,
           details: data?.error?.details,
         },
       };
@@ -272,21 +277,15 @@ export async function apiRequest<T>(endpoint: string, options: RequestOptions = 
     const aborted =
       err?.name === 'AbortError' || /aborted|canceled|cancelled/i.test(message);
 
-    if (aborted) {
-      return {
-        success: false,
-        error: {
-          code: 'TIMEOUT',
-          message: `Could not reach the API at ${url}.`,
-        },
-      };
+    const friendly = networkFailureError(aborted ? 'timeout' : 'network');
+    if (__DEV__) {
+      console.warn('[api] request failed', { endpoint, code: friendly.code });
     }
-
     return {
       success: false,
       error: {
-        code: 'NETWORK_ERROR',
-        message: err instanceof Error ? err.message : 'Cannot reach API server',
+        code: friendly.code,
+        message: friendly.message,
       },
     };
   }

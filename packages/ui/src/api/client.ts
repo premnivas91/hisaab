@@ -1,4 +1,5 @@
 import { NativeModules, Platform } from 'react-native';
+import { httpFailureError, networkFailureError } from './userFacingError';
 import {
   HealthResponse,
   ReadinessResponse,
@@ -143,6 +144,7 @@ export const API_BASE_URL = resolveApiBaseUrl();
 export interface RequestOptions extends RequestInit {
   timeoutMs?: number;
   skipAuth?: boolean;
+  turnstileToken?: string;
 }
 
 /**
@@ -173,12 +175,14 @@ async function performSingleFlightRefresh(refreshToken: string | null): Promise<
  * Universal safe request fetcher with automatic token attachment, refresh rotation, and timeout.
  */
 export async function apiRequest<T>(endpoint: string, options: RequestOptions = {}): Promise<ApiResponse<T>> {
-  const { timeoutMs = 15000, skipAuth = false, ...fetchOptions } = options;
+  const { timeoutMs = 15000, skipAuth = false, turnstileToken, ...fetchOptions } = options;
   const url = `${API_BASE_URL}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
 
   const headers: Record<string, string> = {
     'Accept': 'application/json',
     'Content-Type': 'application/json',
+    'X-Hisaab-Client': Platform.OS,
+    ...(turnstileToken ? { 'cf-turnstile-response': turnstileToken } : {}),
     ...(fetchOptions.headers as Record<string, string> || {}),
   };
 
@@ -248,11 +252,15 @@ export async function apiRequest<T>(endpoint: string, options: RequestOptions = 
     }
 
     if (!res.ok) {
+      const friendly = httpFailureError(res.status, data?.error?.message, data?.error?.code);
+      if (__DEV__) {
+        console.warn('[api] request failed', { endpoint, status: res.status, code: friendly.code });
+      }
       return {
         success: false,
         error: {
-          code: data?.error?.code || `HTTP_${res.status}`,
-          message: data?.error?.message || `Request failed with status ${res.status}`,
+          code: friendly.code,
+          message: friendly.message,
           details: data?.error?.details,
         },
       };
@@ -266,21 +274,15 @@ export async function apiRequest<T>(endpoint: string, options: RequestOptions = 
     const aborted =
       err?.name === 'AbortError' || /aborted|canceled|cancelled/i.test(message);
 
-    if (aborted) {
-      return {
-        success: false,
-        error: {
-          code: 'TIMEOUT',
-          message: `Could not reach the API at ${url}.`,
-        },
-      };
+    const friendly = networkFailureError(aborted ? 'timeout' : 'network');
+    if (__DEV__) {
+      console.warn('[api] request failed', { endpoint, code: friendly.code });
     }
-
     return {
       success: false,
       error: {
-        code: 'NETWORK_ERROR',
-        message: err instanceof Error ? err.message : 'Cannot reach API server',
+        code: friendly.code,
+        message: friendly.message,
       },
     };
   }
@@ -1183,4 +1185,16 @@ export const markAllNotificationsRead = () =>
 
 export const deleteNotification = (id: string) =>
   apiRequest<{ deleted: boolean }>(`/api/v1/notifications/${id}`, { method: 'DELETE' });
+
+export const fetchSecurityDashboard = (hours = 24) =>
+  apiRequest<Record<string, unknown>>(`/api/v1/admin/security/dashboard?hours=${hours}`);
+
+export const fetchSecurityEvents = (page = 1, limit = 25) =>
+  apiRequest<Record<string, unknown>>(`/api/v1/admin/security/events?page=${page}&limit=${limit}`);
+
+export const unblockSecurityIp = (ip: string) =>
+  apiRequest<{ ip: string; unblocked: boolean }>('/api/v1/admin/security/unblock-ip', {
+    method: 'POST',
+    body: JSON.stringify({ ip }),
+  });
 

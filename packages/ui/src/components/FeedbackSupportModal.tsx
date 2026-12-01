@@ -26,6 +26,7 @@ import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { Icon } from './primitives/Icon';
 import { submitFeedback, fetchMyFeedback } from '../api/client';
+import { safeCaughtMessage } from '../api/userFacingError';
 
 interface FeedbackSupportModalProps {
   visible: boolean;
@@ -107,7 +108,7 @@ export function FeedbackSupportModal({
         setHistoryError(res.error?.message || 'Could not load feedback history.');
       }
     } catch (err: any) {
-      setHistoryError(err?.message || 'Failed to fetch feedback history.');
+      setHistoryError(safeCaughtMessage(err, 'Failed to fetch feedback history.'));
     } finally {
       setLoadingHistory(false);
     }
@@ -216,7 +217,7 @@ export function FeedbackSupportModal({
         setFormError(res.error?.message || 'Failed to submit feedback. Please try again.');
       }
     } catch (err: any) {
-      setFormError(err?.message || 'An unexpected error occurred while submitting.');
+      setFormError(safeCaughtMessage(err, 'An unexpected error occurred while submitting.'));
     } finally {
       setSubmitting(false);
     }

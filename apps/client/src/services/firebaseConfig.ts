@@ -54,7 +54,14 @@ export function getPhoneAuthErrorMessage(error: unknown): string {
       return 'Phone verification could not be completed. Refresh the page or reinstall the app, then try again.';
     default: {
       const message = (error as { message?: unknown })?.message;
-      if (!code && typeof message === 'string' && message.trim()) return message.trim();
+      if (
+        !code &&
+        typeof message === 'string' &&
+        message.trim() &&
+        !/https?:\/\/|\/api\/|firebase/i.test(message)
+      ) {
+        return message.trim();
+      }
       return 'We could not verify this number right now. Please try again.';
     }
   }
