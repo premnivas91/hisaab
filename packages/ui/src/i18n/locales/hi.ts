@@ -176,7 +176,7 @@ export const hi: TranslationSchema = {
     account: 'खाता',
     profile: 'प्रोफ़ाइल',
     edit_profile: 'प्रोफ़ाइल बदलें',
-    phone: 'पंजीकृत मोबाइल',
+    phone: 'प्राथमिक नंबर',
     account_status: 'खाता स्थिति',
     store_management: 'दुकान प्रबंधन',
     preferences: 'प्राथमिकताएं',

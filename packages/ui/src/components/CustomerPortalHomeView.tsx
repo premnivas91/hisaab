@@ -13,7 +13,12 @@ import {
   Modal,
   Platform,
   BackHandler,
+  Linking,
+  Image,
 } from 'react-native';
+import { useRouter } from 'expo-router';
+import Constants from 'expo-constants';
+import { APP_CONFIG } from '@hisaab/config';
 import { useQuery, useQueries, useMutation, useQueryClient } from '@tanstack/react-query';
 import { queryKeys } from '../query/queryKeys';
 import { useTheme } from '../context/ThemeContext';
@@ -30,6 +35,20 @@ import { FeedbackSupportModal } from './FeedbackSupportModal';
 import { SecurityLockSection } from './SecurityLockSection';
 import { SUPPORTED_LANGUAGES } from '../i18n/languages';
 import { SupportedLanguageCode } from '../i18n/types';
+
+const appIcon = require('../../assets/hisaab-icon.jpg');
+
+function publicSiteOrigin(): string {
+  const configured = process.env.EXPO_PUBLIC_API_URL;
+  if (configured) {
+    try {
+      return new URL(configured).origin;
+    } catch {
+      // The configured API URL is not a valid absolute URL.
+    }
+  }
+  return 'https://hisaab.hitasoft.com';
+}
 
 export interface CustomerPortalHomeViewProps {
   currentTab?: CustomerNavTab;
@@ -52,6 +71,26 @@ export function CustomerPortalHomeView({
   const { insets, isMedium, isExpanded, isSmallMobile, isMobile, height } = useResponsive();
   const { isKeyboardVisible, keyboardHeight } = useKeyboard();
   const { t, currentLanguage, setLanguage } = useLanguage();
+  const router = useRouter();
+  const appVersion =
+    Platform.OS === 'web'
+      ? Constants.expoConfig?.version
+      : Constants.nativeAppVersion || Constants.expoConfig?.version;
+
+  const openInApp = (path: '/help-support' | '/privacy-policy' | '/terms-and-conditions') => {
+    if (Platform.OS === 'web') {
+      router.push(path as never);
+      return;
+    }
+    if (path === '/help-support') {
+      router.push(path as never);
+      return;
+    }
+    const url = `${publicSiteOrigin()}${path}`;
+    Linking.openURL(url).catch(() => {
+      Alert.alert('Unable to open link', url);
+    });
+  };
   const { user, refreshUser, logout } = useAuth();
   const queryClient = useQueryClient();
 
@@ -1182,8 +1221,10 @@ export function CustomerPortalHomeView({
         <View style={[styles.profileDetailsList, { borderColor: colors.border }]}>
           <View style={styles.profileDetailRow}>
             <Icon name="phone" size={16} color={colors.textSecondary} />
-            <Text style={[styles.detailLabel, { color: colors.textSecondary }]}>{t('common.phone') || 'Phone Number'}</Text>
-            <Text style={[styles.detailValue, { color: colors.text }]}>{user?.mobile}</Text>
+            <Text style={[styles.detailLabel, { color: colors.textSecondary }]}>{t('settings.phone')}</Text>
+            <Text style={[styles.detailValue, { color: colors.text }]}>
+              {user?.mobile ? (user.mobile.startsWith('+91') ? user.mobile : `+91 ${user.mobile}`) : ''}
+            </Text>
           </View>
 
           <View style={styles.profileDetailRow}>
@@ -1648,7 +1689,7 @@ export function CustomerPortalHomeView({
         </TouchableOpacity>
       </View>
 
-      {/* 5. Feedback & Support */}
+      {/* 5. System & Support */}
       <View
         style={[
           styles.settingsGroupCard,
@@ -1660,15 +1701,22 @@ export function CustomerPortalHomeView({
             <Icon name="help-circle" size={18} color={colors.primary} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={[styles.settingsGroupTitle, { color: colors.text }]}>
-              {t('settings.feedback_support') || 'Feedback & Support'}
-            </Text>
+            <Text style={[styles.settingsGroupTitle, { color: colors.text }]}>System & Support</Text>
             <Text style={[styles.settingsGroupSub, { color: colors.textSecondary }]}>
-              {t('settings.feedback_support_sub') ||
-                'Submit suggestions, report bugs, attach screenshots, or check ticket responses'}
+              Help, feedback, and your existing support tickets
             </Text>
           </View>
         </View>
+
+        <TouchableOpacity
+          style={styles.supportLinkRow}
+          onPress={() => openInApp('/help-support')}
+          activeOpacity={0.75}
+        >
+          <Icon name="help-circle" size={18} color={colors.primary} />
+          <Text style={[styles.supportLinkText, { color: colors.text }]}>Help & Support</Text>
+          <Icon name="chevron-right" size={16} color={colors.textSecondary} />
+        </TouchableOpacity>
 
         <View style={styles.feedbackActionButtonsRow}>
           <TouchableOpacity
@@ -1680,7 +1728,7 @@ export function CustomerPortalHomeView({
             activeOpacity={0.85}
           >
             <Icon name="edit" size={16} color="#FFFFFF" style={{ marginRight: 8 }} />
-            <Text style={[styles.feedbackPrimaryBtnText, { flexShrink: 1, textAlign: 'center' }]}>Submit Feedback / Bug</Text>
+            <Text style={[styles.feedbackPrimaryBtnText, { flexShrink: 1, textAlign: 'center' }]}>Feedback / Report a Bug</Text>
             <Icon name="chevron-right" size={16} color="#FFFFFF" style={{ marginLeft: 6 }} />
           </TouchableOpacity>
 
@@ -1705,14 +1753,42 @@ export function CustomerPortalHomeView({
         </View>
       </View>
 
-      {/* 6. App Version Info */}
-      <View style={styles.versionInfo}>
-        <Text style={[styles.versionText, { color: colors.textSecondary }]}>
-          Hisaab Mobile & Web Client • v1.0.0
+      {/* 6. About Hisaab */}
+      <View
+        style={[
+          styles.settingsGroupCard,
+          styles.aboutCard,
+          { backgroundColor: colors.surface, borderColor: colors.border, ...shadows.sm },
+        ]}
+      >
+        <Text style={[styles.settingsGroupTitle, { color: colors.text }]}>About Hisaab</Text>
+        <Image source={appIcon} style={styles.aboutLogo} accessibilityLabel="Hisaab" />
+        <Text style={[styles.aboutName, { color: colors.primary }]}>{APP_CONFIG.name}</Text>
+        <Text style={[styles.aboutTagline, { color: colors.textSecondary }]}>{APP_CONFIG.tagline}.</Text>
+        <Text style={[styles.aboutVersion, { color: colors.text }]}>Version {appVersion || '1.0.0'}</Text>
+        <Text style={[styles.aboutPowered, { color: colors.textSecondary }]}>
+          Powered by {APP_CONFIG.organization}
         </Text>
-        <Text style={[styles.versionSub, { color: colors.textSecondary }]}>
-          Secure Digital Ledger & Customer Passbook
-        </Text>
+      </View>
+
+      {/* 7. Legal & Policies */}
+      <View
+        style={[
+          styles.settingsGroupCard,
+          { backgroundColor: colors.surface, borderColor: colors.border, ...shadows.sm },
+        ]}
+      >
+        <Text style={[styles.settingsGroupTitle, { color: colors.text }]}>Legal & Policies</Text>
+        <TouchableOpacity style={styles.supportLinkRow} onPress={() => openInApp('/terms-and-conditions')} activeOpacity={0.75}>
+          <Icon name="receipt" size={18} color={colors.primary} />
+          <Text style={[styles.supportLinkText, { color: colors.text }]}>Terms & Conditions</Text>
+          <Icon name="share" size={16} color={colors.textSecondary} />
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.supportLinkRow} onPress={() => openInApp('/privacy-policy')} activeOpacity={0.75}>
+          <Icon name="shield" size={18} color={colors.primary} />
+          <Text style={[styles.supportLinkText, { color: colors.text }]}>Privacy Policy</Text>
+          <Icon name="share" size={16} color={colors.textSecondary} />
+        </TouchableOpacity>
       </View>
     </ScrollView>
   );
@@ -2962,6 +3038,20 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
   },
+  supportLinkRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    minHeight: 48,
+    marginTop: 10,
+  },
+  supportLinkText: { flex: 1, fontSize: 15, fontWeight: '700' },
+  aboutCard: { alignItems: 'center' },
+  aboutLogo: { width: 64, height: 64, borderRadius: 16, marginTop: 12 },
+  aboutName: { marginTop: 10, fontSize: 22, fontWeight: '800' },
+  aboutTagline: { marginTop: 4, fontSize: 14, textAlign: 'center' },
+  aboutVersion: { marginTop: 8, fontSize: 14, fontWeight: '700' },
+  aboutPowered: { marginTop: 4, fontSize: 12, textAlign: 'center' },
   versionInfo: {
     alignItems: 'center',
     marginVertical: 16,

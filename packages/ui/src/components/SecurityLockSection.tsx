@@ -176,30 +176,50 @@ export function SecurityLockSection({
       {(showBiometric || showDevice) && (
         <>
           <Row
-            icon="lock"
+            icon="shield"
             label="Automatic app lock"
             detail="Lock when you leave Hisaab."
             value={prefs.autoLock}
             onChange={(v) => update({ autoLock: v })}
             colors={colors}
           />
-          <Text style={[styles.sub, { color: colors.text, marginTop: 12 }]}>App lock timeout</Text>
+          <Text style={[styles.sub, { color: colors.text, marginTop: 12 }]}>Auto-lock timeout</Text>
           <View style={styles.chips}>
             {TIMEOUTS.map((item) => {
               const selected = prefs.timeoutMs === item.value;
               return (
                 <TouchableOpacity
                   key={item.label}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected }}
                   onPress={() => update({ timeoutMs: item.value })}
                   style={[
                     styles.chip,
-                    {
-                      backgroundColor: selected ? colors.primary : isDark ? colors.surfaceHighlight : '#F8FAFC',
-                      borderColor: selected ? colors.primary : colors.border,
-                    },
+                    selected
+                      ? {
+                          backgroundColor: colors.primary,
+                          borderColor: colors.primary,
+                          shadowColor: colors.primary,
+                          shadowOpacity: 0.28,
+                          shadowRadius: 6,
+                          shadowOffset: { width: 0, height: 2 },
+                          elevation: 3,
+                        }
+                      : {
+                          backgroundColor: isDark ? colors.surfaceHighlight : '#F4F4F5',
+                          borderColor: isDark ? colors.border : '#D4D4D8',
+                        },
                   ]}
                 >
-                  <Text style={{ color: selected ? '#FFFFFF' : colors.text, fontWeight: '700', textAlign: 'center', fontSize: 11, lineHeight: 14 }}>
+                  <Text
+                    style={{
+                      color: selected ? '#FFFFFF' : colors.text,
+                      fontWeight: '700',
+                      textAlign: 'center',
+                      fontSize: 13,
+                      lineHeight: 18,
+                    }}
+                  >
                     {item.label}
                   </Text>
                 </TouchableOpacity>
@@ -236,7 +256,7 @@ function Row({
   onChange,
   colors,
 }: {
-  icon?: 'shield' | 'lock' | 'settings' | 'phone';
+  icon?: 'shield' | 'settings' | 'phone';
   label: string;
   detail: string;
   value: boolean;
@@ -262,15 +282,15 @@ const styles = StyleSheet.create({
   title: { fontSize: 16, fontWeight: '700' },
   sub: { fontSize: 13, lineHeight: 18, marginTop: 4 },
   switchRow: { flexDirection: 'row', alignItems: 'center', marginTop: 14, gap: 8 },
-  chips: { flexDirection: 'row', gap: 8, marginTop: 8 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
   chip: {
-    flex: 1,
-    minWidth: 0,
+    flexGrow: 1,
+    flexBasis: '47%',
     minHeight: 44,
     borderWidth: 1,
-    borderRadius: 22,
-    paddingHorizontal: 4,
-    paddingVertical: 8,
+    borderRadius: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 10,
     alignItems: 'center',
     justifyContent: 'center',
   },

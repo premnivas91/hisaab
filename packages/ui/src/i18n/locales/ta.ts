@@ -176,7 +176,7 @@ export const ta: TranslationSchema = {
     account: 'கணக்கு',
     profile: 'சுயவிவரம்',
     edit_profile: 'சுயவிவரத்தை திருத்து',
-    phone: 'பதிவு செய்யப்பட்ட மொபைல்',
+    phone: 'முதன்மை எண்',
     account_status: 'கணக்கு நிலை',
     store_management: 'கடை மேலாண்மை',
     preferences: 'விருப்பத்தேர்வுகள்',

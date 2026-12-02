@@ -176,7 +176,7 @@ export const en: TranslationSchema = {
     account: 'Account',
     profile: 'Profile',
     edit_profile: 'Edit Profile',
-    phone: 'Registered Mobile',
+    phone: 'Primary Number',
     account_status: 'Account Status',
     store_management: 'Store Management',
     preferences: 'Preferences',

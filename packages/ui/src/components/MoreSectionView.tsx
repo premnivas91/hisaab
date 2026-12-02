@@ -324,7 +324,7 @@ export function MoreSectionView({
                   <View style={styles.userPhoneRow}>
                     <Icon name="phone" size={12} color={colors.textSecondary} style={{ marginRight: 4 }} />
                     <Text style={[styles.userPhoneText, { color: colors.textSecondary }]}>
-                      {user?.mobile ? (user.mobile.startsWith('+91') ? user.mobile : `+91 ${user.mobile}`) : ''}
+                      {t('settings.phone')}: {user?.mobile ? (user.mobile.startsWith('+91') ? user.mobile : `+91 ${user.mobile}`) : ''}
                     </Text>
                   </View>
 
