@@ -7,7 +7,9 @@ import {
   ActivityIndicator,
   useWindowDimensions,
   Image,
+  Platform,
 } from 'react-native';
+import * as SplashScreen from 'expo-splash-screen';
 import { useTheme } from '../context/ThemeContext';
 import { useResponsive } from '../hooks/useResponsive';
 import { useKeyboard } from '../hooks/useKeyboard';
@@ -181,6 +183,11 @@ export default function AppEntry({ initialMode, onNavigateHome }: AppEntryProps 
   // Tabs: 'HOME' | 'SHOPS' | 'PENDING' | 'HISTORY' | 'PROFILE' | 'SETTINGS'
   const [customerNavTab, setCustomerNavTab] = useState<CustomerNavTab>('HOME');
   const [customerSubView, setCustomerSubView] = useState<'MAIN' | 'INVITATION'>('MAIN');
+
+  React.useEffect(() => {
+    if (Platform.OS === 'web' || authLoading) return;
+    SplashScreen.hideAsync().catch(() => undefined);
+  }, [authLoading]);
 
   if (authLoading) {
     return <StartupSplash />;

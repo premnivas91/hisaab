@@ -10,13 +10,13 @@ import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnable
 import com.facebook.react.defaults.DefaultReactActivityDelegate
 
 import expo.modules.ReactActivityDelegateWrapper
+import expo.modules.splashscreen.SplashScreenManager
 
 class MainActivity : ReactActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
-    // Set the theme to AppTheme BEFORE onCreate to support
-    // coloring the background, status bar, and navigation bar.
-    // This is required for expo-splash-screen.
-    setTheme(R.style.AppTheme);
+    // Install the Android 12+ splash before the first draw. AppTheme is applied
+    // afterwards by postSplashScreenTheme, so the icon is not skipped on Android 16.
+    SplashScreenManager.registerOnActivity(this)
     super.onCreate(null)
     if (!HisaabNotificationsModule.windowSecure) {
       window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
