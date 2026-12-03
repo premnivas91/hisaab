@@ -1,7 +1,9 @@
 import { Router, Request, Response } from 'express';
+import mongoose from 'mongoose';
 import { ShopInvitation } from '../models/ShopInvitation';
 import { Shop } from '../models/Shop';
 import { authenticate, requireShopOwner } from '../middleware/auth';
+import { searchRateLimiter } from '../middleware/rateLimit';
 import { InvitationService } from '../services/invitation.service';
 
 export function createInvitationRouter(): Router {
@@ -9,6 +11,7 @@ export function createInvitationRouter(): Router {
   const invitationService = new InvitationService();
 
   async function verifyShopOwnership(shopId: string, ownerId: string): Promise<boolean> {
+    if (!mongoose.Types.ObjectId.isValid(shopId)) return false;
     const shop = await Shop.findById(shopId);
     return !!(shop && shop.ownerId.toString() === ownerId);
   }
@@ -83,7 +86,15 @@ export function createInvitationRouter(): Router {
       }
 
       const query: any = { shopId };
-      if (shopCustomerId) query.shopCustomerId = shopCustomerId;
+      if (shopCustomerId !== undefined) {
+        if (typeof shopCustomerId !== 'string' || !mongoose.Types.ObjectId.isValid(shopCustomerId)) {
+          return res.status(400).json({
+            success: false,
+            error: { code: 'INVALID_ID', message: 'Invalid shopCustomerId.' },
+          });
+        }
+        query.shopCustomerId = shopCustomerId;
+      }
 
       const invitations = await ShopInvitation.find(query).sort({ createdAt: -1 });
 
@@ -134,7 +145,7 @@ export function createInvitationRouter(): Router {
    * GET /api/v1/invitations/:token
    * Public inspection endpoint: customer checks invite validity before logging in
    */
-  router.get('/invitations/:token', async (req: Request, res: Response) => {
+  router.get('/invitations/:token', searchRateLimiter, async (req: Request, res: Response) => {
     try {
       const { token } = req.params;
       const details = await invitationService.getPublicInvitationDetails(token);
@@ -155,7 +166,7 @@ export function createInvitationRouter(): Router {
    * POST /api/v1/invitations/:token/accept
    * Authenticated customer accepts the invitation
    */
-  router.post('/invitations/:token/accept', authenticate, async (req: Request, res: Response) => {
+  router.post('/invitations/:token/accept', searchRateLimiter, authenticate, async (req: Request, res: Response) => {
     try {
       const { token } = req.params;
       const user = {

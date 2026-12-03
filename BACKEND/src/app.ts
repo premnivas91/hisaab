@@ -7,12 +7,36 @@ import { ApiErrorResponse, ApiSuccessResponse, HealthResponse } from '@hisaab/co
 import { APP_CONFIG } from '@hisaab/config';
 import { createV1Router } from './routes/v1';
 import { correlationIdMiddleware } from './middleware/correlationId';
+import { generalApiLimiter } from './middleware/rateLimit';
+import {
+  hppProtectionMiddleware,
+  nosqlSanitizeMiddleware,
+  softBlockMiddleware,
+  strictContentTypeMiddleware,
+} from './middleware/securityHardening';
 
 export function createApp(config: ApiConfig) {
   const app = express();
 
+  app.set('trust proxy', config.trustProxy ?? false);
+  app.disable('x-powered-by');
   app.use(correlationIdMiddleware);
-  app.use(helmet());
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: ["'none'"],
+          frameAncestors: ["'none'"],
+          baseUri: ["'none'"],
+        },
+      },
+      hsts:
+        config.nodeEnv === 'production'
+          ? { maxAge: 31_536_000, includeSubDomains: true, preload: true }
+          : false,
+      referrerPolicy: { policy: 'no-referrer' },
+    })
+  );
 
   app.use(
     cors({
@@ -40,7 +64,11 @@ export function createApp(config: ApiConfig) {
   );
 
   app.use(cookieParser());
-  app.use(express.json({ limit: '1mb' }));
+  app.use(strictContentTypeMiddleware);
+  app.use(express.json({ limit: '512kb' }));
+  app.use(hppProtectionMiddleware);
+  app.use(nosqlSanitizeMiddleware);
+  app.use(softBlockMiddleware);
 
   // Safe request logger (never logs Authorization, passwords, or payload bodies)
   app.use((req: Request, res: Response, next: NextFunction) => {
@@ -69,7 +97,7 @@ export function createApp(config: ApiConfig) {
   });
 
   // Versioned API routes under /api/v1
-  app.use('/api/v1', createV1Router(config));
+  app.use('/api/v1', generalApiLimiter, createV1Router(config));
 
   // Centralized 404 handler
   app.use((req: Request, res: Response<ApiErrorResponse>) => {

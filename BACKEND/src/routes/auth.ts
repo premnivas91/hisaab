@@ -10,7 +10,9 @@ import {
   requireShopOwner,
   requireCustomer,
 } from '../middleware/auth';
-import { rateLimiter } from '../middleware/rateLimit';
+import { rateLimiter, authLimiter } from '../middleware/rateLimit';
+import { turnstileProtection } from '../middleware/turnstile';
+import { getClientIp, securityMonitor } from '../services/securityMonitor.service';
 import { User } from '../models/User';
 import { Shop } from '../models/Shop';
 import { envConfig } from '../config/env';
@@ -69,7 +71,8 @@ export function createAuthRouter(): Router {
     return res.status(410).json({ success: false, error: { code: 'CLIENT_FIREBASE_OTP_REQUIRED', message: 'Start phone verification using the Firebase client SDK.' } });
   });
 
-  router.post('/forgot-pin/verify-otp', recoveryRateLimit, async (req: Request, res: Response) => {
+  router.post('/forgot-pin/verify-otp', recoveryRateLimit, turnstileProtection(), async (req: Request, res: Response) => {
+    void securityMonitor.trackOtpActivity(req, typeof req.body?.mobileNumber === 'string' ? req.body.mobileNumber : req.body?.mobile);
     const rawMobile = req.body?.mobileNumber ?? req.body?.mobile;
     const bearer = req.get('authorization') || '';
     const idToken = typeof req.body?.idToken === 'string' ? req.body.idToken : bearer.match(/^Bearer\s+(.+)$/i)?.[1];
@@ -391,7 +394,8 @@ export function createAuthRouter(): Router {
     return res.status(410).json({ success: false, error: { code: 'CLIENT_FIREBASE_OTP_REQUIRED', message: 'Start phone verification using the Firebase client SDK.' } });
   });
 
-  router.post('/register/verify-otp', registrationRateLimit, async (req: Request, res: Response) => {
+  router.post('/register/verify-otp', registrationRateLimit, turnstileProtection(), async (req: Request, res: Response) => {
+    void securityMonitor.trackOtpActivity(req, typeof req.body?.mobileNumber === 'string' ? req.body.mobileNumber : req.body?.mobile);
     const stageStartTime = Date.now();
     const rawMobile = req.body?.mobileNumber ?? req.body?.mobile;
     const bearer = req.get('authorization') || '';
@@ -538,7 +542,8 @@ export function createAuthRouter(): Router {
     return { valid: true };
   }
 
-  router.post('/register/complete', registrationRateLimit, async (req: Request, res: Response) => {
+  router.post('/register/complete', registrationRateLimit, turnstileProtection(), async (req: Request, res: Response) => {
+    void securityMonitor.trackRegistration(req);
     const challengeToken = req.body?.challengeToken ?? req.body?.registrationChallenge;
     const pin = req.body?.pin;
     const confirmPin = req.body?.confirmPin;
@@ -1036,7 +1041,7 @@ export function createAuthRouter(): Router {
       const result = await pinAuthService.verifyLogin(mobile, pin);
 
       if (result.status === 'OK') {
-        const user = await User.findById(result.userId);
+        const user = result.user;
         if (!user || user.status !== 'ACTIVE') {
           return res.status(401).json({
             success: false,
@@ -1085,6 +1090,7 @@ export function createAuthRouter(): Router {
       }
 
       // Default INVALID_CREDENTIALS: unknown number or incorrect PIN
+      void securityMonitor.trackPinFailure(req, mobile);
       return res.status(401).json({
         success: false,
         error: {
@@ -1093,6 +1099,7 @@ export function createAuthRouter(): Router {
         },
       });
     } catch {
+      void securityMonitor.trackPinFailure(req, mobile);
       console.warn('[Security][PinAuth] Login attempt failed');
       return res.status(401).json({
         success: false,
@@ -1105,10 +1112,10 @@ export function createAuthRouter(): Router {
   };
 
   /** Canonical POST /api/v1/auth/pin/login — mobile number + PIN session exchange. */
-  router.post('/pin/login', pinLoginRateLimit, handlePinLogin);
+  router.post('/pin/login', pinLoginRateLimit, turnstileProtection(), handlePinLogin);
 
   /** Legacy compatibility POST /api/v1/auth/login — mobile number + PIN session exchange. */
-  router.post('/login', pinLoginRateLimit, handlePinLogin);
+  router.post('/login', pinLoginRateLimit, turnstileProtection(), handlePinLogin);
 
   /**
    * POST /api/v1/auth/firebase
@@ -1219,7 +1226,7 @@ export function createAuthRouter(): Router {
   /**
    * POST /api/v1/auth/request-otp
    */
-  router.post('/request-otp', otpRateLimit, async (req: Request, res: Response) => {
+  router.post('/request-otp', otpRateLimit, turnstileProtection(), async (req: Request, res: Response) => {
     try {
       const { mobile } = req.body;
       const normalized = normalizeIndianMobile(mobile);
@@ -1234,6 +1241,7 @@ export function createAuthRouter(): Router {
         });
       }
 
+      void securityMonitor.trackOtpActivity(req, normalized);
       const result = await authService.requestOtp(normalized);
 
       return res.status(200).json({
@@ -1303,31 +1311,81 @@ export function createAuthRouter(): Router {
    * POST /api/v1/auth/admin-login
    * Dedicated Super Administrator authentication endpoint.
    */
-  router.post('/admin-login', async (req: Request, res: Response) => {
-    try {
-      const { mobile, pin, passcode } = req.body;
-      const result = await authService.authenticateAdmin(mobile, pin || passcode);
+  router.post('/admin-login', pinLoginRateLimit, turnstileProtection(), async (req: Request, res: Response) => {
+    const ip = getClientIp(req);
+    if (envConfig.adminIpAllowlist.length > 0 && !envConfig.adminIpAllowlist.includes(ip)) {
+      void securityMonitor.recordEvent({
+        type: 'UNAUTHORIZED_ACCESS',
+        severity: 'CRITICAL',
+        ip,
+        path: req.originalUrl,
+        method: req.method,
+        userAgent: req.get('user-agent'),
+        blocked: true,
+        details: { reason: 'Admin IP not in allowlist' },
+      });
+      return res.status(403).json({
+        success: false,
+        error: { code: 'IP_NOT_ALLOWED', message: 'Access denied from this network address.' },
+      });
+    }
 
-      res.cookie('accessToken', result.tokens.accessToken, {
+    try {
+      const { mobile, pin, passcode, mfaCode } = req.body;
+      const result = await authService.authenticateAdmin(mobile, pin || passcode, mfaCode);
+
+      if ('mfaRequired' in result && result.mfaRequired) {
+        return res.status(200).json({
+          success: true,
+          data: { mfaRequired: true, expiresInSeconds: result.expiresInSeconds },
+          message: 'MFA verification code sent to administrator mobile.',
+        });
+      }
+
+      const authResult = result as { user: any; tokens: any; isNewUser: boolean };
+      res.cookie('accessToken', authResult.tokens.accessToken, {
         ...cookieOptions,
         maxAge: 15 * 60 * 1000,
       });
 
-      res.cookie('refreshToken', result.tokens.refreshToken, {
+      res.cookie('refreshToken', authResult.tokens.refreshToken, {
         ...cookieOptions,
         maxAge: 7 * 24 * 60 * 60 * 1000,
       });
 
+      void securityMonitor.recordEvent({
+        type: 'ADMIN_LOGIN_SUCCESS',
+        severity: 'LOW',
+        ip,
+        userId: authResult.user?.id,
+        mobile,
+        path: req.originalUrl,
+        method: req.method,
+        userAgent: req.get('user-agent'),
+        blocked: false,
+      });
+
       return res.status(200).json({
         success: true,
-        data: result,
+        data: authResult,
         message: 'Super Administrator authenticated successfully.',
       });
     } catch (err: any) {
-      return res.status(400).json({
+      const isMfaErr = err?.code === 'ADMIN_MFA_FAILED';
+      void securityMonitor.recordEvent({
+        type: isMfaErr ? 'ADMIN_MFA_FAILED' : 'ADMIN_LOGIN_FAILED',
+        severity: 'HIGH',
+        ip,
+        mobile: typeof req.body?.mobile === 'string' ? req.body.mobile : undefined,
+        path: req.originalUrl,
+        method: req.method,
+        userAgent: req.get('user-agent'),
+        blocked: false,
+      });
+      return res.status(isMfaErr ? 401 : 400).json({
         success: false,
         error: {
-          code: 'ADMIN_AUTH_FAILED',
+          code: isMfaErr ? 'ADMIN_MFA_FAILED' : 'ADMIN_AUTH_FAILED',
           message: err.message || 'Super Administrator authentication failed.',
         },
       });
@@ -1378,7 +1436,7 @@ export function createAuthRouter(): Router {
   /**
    * POST /api/v1/auth/refresh
    */
-  router.post('/refresh', async (req: Request, res: Response) => {
+  router.post('/refresh', authLimiter, async (req: Request, res: Response) => {
     try {
       const refreshToken = req.body.refreshToken || req.cookies?.refreshToken;
 
@@ -1705,27 +1763,29 @@ export function createAuthRouter(): Router {
   });
 
   /**
-   * Protected Role-test endpoints (used by test suites to verify RBAC & activeMode)
+   * Protected Role-test endpoints (disabled in production)
    */
-  router.get('/test/shop-owner-only', authenticate, requireShopOwner(), (_req, res) => {
-    res.status(200).json({ success: true, message: 'Shop owner access granted' });
-  });
+  if (envConfig.nodeEnv !== 'production') {
+    router.get('/test/shop-owner-only', authenticate, requireShopOwner(), (_req, res) => {
+      res.status(200).json({ success: true, message: 'Shop owner access granted' });
+    });
 
-  router.get('/test/customer-only', authenticate, requireCustomer(), (_req, res) => {
-    res.status(200).json({ success: true, message: 'Customer access granted' });
-  });
+    router.get('/test/customer-only', authenticate, requireCustomer(), (_req, res) => {
+      res.status(200).json({ success: true, message: 'Customer access granted' });
+    });
 
-  router.get('/test/shop-owner-mode', authenticate, requireActiveMode('SHOP_OWNER'), (_req, res) => {
-    res.status(200).json({ success: true, message: 'Shop owner mode access granted' });
-  });
+    router.get('/test/shop-owner-mode', authenticate, requireActiveMode('SHOP_OWNER'), (_req, res) => {
+      res.status(200).json({ success: true, message: 'Shop owner mode access granted' });
+    });
 
-  router.get('/test/customer-mode', authenticate, requireActiveMode('CUSTOMER'), (_req, res) => {
-    res.status(200).json({ success: true, message: 'Customer mode access granted' });
-  });
+    router.get('/test/customer-mode', authenticate, requireActiveMode('CUSTOMER'), (_req, res) => {
+      res.status(200).json({ success: true, message: 'Customer mode access granted' });
+    });
 
-  router.get('/test/admin-only', authenticate, requireRoles('ADMIN'), (_req, res) => {
-    res.status(200).json({ success: true, message: 'Admin access granted' });
-  });
+    router.get('/test/admin-only', authenticate, requireRoles('ADMIN'), (_req, res) => {
+      res.status(200).json({ success: true, message: 'Admin access granted' });
+    });
+  }
 
   return router;
 }

@@ -118,22 +118,26 @@ export function constantTimeCompare(a: string, b: string): boolean {
 }
 
 /**
- * Generates short-lived Access JWT
+ * Generates short-lived Access JWT with strict issuer, audience, and HS256 algorithm
  */
 export function signAccessToken(payload: TokenPayload): string {
   return jwt.sign(payload, envConfig.jwtSecret, {
     expiresIn: envConfig.jwtExpiresIn as any,
     issuer: 'hisaab-api',
+    audience: 'hisaab-client',
+    algorithm: 'HS256',
   });
 }
 
 /**
- * Verifies and decodes Access JWT
+ * Verifies and decodes Access JWT with strict issuer, audience, and algorithm validation
  */
 export function verifyAccessToken(token: string): TokenPayload | null {
   try {
     return jwt.verify(token, envConfig.jwtSecret, {
       issuer: 'hisaab-api',
+      audience: 'hisaab-client',
+      algorithms: ['HS256'],
     }) as TokenPayload;
   } catch {
     return null;

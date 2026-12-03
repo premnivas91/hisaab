@@ -2,6 +2,8 @@ import { Router, Request, Response } from 'express';
 import { authenticate } from '../middleware/auth';
 import { DeviceService } from '../services/device.service';
 import { DevicePushToken } from '../models/DevicePushToken';
+import { MobileDevice } from '../models/MobileDevice';
+import { getClientIp, securityMonitor } from '../services/securityMonitor.service';
 
 export function createDeviceRouter(): Router {
   const router = Router();
@@ -18,10 +20,17 @@ export function createDeviceRouter(): Router {
       const userId = req.user!.userId;
       const { installationId, platform, appVersion, buildNumber } = req.body;
 
-      if (!installationId || !platform || !appVersion) {
+      if (
+        typeof installationId !== 'string' ||
+        installationId.trim().length < 4 ||
+        installationId.trim().length > 128 ||
+        typeof appVersion !== 'string' ||
+        appVersion.trim().length === 0 ||
+        appVersion.trim().length > 32
+      ) {
         return res.status(400).json({
           success: false,
-          error: { code: 'INVALID_INPUT', message: 'installationId, platform, and appVersion are required.' },
+          error: { code: 'INVALID_INPUT', message: 'Valid installationId, platform, and appVersion are required.' },
         });
       }
 
@@ -32,12 +41,26 @@ export function createDeviceRouter(): Router {
         });
       }
 
+      const activeDeviceCount = await MobileDevice.countDocuments({ userId, status: 'ACTIVE' });
+      if (activeDeviceCount >= 10) {
+        void securityMonitor.recordEvent({
+          type: 'DEVICE_ANOMALY',
+          severity: 'MEDIUM',
+          ip: getClientIp(req),
+          userId,
+          path: req.originalUrl,
+          method: req.method,
+          blocked: false,
+          details: { activeDeviceCount },
+        });
+      }
+
       const device = await deviceService.registerDevice({
         userId,
-        installationId,
+        installationId: installationId.trim(),
         platform,
-        appVersion,
-        buildNumber,
+        appVersion: appVersion.trim(),
+        buildNumber: typeof buildNumber === 'string' ? buildNumber.trim().slice(0, 32) : undefined,
       });
 
       return res.status(200).json({

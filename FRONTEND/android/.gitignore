@@ -18,3 +18,10 @@ app/src/main/java/inline/
 
 # Bundle artifacts
 *.jsbundle
+
+# Android signing credentials
+*.jks
+*.keystore
+!app/debug.keystore
+keystore.properties
+*.p12

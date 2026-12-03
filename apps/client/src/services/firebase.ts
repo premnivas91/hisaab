@@ -13,6 +13,11 @@ export type VerificationCallbacks = {
   onVerificationError?: (error: unknown) => void;
 };
 
+export function consumeAutoVerificationCompleted(): boolean {
+  if (Platform.OS === 'web') return false;
+  return require('./firebase.native').consumeAutoVerificationCompleted();
+}
+
 export function clearPhoneVerificationSession(): void {
   if (Platform.OS === 'web') {
     return require('./firebase.web').clearPhoneVerificationSession();
@@ -38,7 +43,7 @@ export function confirmPhoneVerificationCode(verificationId: string, code: strin
   return require('./firebase.native').confirmPhoneVerificationCode(verificationId, code);
 }
 
-export function getFirebaseIdToken(forceRefresh = true): Promise<string> {
+export function getFirebaseIdToken(forceRefresh = false): Promise<string> {
   if (Platform.OS === 'web') {
     return require('./firebase.web').getFirebaseIdToken(forceRefresh);
   }

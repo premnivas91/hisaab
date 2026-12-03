@@ -11,6 +11,14 @@ export { getPhoneAuthErrorCode, getPhoneAuthErrorMessage, logPhoneAuthError, nor
 
 const SMS_AUTO_RETRIEVAL_TIMEOUT_SECONDS = 60;
 let activeRequest = 0;
+let autoVerificationCompleted = false;
+
+/** True once per successful Android instant verification. Manual OTP stays available otherwise. */
+export function consumeAutoVerificationCompleted(): boolean {
+  const completed = autoVerificationCompleted;
+  autoVerificationCompleted = false;
+  return completed;
+}
 
 type VerificationSnapshot = {
   state: 'sent' | 'timeout' | 'verified' | 'error';
@@ -50,6 +58,7 @@ export function sendPhoneVerificationCode(
 
   const auth = getFirebaseAuth();
   const requestId = ++activeRequest;
+  autoVerificationCompleted = false;
   const normalized = normalizePhoneNumber(phoneNumber);
 
   if (__DEV__) {
@@ -96,6 +105,8 @@ export function sendPhoneVerificationCode(
                 console.log(`[HISAAB_OTP][03_FIREBASE_USER] Auto-verified user: hasUid=${Boolean(user?.uid)}, hasPhone=${Boolean(user?.phoneNumber)}`);
               }
               await callbacks.onAutoVerified?.();
+              autoVerificationCompleted = true;
+              returnVerificationId(snapshot);
             } catch (error) {
               if (__DEV__) {
                 console.warn(`[HISAAB_OTP][02_CONFIRM] Auto-verification sign-in failed:`, error);
@@ -180,7 +191,7 @@ export async function confirmPhoneVerificationCode(verificationId: string, code:
   }
 }
 
-export async function getFirebaseIdToken(forceRefresh = true): Promise<string> {
+export async function getFirebaseIdToken(forceRefresh = false): Promise<string> {
   const startTime = Date.now();
   const auth = getFirebaseAuth();
   const user = auth.currentUser;

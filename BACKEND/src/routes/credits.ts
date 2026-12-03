@@ -6,6 +6,8 @@ import { ShopCustomer } from '../models/ShopCustomer';
 import { User } from '../models/User';
 import { AuditLog } from '../models/AuditLog';
 import { authenticate, requireShopOwner } from '../middleware/auth';
+import { transactionRateLimiter } from '../middleware/rateLimit';
+import { safeErrorMessage } from '../middleware/securityHardening';
 import { normalizePhoneNumber, formatDisplayPhone } from '../utils/security';
 import { FinancialLedgerService } from '../services/financialLedger.service';
 import { CustomerIdentityService } from '../services/customerIdentity.service';
@@ -18,6 +20,7 @@ export function createCreditRouter(): Router {
   router.use(requireShopOwner());
 
   async function verifyShopOwnership(shopId: string, ownerId: string): Promise<boolean> {
+    if (!mongoose.Types.ObjectId.isValid(shopId)) return false;
     const shop = await Shop.findById(shopId);
     return !!(shop && shop.ownerId.toString() === ownerId);
   }
@@ -26,7 +29,7 @@ export function createCreditRouter(): Router {
    * POST /api/v1/shops/:shopId/credits
    * Records a credit entry
    */
-  router.post('/:shopId/credits', async (req: Request, res: Response) => {
+  router.post('/:shopId/credits', transactionRateLimiter, async (req: Request, res: Response) => {
     try {
       const { shopId } = req.params;
       const ownerId = req.user!.userId;
@@ -107,7 +110,15 @@ export function createCreditRouter(): Router {
       }
 
       const query: any = { shopId };
-      if (shopCustomerId) query.shopCustomerId = shopCustomerId;
+      if (shopCustomerId !== undefined) {
+        if (typeof shopCustomerId !== 'string' || !mongoose.Types.ObjectId.isValid(shopCustomerId)) {
+          return res.status(400).json({
+            success: false,
+            error: { code: 'INVALID_ID', message: 'Invalid shopCustomerId.' },
+          });
+        }
+        query.shopCustomerId = shopCustomerId;
+      }
       if (startDate || endDate) {
         query.effectiveDate = {};
         if (startDate) query.effectiveDate.$gte = new Date(startDate as string);
@@ -191,14 +202,14 @@ export function createCreditRouter(): Router {
     }
   };
 
-  router.put('/:shopId/credits/:creditId', handleUpdateCredit);
-  router.patch('/:shopId/credits/:creditId', handleUpdateCredit);
+  router.put('/:shopId/credits/:creditId', transactionRateLimiter, handleUpdateCredit);
+  router.patch('/:shopId/credits/:creditId', transactionRateLimiter, handleUpdateCredit);
 
   /**
    * POST /api/v1/shops/:shopId/credits/:creditId/reverse
    * Reverses a finalized credit entry
    */
-  router.post('/:shopId/credits/:creditId/reverse', async (req: Request, res: Response) => {
+  router.post('/:shopId/credits/:creditId/reverse', transactionRateLimiter, async (req: Request, res: Response) => {
     try {
       const { shopId, creditId } = req.params;
       const ownerId = req.user!.userId;

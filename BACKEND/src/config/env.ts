@@ -21,9 +21,50 @@ export interface ApiConfig {
   firebaseClientEmail?: string;
   firebasePrivateKey?: string;
   firebaseServiceAccountJson?: string;
+  trustProxy?: boolean | number | string;
+  cloudflareEnabled?: boolean;
+  turnstileEnabled?: boolean;
+  turnstileSecretKey?: string;
+  redisUrl?: string;
+  adminMfaRequired?: boolean;
+  adminIpAllowlist?: string[];
+  securityAlertWebhookUrl?: string;
+  rateLimit?: {
+    globalWindowMs: number;
+    globalMax: number;
+    authWindowMs: number;
+    authMax: number;
+    otpWindowMs: number;
+    otpMax: number;
+    searchWindowMs: number;
+    searchMax: number;
+    transactionWindowMs: number;
+    transactionMax: number;
+    adminWindowMs: number;
+    adminMax: number;
+    uploadWindowMs: number;
+    uploadMax: number;
+  };
+  abuseDetection?: {
+    pinFailThreshold: number;
+    otpAbuseThreshold: number;
+    searchAbuseThreshold: number;
+    registrationAbuseThreshold: number;
+    softBlockDurationMs: number;
+  };
 }
 
-export function validateEnv(): ApiConfig {
+export type ResolvedApiConfig = ApiConfig & {
+  trustProxy: boolean | number | string;
+  cloudflareEnabled: boolean;
+  turnstileEnabled: boolean;
+  adminMfaRequired: boolean;
+  adminIpAllowlist: string[];
+  rateLimit: NonNullable<ApiConfig['rateLimit']>;
+  abuseDetection: NonNullable<ApiConfig['abuseDetection']>;
+};
+
+export function validateEnv(): ResolvedApiConfig {
   const nodeEnv = (process.env.NODE_ENV || 'development') as ApiConfig['nodeEnv'];
   const host = process.env.HOST || '0.0.0.0';
   const port = parseInt(process.env.PORT || '3000', 10);
@@ -149,6 +190,36 @@ export function validateEnv(): ApiConfig {
     console.warn('[Security Warning] Production is running with mock SMS provider. Real SMS will not be dispatched.');
   }
 
+  const rawTrustProxy = (process.env.TRUST_PROXY || (nodeEnv === 'production' ? '1' : 'false')).trim();
+  const trustProxy: boolean | number | string =
+    rawTrustProxy === 'true'
+      ? true
+      : rawTrustProxy === 'false'
+      ? false
+      : /^\d+$/.test(rawTrustProxy)
+      ? parseInt(rawTrustProxy, 10)
+      : rawTrustProxy;
+
+  const cloudflareEnabled = process.env.CLOUDFLARE_ENABLED === 'true';
+  const turnstileEnabled = process.env.TURNSTILE_ENABLED === 'true';
+  const turnstileSecretKey = process.env.TURNSTILE_SECRET_KEY;
+  if (turnstileEnabled && !turnstileSecretKey) {
+    throw new Error('TURNSTILE_SECRET_KEY is required when TURNSTILE_ENABLED=true.');
+  }
+
+  const redisUrl = process.env.REDIS_URL;
+  const adminMfaRequired = process.env.ADMIN_MFA_REQUIRED === 'true';
+  const adminIpAllowlist = (process.env.ADMIN_IP_ALLOWLIST || '')
+    .split(',')
+    .map((ip) => ip.trim())
+    .filter(Boolean);
+  const securityAlertWebhookUrl = process.env.SECURITY_ALERT_WEBHOOK_URL;
+
+  const posInt = (val: string | undefined, fallback: number): number => {
+    const parsed = parseInt(val || '', 10);
+    return !isNaN(parsed) && parsed > 0 ? parsed : fallback;
+  };
+
   return {
     nodeEnv,
     host,
@@ -169,6 +240,37 @@ export function validateEnv(): ApiConfig {
     firebaseClientEmail,
     firebasePrivateKey,
     firebaseServiceAccountJson,
+    trustProxy,
+    cloudflareEnabled,
+    turnstileEnabled,
+    turnstileSecretKey,
+    redisUrl,
+    adminMfaRequired,
+    adminIpAllowlist,
+    securityAlertWebhookUrl,
+    rateLimit: {
+      globalWindowMs: posInt(process.env.RATE_LIMIT_GLOBAL_WINDOW_MS, 60_000),
+      globalMax: posInt(process.env.RATE_LIMIT_GLOBAL_MAX, 120),
+      authWindowMs: posInt(process.env.RATE_LIMIT_AUTH_WINDOW_MS, 15 * 60_000),
+      authMax: posInt(process.env.RATE_LIMIT_AUTH_MAX, 30),
+      otpWindowMs: posInt(process.env.RATE_LIMIT_OTP_WINDOW_MS, 15 * 60_000),
+      otpMax: posInt(process.env.RATE_LIMIT_OTP_MAX, 10),
+      searchWindowMs: posInt(process.env.RATE_LIMIT_SEARCH_WINDOW_MS, 15 * 60_000),
+      searchMax: posInt(process.env.RATE_LIMIT_SEARCH_MAX, 20),
+      transactionWindowMs: posInt(process.env.RATE_LIMIT_TRANSACTION_WINDOW_MS, 60_000),
+      transactionMax: posInt(process.env.RATE_LIMIT_TRANSACTION_MAX, 40),
+      adminWindowMs: posInt(process.env.RATE_LIMIT_ADMIN_WINDOW_MS, 60_000),
+      adminMax: posInt(process.env.RATE_LIMIT_ADMIN_MAX, 60),
+      uploadWindowMs: posInt(process.env.RATE_LIMIT_UPLOAD_WINDOW_MS, 60_000),
+      uploadMax: posInt(process.env.RATE_LIMIT_UPLOAD_MAX, 15),
+    },
+    abuseDetection: {
+      pinFailThreshold: posInt(process.env.ABUSE_PIN_FAIL_THRESHOLD, 8),
+      otpAbuseThreshold: posInt(process.env.ABUSE_OTP_THRESHOLD, 6),
+      searchAbuseThreshold: posInt(process.env.ABUSE_SEARCH_THRESHOLD, 25),
+      registrationAbuseThreshold: posInt(process.env.ABUSE_REGISTRATION_THRESHOLD, 5),
+      softBlockDurationMs: posInt(process.env.ABUSE_SOFT_BLOCK_MS, 15 * 60_000),
+    },
   };
 }
 

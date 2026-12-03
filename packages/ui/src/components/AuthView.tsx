@@ -29,6 +29,7 @@ import { KeyboardAwareScreen, KeyboardAwareScreenRef } from './layout/KeyboardAw
 import { useAuth } from '../context/AuthContext';
 import {
   clearPhoneVerificationSession,
+  consumeAutoVerificationCompleted,
   confirmPhoneVerificationCode,
   getFirebaseIdToken,
   getPhoneAuthErrorCode,
@@ -49,6 +50,7 @@ import {
 import { isRetryableApiCode, safeCaughtMessage } from '../api/userFacingError';
 import { APP_CONFIG } from '@hisaab/config';
 import { AccountType, RegisterCompletePayload, STANDARD_SHOP_CATEGORIES } from '@hisaab/contracts';
+import { trackEvent } from '../analytics/gtm';
 
 type AuthStep =
   | 'LOGIN'
@@ -218,6 +220,7 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
   const [successBanner, setSuccessBanner] = useState<string | null>(null);
 
   const requestInFlight = useRef(false);
+  const otpVerifyLock = useRef(false);
 
   // Live countdown timer for lockout
   useEffect(() => {
@@ -290,8 +293,11 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
 
       if (res.success && res.data?.user) {
         Keyboard.dismiss();
+        trackEvent('login', {
+          method: 'pin',
+          account_type: res.data.user.accountType || 'unknown',
+        });
         setUser(res.data.user);
-        await refreshProfile();
         return;
       }
 
@@ -376,6 +382,9 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
       setRegisteredPhone(normalized);
       setVerificationId(vid);
       setCooldown(60);
+      if (consumeAutoVerificationCompleted()) {
+        return;
+      }
       setInfoMsg(`Verification code sent to ${normalized}.`);
 
       if (purpose === 'REGISTER') {
@@ -398,6 +407,8 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
   // Screen 3: Verify Registration OTP
   // ─────────────────────────────────────────────────────────────────────────
   const handleFinishRegistrationOtp = async (verifiedPhone?: string) => {
+    if (otpVerifyLock.current) return;
+    otpVerifyLock.current = true;
     const tokenStart = Date.now();
     try {
       if (__DEV__) {
@@ -455,6 +466,8 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
       } else {
         setErrorMsg('Verification failed. Please request a new code and try again.');
       }
+    } finally {
+      otpVerifyLock.current = false;
     }
   };
 
@@ -536,8 +549,11 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
 
       if (res.success && res.data?.user) {
         Keyboard.dismiss();
+        trackEvent('sign_up', {
+          method: 'otp_pin',
+          account_type: accountType,
+        });
         setUser(res.data.user);
-        await refreshProfile();
       } else if (!res.success) {
         setErrorMsg(res.error?.message || 'Account registration could not be completed.');
       }
@@ -552,6 +568,8 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
   // Screen 8 & 9: Forgot PIN Flow
   // ─────────────────────────────────────────────────────────────────────────
   const handleFinishForgotPinOtp = async (verifiedPhone?: string) => {
+    if (otpVerifyLock.current) return;
+    otpVerifyLock.current = true;
     try {
       const idToken = await getFirebaseIdToken();
       const res = await forgotPinVerifyOtp(verifiedPhone || registeredPhone, idToken);
@@ -566,6 +584,8 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
       }
     } catch (err: any) {
       showApiError('NETWORK_ERROR', safeCaughtMessage(err, 'Recovery verification failed.'));
+    } finally {
+      otpVerifyLock.current = false;
     }
   };
 
@@ -628,6 +648,8 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
   // Screen 10: PIN Migration for Unmigrated Firebase Accounts
   // ─────────────────────────────────────────────────────────────────────────
   const handleFinishMigrateOtp = async (_verifiedPhone?: string) => {
+    if (otpVerifyLock.current) return;
+    otpVerifyLock.current = true;
     try {
       const idToken = await getFirebaseIdToken();
       const res = await exchangeFirebaseToken(idToken);
@@ -640,6 +662,8 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
       }
     } catch (err: any) {
       showApiError('NETWORK_ERROR', safeCaughtMessage(err, 'Sign in failed.'));
+    } finally {
+      otpVerifyLock.current = false;
     }
   };
 
@@ -661,6 +685,7 @@ export function AuthView({ onBackToHome, initialAccountType }: AuthViewProps = {
     try {
       const res = await migratePin(pin, confirmPin);
       if (res.success) {
+        trackEvent('login', { method: 'pin_migration' });
         setSuccessBanner('PIN set successfully! Loading your account...');
         await refreshProfile();
       } else {

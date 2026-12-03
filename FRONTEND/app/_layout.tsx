@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 import { Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { queryClient, QueryClientProvider, AuthProvider, ShopProvider, ThemeProvider, ToastProvider, LanguageProvider, useTheme, useAuth, setPushLogoutHook } from '@hisaab/ui';
+import { queryClient, QueryClientProvider, AuthProvider, ShopProvider, ThemeProvider, ToastProvider, LanguageProvider, useTheme, useAuth, setPushLogoutHook, trackPageView } from '@hisaab/ui';
 import { listenForPushMessages, listenForPushTokenRefresh, publishRefreshedToken, registerDevicePushToken, removeDevicePushToken } from '../src/push/registerPush';
 
 function PushController() {
@@ -50,6 +50,10 @@ function ThemedNavigation() {
       if (active && typeof active.blur === 'function') {
         active.blur();
       }
+      const timer = setTimeout(() => {
+        trackPageView(pathname);
+      }, 0);
+      return () => clearTimeout(timer);
     }
   }, [pathname]);
 

@@ -1,4 +1,5 @@
 // Centralized Theme & Design System
+export * from './analytics/gtm';
 export * from './theme';
 export * from './context/ThemeContext';
 export * from './context/ToastContext';

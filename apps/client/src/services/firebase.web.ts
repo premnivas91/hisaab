@@ -165,7 +165,7 @@ export async function confirmPhoneVerificationCode(verificationId: string, code:
   }
 }
 
-export async function getFirebaseIdToken(forceRefresh = true): Promise<string> {
+export async function getFirebaseIdToken(forceRefresh = false): Promise<string> {
   const auth = await getFirebaseAuth();
   const user = auth.currentUser;
   if (!user) throw new Error('Firebase did not find an active authenticated user.');

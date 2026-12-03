@@ -17,6 +17,7 @@ import { Notification, NotificationAudience, NotificationChannel } from '../mode
 import { FinancialLedgerService } from './financialLedger.service';
 import { ONLINE_THRESHOLD_MS } from './device.service';
 import { getDatabaseStatus } from '../config/database';
+import { escapeRegExp } from '../middleware/securityHardening';
 import {
   normalizeIndianMobile,
   formatDisplayPhone,
@@ -303,9 +304,10 @@ export class AdminService {
     const query: any = {};
 
     if (params.search) {
+      const safeSearch = escapeRegExp(String(params.search));
       query.$or = [
-        { mobile: { $regex: params.search, $options: 'i' } },
-        { name: { $regex: params.search, $options: 'i' } },
+        { mobile: { $regex: safeSearch, $options: 'i' } },
+        { name: { $regex: safeSearch, $options: 'i' } },
       ];
     }
     if (params.role === 'RETAILER' || params.role === 'SHOP_OWNER') {
@@ -1024,7 +1026,7 @@ export class AdminService {
     }
 
     if (params.category && params.category !== 'ALL') {
-      query.category = { $regex: params.category, $options: 'i' };
+      query.category = { $regex: escapeRegExp(String(params.category)), $options: 'i' };
     }
 
     if (params.filter === 'RECENT') {
@@ -1035,9 +1037,10 @@ export class AdminService {
     // Rich search: matches store name, store ID, store phone, owner name, or owner phone
     if (params.search) {
       const q = params.search.trim();
+      const safeQ = escapeRegExp(q);
       const searchConditions: any[] = [
-        { name: { $regex: q, $options: 'i' } },
-        { phone: { $regex: q, $options: 'i' } },
+        { name: { $regex: safeQ, $options: 'i' } },
+        { phone: { $regex: safeQ, $options: 'i' } },
       ];
 
       if (mongoose.Types.ObjectId.isValid(q)) {
@@ -1046,8 +1049,8 @@ export class AdminService {
 
       const matchingOwners = await User.find({
         $or: [
-          { name: { $regex: q, $options: 'i' } },
-          { mobile: { $regex: q, $options: 'i' } },
+          { name: { $regex: safeQ, $options: 'i' } },
+          { mobile: { $regex: safeQ, $options: 'i' } },
         ],
       }).select('_id');
 
@@ -1336,9 +1339,10 @@ export class AdminService {
     const query: any = { shopId: new mongoose.Types.ObjectId(shopId) };
 
     if (params.search) {
+      const safeSearch = escapeRegExp(String(params.search));
       query.$or = [
-        { customerName: { $regex: params.search, $options: 'i' } },
-        { customerPhone: { $regex: params.search, $options: 'i' } },
+        { customerName: { $regex: safeSearch, $options: 'i' } },
+        { customerPhone: { $regex: safeSearch, $options: 'i' } },
       ];
     }
 
@@ -1866,9 +1870,10 @@ export class AdminService {
     if (params.status) query.status = params.status;
     if (params.category) query.category = params.category;
     if (params.search) {
+      const safeSearch = escapeRegExp(String(params.search));
       query.$or = [
-        { disputeId: { $regex: params.search, $options: 'i' } },
-        { description: { $regex: params.search, $options: 'i' } },
+        { disputeId: { $regex: safeSearch, $options: 'i' } },
+        { description: { $regex: safeSearch, $options: 'i' } },
       ];
     }
 
@@ -1966,7 +1971,7 @@ export class AdminService {
     if (params.platform) query.platform = params.platform;
     if (params.status) query.status = params.status;
     if (params.search) {
-      query.installationId = { $regex: params.search, $options: 'i' };
+      query.installationId = { $regex: escapeRegExp(String(params.search)), $options: 'i' };
     }
 
     const total = await MobileDevice.countDocuments(query);
@@ -2449,13 +2454,13 @@ export class AdminService {
     }
 
     if (params.search) {
-      const q = params.search.trim();
+      const safeQ = escapeRegExp(params.search.trim());
       const searchConditions: any[] = [
-        { name: { $regex: q, $options: 'i' } },
-        { mobile: { $regex: q, $options: 'i' } },
-        { email: { $regex: q, $options: 'i' } },
-        { adminDepartment: { $regex: q, $options: 'i' } },
-        { adminTitle: { $regex: q, $options: 'i' } },
+        { name: { $regex: safeQ, $options: 'i' } },
+        { mobile: { $regex: safeQ, $options: 'i' } },
+        { email: { $regex: safeQ, $options: 'i' } },
+        { adminDepartment: { $regex: safeQ, $options: 'i' } },
+        { adminTitle: { $regex: safeQ, $options: 'i' } },
       ];
       query.$or = searchConditions;
     }

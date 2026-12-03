@@ -27,6 +27,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { Icon } from './primitives/Icon';
 import { submitFeedback, fetchMyFeedback } from '../api/client';
 import { safeCaughtMessage } from '../api/userFacingError';
+import { trackEvent } from '../analytics/gtm';
 
 interface FeedbackSupportModalProps {
   visible: boolean;
@@ -204,6 +205,10 @@ export function FeedbackSupportModal({
     try {
       const res = await submitFeedback(payload);
       if (res.success) {
+        trackEvent('generate_lead', {
+          lead_source: 'support_feedback_form',
+          category,
+        });
         setFormSuccess(`Thank you! Your feedback has been received.`);
         // Reset form
         setSubject('');

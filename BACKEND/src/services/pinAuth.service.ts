@@ -1,7 +1,8 @@
 import argon2 from 'argon2';
-import { User } from '../models/User';
+import { User, IUser } from '../models/User';
 import { RefreshToken } from '../models/RefreshToken';
 import { normalizePhoneNumber } from '../utils/security';
+import { logAuthTiming } from '../utils/authTiming';
 
 const ARGON2_OPTIONS = {
   type: argon2.argon2id,
@@ -14,7 +15,7 @@ const BASE_LOCK_MS = 30_000;
 const MAX_LOCK_MS = 24 * 60 * 60 * 1000;
 
 export type PinAuthResult =
-  | { status: 'OK'; userId: string }
+  | { status: 'OK'; userId: string; user: IUser }
   | { status: 'INVALID_CREDENTIALS' }
   | { status: 'LOCKED'; retryAfterSeconds: number }
   | { status: 'PIN_NOT_SET' }
@@ -102,11 +103,17 @@ export class PinAuthService {
   }
 
   async verifyLogin(rawMobile: string, pin: string): Promise<PinAuthResult> {
+    const started = Date.now();
     const mobile = normalizePhoneNumber(rawMobile);
     if (!mobile || !/^\d{6}$/.test(pin)) return { status: 'INVALID_CREDENTIALS' };
 
+    const lookupStarted = Date.now();
     const user = await User.findOne({ mobile }).select('+pinHash +pinFailedAttempts +pinLockedUntil');
-    if (!user) return { status: 'INVALID_CREDENTIALS' };
+    const mongoMs = Date.now() - lookupStarted;
+    if (!user) {
+      logAuthTiming('pin_login', { mongoMs, totalMs: Date.now() - started });
+      return { status: 'INVALID_CREDENTIALS' };
+    }
 
     // Migration status handling: unmigrated and firebase-only users cannot log in with PIN
     if (user.authMigrationStatus === 'UNMIGRATED') {
@@ -124,7 +131,9 @@ export class PinAuthService {
       return { status: 'LOCKED', retryAfterSeconds: Math.ceil((user.pinLockedUntil.getTime() - now.getTime()) / 1000) };
     }
 
+    const argonStarted = Date.now();
     const valid = await argon2.verify(user.pinHash, pin);
+    const argonMs = Date.now() - argonStarted;
     if (!valid) {
       // Atomic increment prevents race conditions across concurrent failed attempts
       const updatedUser = await User.findOneAndUpdate(
@@ -142,13 +151,21 @@ export class PinAuthService {
         return { status: 'LOCKED', retryAfterSeconds: Math.ceil(lockMs / 1000) };
       }
 
+      logAuthTiming('pin_login', { mongoMs, argonMs, totalMs: Date.now() - started });
       return { status: 'INVALID_CREDENTIALS' };
     }
 
     user.pinFailedAttempts = 0;
     user.pinLockedUntil = undefined;
     user.lastLoginAt = now;
+    const writeStarted = Date.now();
     await user.save();
-    return { status: 'OK', userId: user._id.toString() };
+    logAuthTiming('pin_login', {
+      mongoMs,
+      argonMs,
+      loginWriteMs: Date.now() - writeStarted,
+      totalMs: Date.now() - started,
+    });
+    return { status: 'OK', userId: user._id.toString(), user };
   }
 }

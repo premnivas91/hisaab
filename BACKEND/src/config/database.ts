@@ -81,11 +81,13 @@ export async function connectDatabase(uri: string, dbName?: string): Promise<boo
 
     await mongoose.connect(uri, {
       dbName: dbName || 'hisaab',
-      serverSelectionTimeoutMS: 10000,
-      connectTimeoutMS: 15000,
-      socketTimeoutMS: 45000,
-      maxPoolSize: 50,
-      minPoolSize: 5,
+      serverSelectionTimeoutMS: 8000,
+      connectTimeoutMS: 10000,
+      socketTimeoutMS: 20000,
+      heartbeatFrequencyMS: 10000,
+      maxIdleTimeMS: 20000,
+      maxPoolSize: 10,
+      minPoolSize: 1,
     });
 
     // Run safe, idempotent role & account architecture migration

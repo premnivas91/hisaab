@@ -10,7 +10,7 @@
     ],
     "android": {
       "softwareKeyboardLayoutMode": "resize",
-      "package": "com.hisaab"
+      "package": "com.hisaab.client"
     }
   }
 }

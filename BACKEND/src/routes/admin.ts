@@ -5,15 +5,22 @@ import {
   requirePermission,
   requireSuperAdmin,
 } from '../middleware/auth';
+import { adminRateLimiter } from '../middleware/rateLimit';
 import { AdminService } from '../services/admin.service';
 import { GoogleAnalyticsService } from '../services/googleAnalytics.service';
+import { securityMonitor } from '../services/securityMonitor.service';
+import { SecurityEvent } from '../models/SecurityEvent';
+import { AuditLog } from '../models/AuditLog';
+import { User } from '../models/User';
+import mongoose from 'mongoose';
 
 export function createAdminRouter(): Router {
   const router = Router();
   const adminService = new AdminService();
   const googleAnalyticsService = new GoogleAnalyticsService();
 
-  // All administrative routes require valid authentication and the ADMIN role on the backend
+  // All administrative routes require valid authentication, the ADMIN role, and admin rate limiting
+  router.use(adminRateLimiter);
   router.use(authenticate);
   router.use(requireRoles('ADMIN'));
 
@@ -516,7 +523,7 @@ export function createAdminRouter(): Router {
   /**
    * POST /api/v1/admin/ad-config
    */
-  router.post('/ad-config', async (req: Request, res: Response) => {
+  router.post('/ad-config', requirePermission('settings:write'), async (req: Request, res: Response) => {
     try {
       const actorId = req.user!.userId;
       const config = await adminService.updateAdConfig(req.body, actorId);
@@ -536,7 +543,7 @@ export function createAdminRouter(): Router {
   /**
    * GET /api/v1/admin/audit-logs
    */
-  router.get('/audit-logs', async (req: Request, res: Response) => {
+  router.get('/audit-logs', requirePermission('audit:read'), async (req: Request, res: Response) => {
     try {
       const page = parseInt(req.query.page as string, 10);
       const limit = parseInt(req.query.limit as string, 10);
@@ -579,7 +586,7 @@ export function createAdminRouter(): Router {
    * POST /api/v1/admin/transactions/:transactionId/correct
    * Immutable financial correction workflow (reversal + adjustment + balance recalculation)
    */
-  router.post('/transactions/:transactionId/correct', async (req: Request, res: Response) => {
+  router.post('/transactions/:transactionId/correct', requirePermission('transactions:correct'), async (req: Request, res: Response) => {
     try {
       const { transactionId } = req.params;
       const { type, newAmountMinor, reason, description } = req.body;
@@ -1012,6 +1019,120 @@ export function createAdminRouter(): Router {
         error: { code: 'REVOKE_ADMIN_FAILED', message: err.message },
       });
     }
+  });
+
+  /**
+   * POST /api/v1/admin/admins/:userId/mfa
+   * Super Admin toggles mandatory MFA enforcement for an administrator account.
+   */
+  router.post('/admins/:userId/mfa', requireSuperAdmin(), async (req: Request, res: Response) => {
+    try {
+      const { userId } = req.params;
+      const enabled = Boolean(req.body?.enabled);
+      if (!mongoose.Types.ObjectId.isValid(userId)) {
+        return res.status(400).json({ success: false, error: { code: 'INVALID_ID', message: 'Invalid admin user ID.' } });
+      }
+      const updated = await User.findByIdAndUpdate(userId, { $set: { mfaEnforced: enabled } }, { new: true });
+      if (!updated) {
+        return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Administrator not found.' } });
+      }
+      await AuditLog.create({
+        actorId: new mongoose.Types.ObjectId(req.user!.userId),
+        action: 'ADMIN_SETTINGS_UPDATED',
+        entityType: 'User',
+        entityId: updated._id,
+        metadata: { mfaEnforced: enabled },
+      });
+      return res.status(200).json({
+        success: true,
+        data: { userId: updated._id.toString(), mfaEnforced: updated.mfaEnforced },
+        message: `Admin MFA ${enabled ? 'enabled' : 'disabled'}.`,
+      });
+    } catch (err: any) {
+      return res.status(400).json({ success: false, error: { code: 'MFA_UPDATE_FAILED', message: err.message } });
+    }
+  });
+
+  /**
+   * GET /api/v1/admin/security/dashboard
+   * Security Monitoring Dashboard: blocked requests, suspicious IPs, failed logins, OTP abuse, rate limits, incidents.
+   */
+  router.get('/security/dashboard', requirePermission('audit:read'), async (req: Request, res: Response) => {
+    try {
+      const hours = Math.min(168, Math.max(1, parseInt(req.query.hours as string, 10) || 24));
+      const data = await securityMonitor.getDashboardMetrics(hours);
+      return res.status(200).json({ success: true, data });
+    } catch {
+      return res.status(500).json({
+        success: false,
+        error: { code: 'SECURITY_DASHBOARD_FAILED', message: 'Failed to load security metrics.' },
+      });
+    }
+  });
+
+  /**
+   * GET /api/v1/admin/security/events
+   * Paginated security event log.
+   */
+  router.get('/security/events', requirePermission('audit:read'), async (req: Request, res: Response) => {
+    try {
+      const page = Math.max(1, parseInt(req.query.page as string, 10) || 1);
+      const limit = Math.min(100, Math.max(1, parseInt(req.query.limit as string, 10) || 25));
+      const query: Record<string, unknown> = {};
+      if (typeof req.query.type === 'string' && req.query.type) query.type = req.query.type;
+      if (typeof req.query.severity === 'string' && req.query.severity) query.severity = req.query.severity;
+
+      const [total, items] = await Promise.all([
+        SecurityEvent.countDocuments(query),
+        SecurityEvent.find(query)
+          .sort({ createdAt: -1 })
+          .skip((page - 1) * limit)
+          .limit(limit),
+      ]);
+
+      return res.status(200).json({
+        success: true,
+        data: {
+          items,
+          pagination: {
+            total,
+            page,
+            limit,
+            totalPages: Math.ceil(total / limit),
+            hasMore: page * limit < total,
+          },
+        },
+      });
+    } catch {
+      return res.status(500).json({
+        success: false,
+        error: { code: 'SECURITY_EVENTS_FAILED', message: 'Failed to fetch security events.' },
+      });
+    }
+  });
+
+  /**
+   * POST /api/v1/admin/security/unblock-ip
+   * Clears a temporary soft-block for a legitimate user IP.
+   */
+  router.post('/security/unblock-ip', requireSuperAdmin(), async (req: Request, res: Response) => {
+    const ip = typeof req.body?.ip === 'string' ? req.body.ip.trim() : '';
+    if (!ip) {
+      return res.status(400).json({ success: false, error: { code: 'INVALID_INPUT', message: 'IP address is required.' } });
+    }
+    const removed = securityMonitor.unblockIp(ip);
+    await AuditLog.create({
+      actorId: new mongoose.Types.ObjectId(req.user!.userId),
+      action: 'ADMIN_SETTINGS_UPDATED',
+      entityType: 'User',
+      entityId: new mongoose.Types.ObjectId(req.user!.userId),
+      metadata: { action: 'UNBLOCK_IP', ip, removed },
+    });
+    return res.status(200).json({
+      success: true,
+      data: { ip, unblocked: removed },
+      message: removed ? `Temporary block cleared for ${ip}.` : `No active block found for ${ip}.`,
+    });
   });
 
   return router;

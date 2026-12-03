@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 import { Icon, IconName } from '../components/primitives/Icon';
+import { trackEvent } from '../analytics/gtm';
 
 /** Replace these store URLs when the listings are published. */
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.hisaab';
@@ -108,10 +109,17 @@ export function LandingPageView({
   };
 
   const toggleFaq = (idx: number) => {
-    setOpenFaq(openFaq === idx ? null : idx);
+    const nextIdx = openFaq === idx ? null : idx;
+    setOpenFaq(nextIdx);
+    if (nextIdx === 0) {
+      trackEvent('view_pricing', { section: 'faq_pricing' });
+    }
   };
 
   const openStore = (url: string) => {
+    trackEvent('click_download', {
+      store: url.includes('apple.com') ? 'app_store' : 'google_play',
+    });
     if (Platform.OS === 'web' && typeof window !== 'undefined') {
       window.open(url, '_blank', 'noopener,noreferrer');
       return;
@@ -347,7 +355,10 @@ export function LandingPageView({
         <View style={styles.heroCtaRow}>
           <TouchableOpacity
             style={[styles.heroPrimaryBtn, { backgroundColor: PRIMARY_CRIMSON }]}
-            onPress={onNavigateRetailer}
+            onPress={() => {
+              trackEvent('generate_lead', { lead_source: 'hero_retailer_cta' });
+              onNavigateRetailer();
+            }}
             activeOpacity={0.8}
           >
             <Text style={styles.heroPrimaryBtnText}>Get Started — It's Free</Text>
@@ -355,7 +366,10 @@ export function LandingPageView({
 
           <TouchableOpacity
             style={[styles.heroSecondaryBtn, { borderColor: BORDER_COLOR, backgroundColor: CARD_BG }]}
-            onPress={onNavigateCustomer}
+            onPress={() => {
+              trackEvent('generate_lead', { lead_source: 'hero_customer_cta' });
+              onNavigateCustomer();
+            }}
             activeOpacity={0.8}
           >
             <Text style={[styles.heroSecondaryBtnText, { color: DARK_TEXT }]}>Customer Portal</Text>
@@ -907,7 +921,10 @@ export function LandingPageView({
             <Text style={styles.footerContactText}>Madurai - 625002,</Text>
             <Text style={styles.footerContactText}>Tamil Nadu, India</Text>
             <TouchableOpacity
-              onPress={() => Linking.openURL('mailto:support@hitasoft.com?subject=Hisaab%20Inquiry')}
+              onPress={() => {
+                trackEvent('generate_lead', { lead_source: 'footer_email_inquiry' });
+                Linking.openURL('mailto:support@hitasoft.com?subject=Hisaab%20Inquiry');
+              }}
               style={{ paddingVertical: 4 }}
               accessibilityLabel="Email customer support at support@hitasoft.com"
             >

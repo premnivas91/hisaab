@@ -1,5 +1,6 @@
 import { envConfig } from '../config/env';
 import { normalizePhoneNumber } from '../utils/security';
+import { logAuthTiming } from '../utils/authTiming';
 import { AuthError } from './challenge.service';
 
 export const EXPECTED_FIREBASE_PROJECT_ID = envConfig.firebaseProjectId || 'hisaab-54f63';
@@ -177,8 +178,9 @@ export async function verifyFirebasePhoneIdentity(
     throw new AuthError('FIREBASE_PHONE_MISMATCH', 401, 'The verified phone number does not match the requested mobile number.');
   }
 
+  const elapsed = Date.now() - startTime;
+  logAuthTiming('firebase_phone_identity', { verifyMs: elapsed, totalMs: elapsed });
   if (envConfig.nodeEnv !== 'production') {
-    const elapsed = Date.now() - startTime;
     console.info(`[HISAAB_OTP][05_BACKEND_VERIFY] Success: hasUid=true, phoneMatched=true, elapsed=${elapsed}ms`);
   }
 

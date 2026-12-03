@@ -4,3 +4,10 @@ dist/
 expo-env.d.ts
 .env
 .env.local
+
+# Android signing credentials
+*.jks
+*.keystore
+!android/app/debug.keystore
+keystore.properties
+*.p12

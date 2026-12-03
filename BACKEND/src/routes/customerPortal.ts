@@ -7,6 +7,8 @@ import { CreditEntry } from '../models/CreditEntry';
 import { Payment } from '../models/Payment';
 import { authenticate } from '../middleware/auth';
 import { rateLimiter } from '../middleware/rateLimit';
+import { envConfig } from '../config/env';
+import { securityMonitor } from '../services/securityMonitor.service';
 import { FinancialLedgerService } from '../services/financialLedger.service';
 import { formatDisplayPhone, normalizePhoneNumber } from '../utils/security';
 
@@ -16,8 +18,8 @@ export function createCustomerPortalRouter(): Router {
   router.use(authenticate);
 
   const searchRateLimit = rateLimiter({
-    windowMs: 15 * 60 * 1000,
-    max: 20,
+    windowMs: envConfig.rateLimit.searchWindowMs,
+    max: envConfig.rateLimit.searchMax,
     message: 'Too many store searches. Please wait before trying again.',
     keyGenerator: (req) => `shop-search:${req.user?.userId || 'anon'}`,
   });
@@ -40,6 +42,7 @@ export function createCustomerPortalRouter(): Router {
    */
   router.get('/shops/search', searchRateLimit, async (req: Request, res: Response) => {
     try {
+      void securityMonitor.trackMobileSearch(req, req.user?.userId);
       const raw = typeof req.query.phone === 'string' ? req.query.phone : '';
       const phone = normalizePhoneNumber(raw);
       if (!phone) {
@@ -103,7 +106,7 @@ export function createCustomerPortalRouter(): Router {
    * POST /api/v1/customer/shops/link
    * Links the authenticated customer to an active shop.
    */
-  router.post('/shops/link', async (req: Request, res: Response) => {
+  router.post('/shops/link', searchRateLimit, async (req: Request, res: Response) => {
     try {
       const shopId = typeof req.body?.shopId === 'string' ? req.body.shopId : '';
       if (!mongoose.Types.ObjectId.isValid(shopId)) {
@@ -261,6 +264,12 @@ export function createCustomerPortalRouter(): Router {
   router.get('/shops/:shopCustomerId/statement', async (req: Request, res: Response) => {
     try {
       const { shopCustomerId } = req.params;
+      if (!mongoose.Types.ObjectId.isValid(shopCustomerId)) {
+        return res.status(400).json({
+          success: false,
+          error: { code: 'INVALID_ID', message: 'Invalid shop customer ID.' },
+        });
+      }
       const customerUserId = req.user!.userId;
       const customerMobile = req.user!.mobile;
 

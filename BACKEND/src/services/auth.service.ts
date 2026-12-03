@@ -27,6 +27,7 @@ import {
 import { Shop } from '../models/Shop';
 import { PinAuthService } from './pinAuth.service';
 import { verifyFirebasePhoneIdentity } from './firebaseAdmin.service';
+import { securityMonitor } from './securityMonitor.service';
 
 const OTP_EXPIRY_MS = 5 * 60 * 1000; // 5 minutes
 const RESEND_COOLDOWN_MS = 60 * 1000; // 60 seconds
@@ -314,6 +315,14 @@ export class AuthService {
     if (existing.isRevoked) {
       console.warn(`[Security Alert] Refresh token reuse detected for family ${existing.familyId}! Revoking family.`);
       await RefreshToken.updateMany({ familyId: existing.familyId }, { $set: { isRevoked: true } });
+      void securityMonitor.recordEvent({
+        type: 'TOKEN_REUSE_DETECTED',
+        severity: 'CRITICAL',
+        ip: 'internal',
+        userId: existing.userId?.toString(),
+        blocked: true,
+        details: { familyId: existing.familyId },
+      });
       const err: any = new Error('Session compromised. Refresh token reuse detected.');
       err.code = 'REFRESH_TOKEN_REUSED';
       throw err;
@@ -401,14 +410,15 @@ export class AuthService {
    */
   async authenticateAdmin(
     rawMobile: string,
-    pin: string
-  ): Promise<{ user: UserProfile; tokens: AuthTokens; isNewUser: boolean }> {
+    pin: string,
+    mfaCode?: string
+  ): Promise<{ user: UserProfile; tokens: AuthTokens; isNewUser: boolean } | { mfaRequired: true; expiresInSeconds: number }> {
     const mobile = normalizeIndianMobile(rawMobile);
     if (!mobile) {
       throw new Error('Valid 10-digit mobile number required for administrator authentication.');
     }
     if (!/^\d{6}$/.test(pin || '')) {
-      throw new Error('Enter the 6-digit admin PIN sent to this mobile number.');
+      throw new Error('Mobile number or PIN is incorrect.');
     }
 
     const pinAuth = new PinAuthService();
@@ -416,19 +426,72 @@ export class AuthService {
     if (pinResult.status === 'LOCKED') {
       throw new Error(`Too many attempts. Try again in ${pinResult.retryAfterSeconds} seconds.`);
     }
-    if (pinResult.status === 'PIN_NOT_SET') {
-      throw new Error('No admin PIN is set for this number. Use Forgot PIN to create one.');
-    }
     if (pinResult.status !== 'OK') {
       throw new Error('Mobile number or PIN is incorrect.');
     }
 
-    const user = await User.findById(pinResult.userId);
-    if (!user || !user.roles?.includes('ADMIN')) {
-      throw new Error('This mobile number is not an administrator account.');
+    const user = pinResult.user;
+    if (!user || !user.roles?.includes('ADMIN') || user.status !== 'ACTIVE') {
+      throw new Error('Mobile number or PIN is incorrect.');
     }
-    if (user.status !== 'ACTIVE') {
-      throw new Error(`Administrator account is currently ${user.status.toLowerCase()}.`);
+
+    // Admin MFA enforcement when enabled globally or per-admin
+    const requiresMfa = Boolean(envConfig.adminMfaRequired || user.mfaEnforced);
+    if (requiresMfa) {
+      const now = new Date();
+      if (!mfaCode) {
+        const active = await OtpChallenge.findOne({
+          mobile: `admin-mfa:${mobile}`,
+          consumed: false,
+          expiresAt: { $gt: now },
+        }).sort({ createdAt: -1 });
+        if (!active || active.cooldownUntil <= now) {
+          await OtpChallenge.updateMany({ mobile: `admin-mfa:${mobile}`, consumed: false }, { $set: { consumed: true } });
+          const otp = generateSecureOtp();
+          await OtpChallenge.create({
+            mobile: `admin-mfa:${mobile}`,
+            otpHash: hashString(otp),
+            attempts: 0,
+            consumed: false,
+            expiresAt: new Date(now.getTime() + OTP_EXPIRY_MS),
+            cooldownUntil: new Date(now.getTime() + RESEND_COOLDOWN_MS),
+          });
+          const msg = `Hisaab Admin MFA verification code is ${otp}. Expires in 5 minutes.`;
+          if (this.smsProvider.sendText) {
+            await this.smsProvider.sendText(mobile, msg);
+          } else {
+            await this.smsProvider.sendOtp(mobile, otp);
+          }
+        }
+        return { mfaRequired: true, expiresInSeconds: Math.floor(OTP_EXPIRY_MS / 1000) };
+      }
+
+      const challenge = await OtpChallenge.findOne({
+        mobile: `admin-mfa:${mobile}`,
+        consumed: false,
+        expiresAt: { $gt: now },
+      }).sort({ createdAt: -1 });
+
+      if (!challenge || challenge.attempts >= MAX_VERIFY_ATTEMPTS) {
+        if (challenge) {
+          challenge.consumed = true;
+          await challenge.save();
+        }
+        const err: any = new Error('MFA verification code is invalid or expired.');
+        err.code = 'ADMIN_MFA_FAILED';
+        throw err;
+      }
+
+      if (!constantTimeCompare(challenge.otpHash, hashString(String(mfaCode).trim()))) {
+        challenge.attempts += 1;
+        await challenge.save();
+        const err: any = new Error('MFA verification code is invalid or expired.');
+        err.code = 'ADMIN_MFA_FAILED';
+        throw err;
+      }
+
+      challenge.consumed = true;
+      await challenge.save();
     }
 
     user.lastLoginAt = new Date();
@@ -453,7 +516,11 @@ export class AuthService {
 
     const user = await User.findOne({ mobile });
     if (!user || !user.roles?.includes('ADMIN') || user.status !== 'ACTIVE') {
-      throw new Error('No active administrator account uses this mobile number.');
+      // Prevent admin account enumeration: return generic response without dispatching SMS
+      return {
+        expiresInSeconds: Math.floor(OTP_EXPIRY_MS / 1000),
+        smsDelivered: true,
+      };
     }
 
     const now = new Date();

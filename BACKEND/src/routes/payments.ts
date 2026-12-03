@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import { Payment } from '../models/Payment';
 import { Shop } from '../models/Shop';
 import { authenticate, requireShopOwner } from '../middleware/auth';
+import { transactionRateLimiter } from '../middleware/rateLimit';
 import { FinancialLedgerService } from '../services/financialLedger.service';
 import { CustomerIdentityService } from '../services/customerIdentity.service';
 
@@ -14,6 +15,7 @@ export function createPaymentRouter(): Router {
   router.use(requireShopOwner());
 
   async function verifyShopOwnership(shopId: string, ownerId: string): Promise<boolean> {
+    if (!mongoose.Types.ObjectId.isValid(shopId)) return false;
     const shop = await Shop.findById(shopId);
     return !!(shop && shop.ownerId.toString() === ownerId);
   }
@@ -22,7 +24,7 @@ export function createPaymentRouter(): Router {
    * POST /api/v1/shops/:shopId/payments
    * Records a payment against an outstanding balance
    */
-  router.post('/:shopId/payments', async (req: Request, res: Response) => {
+  router.post('/:shopId/payments', transactionRateLimiter, async (req: Request, res: Response) => {
     try {
       const { shopId } = req.params;
       const ownerId = req.user!.userId;
@@ -104,7 +106,15 @@ export function createPaymentRouter(): Router {
       }
 
       const query: any = { shopId };
-      if (shopCustomerId) query.shopCustomerId = shopCustomerId;
+      if (shopCustomerId !== undefined) {
+        if (typeof shopCustomerId !== 'string' || !mongoose.Types.ObjectId.isValid(shopCustomerId)) {
+          return res.status(400).json({
+            success: false,
+            error: { code: 'INVALID_ID', message: 'Invalid shopCustomerId.' },
+          });
+        }
+        query.shopCustomerId = shopCustomerId;
+      }
       if (startDate || endDate) {
         query.paymentDate = {};
         if (startDate) query.paymentDate.$gte = new Date(startDate as string);
@@ -189,14 +199,14 @@ export function createPaymentRouter(): Router {
     }
   };
 
-  router.put('/:shopId/payments/:paymentId', handleUpdatePayment);
-  router.patch('/:shopId/payments/:paymentId', handleUpdatePayment);
+  router.put('/:shopId/payments/:paymentId', transactionRateLimiter, handleUpdatePayment);
+  router.patch('/:shopId/payments/:paymentId', transactionRateLimiter, handleUpdatePayment);
 
   /**
    * POST /api/v1/shops/:shopId/payments/:paymentId/reverse
    * Reverses a finalized payment
    */
-  router.post('/:shopId/payments/:paymentId/reverse', async (req: Request, res: Response) => {
+  router.post('/:shopId/payments/:paymentId/reverse', transactionRateLimiter, async (req: Request, res: Response) => {
     try {
       const { shopId, paymentId } = req.params;
       const ownerId = req.user!.userId;

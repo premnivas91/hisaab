@@ -4,6 +4,9 @@ import { ShopCustomer } from '../models/ShopCustomer';
 import { Shop } from '../models/Shop';
 import { User } from '../models/User';
 import { authenticate, requireShopOwner } from '../middleware/auth';
+import { searchRateLimiter } from '../middleware/rateLimit';
+import { escapeRegExp, safeErrorMessage } from '../middleware/securityHardening';
+import { securityMonitor } from '../services/securityMonitor.service';
 import { normalizeIndianMobile, normalizePhoneNumber, formatDisplayPhone } from '../utils/security';
 import { AuditLog } from '../models/AuditLog';
 import { FinancialLedgerService } from '../services/financialLedger.service';
@@ -18,6 +21,7 @@ export function createCustomerRouter(): Router {
    * Helper: Verifies that caller owns the shop
    */
   async function findOwnedShop(shopId: string, ownerId: string): Promise<any | null> {
+    if (!mongoose.Types.ObjectId.isValid(shopId)) return null;
     const shop = await Shop.findById(shopId);
     if (!shop || shop.ownerId.toString() !== ownerId) return null;
     return shop;
@@ -146,14 +150,15 @@ export function createCustomerRouter(): Router {
 
       const query: any = { shopId, status: { $ne: 'ARCHIVED' } };
       if (search) {
+        const safeSearch = escapeRegExp(search);
         const cleanDigits = search.replace(/\D/g, '');
         const orConditions: any[] = [
-          { customerName: { $regex: search, $options: 'i' } },
-          { customerPhone: { $regex: search, $options: 'i' } },
-          { displayPhone: { $regex: search, $options: 'i' } },
+          { customerName: { $regex: safeSearch, $options: 'i' } },
+          { customerPhone: { $regex: safeSearch, $options: 'i' } },
+          { displayPhone: { $regex: safeSearch, $options: 'i' } },
         ];
         if (cleanDigits.length >= 3) {
-          orConditions.push({ customerPhone: { $regex: cleanDigits, $options: 'i' } });
+          orConditions.push({ customerPhone: { $regex: escapeRegExp(cleanDigits), $options: 'i' } });
         }
         query.$or = orConditions;
       }
@@ -205,10 +210,11 @@ export function createCustomerRouter(): Router {
    * GET /api/v1/shops/:shopId/customers/lookup?phone=...
    * Looks up a mobile number across this shop's customers and global registered Hisaab users
    */
-  router.get('/:shopId/customers/lookup', async (req: Request, res: Response) => {
+  router.get('/:shopId/customers/lookup', searchRateLimiter, async (req: Request, res: Response) => {
     try {
       const { shopId } = req.params;
       const ownerId = req.user!.userId;
+      void securityMonitor.trackMobileSearch(req, ownerId);
       const rawPhone = ((req.query.phone || req.query.mobile) as string || '').trim();
 
       if (!await findOwnedShop(shopId, ownerId)) {
